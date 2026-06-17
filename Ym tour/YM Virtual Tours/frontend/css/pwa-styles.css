@@ -1,0 +1,308 @@
+/**
+ * PWA Styles
+ * YM College Virtual Tour
+ */
+
+/* Install Banner */
+.install-banner {
+    position: fixed;
+    bottom: -200px;
+    left: 0;
+    right: 0;
+    background: white;
+    box-shadow: 0 -5px 20px rgba(0,0,0,0.1);
+    z-index: 9999;
+    transition: bottom 0.3s ease;
+}
+
+.install-banner.show {
+    bottom: 0;
+}
+
+.install-banner-content {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 1.5rem;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.install-icon {
+    width: 50px;
+    height: 50px;
+    border-radius: 12px;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: white;
+    font-size: 1.5rem;
+    flex-shrink: 0;
+}
+
+.install-text {
+    flex: 1;
+}
+
+.install-text h4 {
+    font-size: 1.1rem;
+    color: #333;
+    margin-bottom: 0.3rem;
+}
+
+.install-text p {
+    font-size: 0.9rem;
+    color: #666;
+}
+
+.install-actions {
+    display: flex;
+    gap: 0.5rem;
+    align-items: center;
+}
+
+.btn-install {
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    color: white;
+    border: none;
+    padding: 0.8rem 1.5rem;
+    border-radius: 8px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.3s;
+}
+
+.btn-install:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(102, 126, 234, 0.3);
+}
+
+.btn-close {
+    background: none;
+    border: none;
+    color: #999;
+    cursor: pointer;
+    padding: 0.5rem;
+    font-size: 1.2rem;
+}
+
+/* Update Notification */
+.update-notification {
+    position: fixed;
+    top: 20px;
+    right: -400px;
+    background: white;
+    padding: 1rem 1.5rem;
+    border-radius: 8px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+    z-index: 10000;
+    transition: right 0.3s ease;
+}
+
+.update-notification.show {
+    right: 20px;
+}
+
+.update-content {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.update-content i {
+    color: #667eea;
+    font-size: 1.5rem;
+    animation: spin 2s linear infinite;
+}
+
+@keyframes spin {
+    from { transform: rotate(0deg); }
+    to { transform: rotate(360deg); }
+}
+
+.update-content button {
+    background: #667eea;
+    color: white;
+    border: none;
+    padding: 0.5rem 1rem;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+}
+
+/* PWA Notification */
+.pwa-notification {
+    position: fixed;
+    top: 20px;
+    right: -400px;
+    background: white;
+    padding: 1rem 1.5rem;
+    border-radius: 8px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    z-index: 10000;
+    transition: right 0.3s ease;
+}
+
+.pwa-notification.show {
+    right: 20px;
+}
+
+.pwa-notification.success {
+    border-left: 4px solid #43e97b;
+}
+
+.pwa-notification i {
+    font-size: 1.5rem;
+    color: #43e97b;
+}
+
+/* Offline Indicator */
+body.offline::before {
+    content: '📡 You are offline';
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    background: #ff6b6b;
+    color: white;
+    text-align: center;
+    padding: 0.5rem;
+    z-index: 10000;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+/* Low Data Mode */
+body.low-data-mode img {
+    filter: blur(5px);
+}
+
+body.low-data-mode .low-data-indicator {
+    display: block;
+}
+
+.low-data-indicator {
+    display: none;
+    position: fixed;
+    bottom: 20px;
+    left: 20px;
+    background: #feca57;
+    color: #333;
+    padding: 0.5rem 1rem;
+    border-radius: 20px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    z-index: 9999;
+}
+
+/* PWA Installed State */
+body.pwa-installed .install-banner {
+    display: none;
+}
+
+/* Splash Screen */
+.splash-screen {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    bottom: 0;
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    z-index: 99999;
+    animation: fadeOut 0.5s ease 2s forwards;
+}
+
+@keyframes fadeOut {
+    to {
+        opacity: 0;
+        pointer-events: none;
+    }
+}
+
+.splash-content {
+    text-align: center;
+    color: white;
+}
+
+.splash-icon {
+    font-size: 5rem;
+    margin-bottom: 1rem;
+    animation: bounce 1s ease infinite;
+}
+
+@keyframes bounce {
+    0%, 100% { transform: translateY(0); }
+    50% { transform: translateY(-20px); }
+}
+
+.splash-title {
+    font-size: 2rem;
+    margin-bottom: 0.5rem;
+}
+
+.splash-subtitle {
+    font-size: 1.1rem;
+    opacity: 0.9;
+}
+
+/* Loading Spinner */
+.pwa-loading {
+    display: inline-block;
+    width: 20px;
+    height: 20px;
+    border: 3px solid rgba(255,255,255,0.3);
+    border-radius: 50%;
+    border-top-color: white;
+    animation: spin 1s linear infinite;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .install-banner-content {
+        flex-direction: column;
+        text-align: center;
+        padding: 1rem;
+    }
+
+    .install-actions {
+        width: 100%;
+        justify-content: center;
+    }
+
+    .btn-install {
+        flex: 1;
+    }
+
+    .update-notification,
+    .pwa-notification {
+        right: -350px;
+        min-width: 300px;
+    }
+
+    .update-notification.show,
+    .pwa-notification.show {
+        right: 10px;
+    }
+}
+
+/* iOS Specific */
+@supports (-webkit-touch-callout: none) {
+    .install-banner {
+        padding-bottom: env(safe-area-inset-bottom);
+    }
+}
+
+/* Android Specific */
+@media (display-mode: standalone) {
+    /* Hide browser UI when installed */
+    .browser-only {
+        display: none;
+    }
+}

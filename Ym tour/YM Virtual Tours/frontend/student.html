@@ -1,0 +1,1596 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Hear from our students about their experiences and journey">
+    <title>Student Voice | Virtual Campus Tour</title>
+    <link rel="stylesheet" href="css/responsive-system.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/navbar.css">
+    <link rel="stylesheet" href="css/student.css">
+    <link rel="stylesheet" href="css/index-modern-v2.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Theme System -->
+    <link rel="stylesheet" href="css/theme-modes.css">
+    <link rel="stylesheet" href="css/device-toggle.css">
+    
+    <!-- International Stories Marquee Styles -->
+    <style>
+        .international-stories-section {
+            padding: 4rem 0;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .international-stories-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.1);
+            pointer-events: none;
+        }
+        
+        .international-stories-section .container {
+            position: relative;
+            z-index: 1;
+        }
+        
+        .international-stories-section h2 {
+            color: white;
+            font-size: 2.5rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+        
+        .international-stories-section .section-header p {
+            color: rgba(255, 255, 255, 0.9);
+        }
+        
+        .marquee-container {
+            overflow: hidden;
+            position: relative;
+            margin-top: 2rem;
+        }
+        
+        .marquee-content {
+            display: flex;
+            gap: 2rem;
+            animation: marquee 60s linear infinite;
+            will-change: transform;
+        }
+        
+        .marquee-content.paused {
+            animation-play-state: paused;
+        }
+        
+        @keyframes marquee {
+            0% {
+                transform: translateX(0);
+            }
+            100% {
+                transform: translateX(-50%);
+            }
+        }
+        
+        /* Auto/Manual Toggle Button */
+        .auto-toggle-btn {
+            position: absolute;
+            top: -60px;
+            right: 0;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border: 3px solid white;
+            padding: 0.75rem 1.5rem;
+            border-radius: 50px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 1rem;
+            font-weight: 600;
+            color: white;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+            transition: all 0.3s ease;
+            z-index: 20;
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0%, 100% {
+                box-shadow: 0 4px 15px rgba(102, 126, 234, 0.4);
+            }
+            50% {
+                box-shadow: 0 4px 25px rgba(102, 126, 234, 0.7);
+            }
+        }
+        
+        .auto-toggle-btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 6px 25px rgba(102, 126, 234, 0.6);
+        }
+        
+        .auto-toggle-btn.manual-mode {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+            animation: none;
+        }
+        
+        .auto-toggle-btn i {
+            font-size: 1.2rem;
+            animation: rotate 2s linear infinite;
+        }
+        
+        .auto-toggle-btn.manual-mode i {
+            animation: none;
+        }
+        
+        @keyframes rotate {
+            from {
+                transform: rotate(0deg);
+            }
+            to {
+                transform: rotate(360deg);
+            }
+        }
+        
+        /* Slider Navigation Buttons */
+        .slider-nav {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            background: rgba(255, 255, 255, 0.95);
+            border: 2px solid rgba(102, 126, 234, 0.3);
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.5rem;
+            color: var(--primary-color);
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+            z-index: 10;
+        }
+        
+        .slider-nav:hover {
+            background: white;
+            transform: translateY(-50%) scale(1.15);
+            box-shadow: 0 6px 25px rgba(102, 126, 234, 0.4);
+            border-color: var(--primary-color);
+        }
+        
+        .slider-nav:active {
+            transform: translateY(-50%) scale(1.05);
+        }
+        
+        .slider-nav.prev {
+            left: -25px;
+        }
+        
+        .slider-nav.next {
+            right: -25px;
+        }
+        
+        /* Slider Indicators */
+        .slider-indicators {
+            display: flex;
+            justify-content: center;
+            gap: 0.75rem;
+            margin-top: 2rem;
+        }
+        
+        .indicator {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.5);
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+        
+        .indicator:hover {
+            background: rgba(255, 255, 255, 0.8);
+            transform: scale(1.2);
+        }
+        
+        .indicator.active {
+            background: white;
+            width: 30px;
+            border-radius: 6px;
+        }
+        
+        .story-card {
+            min-width: 400px;
+            background: white;
+            border-radius: 16px;
+            padding: 2rem;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            transition: transform 0.3s ease, box-shadow 0.3s ease;
+            position: relative;
+        }
+        
+        .story-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+        }
+        
+        .story-flag {
+            font-size: 3rem;
+            position: absolute;
+            top: 1rem;
+            right: 1rem;
+            opacity: 0.3;
+        }
+        
+        .story-header h4 {
+            font-size: 1.5rem;
+            color: var(--text-primary);
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+        }
+        
+        .story-location {
+            color: var(--primary-color);
+            font-weight: 600;
+            font-size: 0.95rem;
+            margin-bottom: 0.25rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .story-location::before {
+            content: '📍';
+        }
+        
+        .story-program {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            margin-bottom: 1rem;
+            font-style: italic;
+        }
+        
+        .story-rating {
+            color: #f39c12;
+            margin-bottom: 1rem;
+            font-size: 1rem;
+        }
+        
+        .story-rating i {
+            margin-right: 0.2rem;
+        }
+        
+        .story-text {
+            color: var(--text-secondary);
+            line-height: 1.7;
+            font-size: 0.95rem;
+            position: relative;
+            padding-left: 1rem;
+            border-left: 3px solid var(--primary-color);
+        }
+        
+        /* Submit Story CTA Styling */
+        .share-story-cta {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            padding: 5rem 0;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .share-story-cta::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -50%;
+            width: 100%;
+            height: 100%;
+            background: radial-gradient(circle, rgba(102, 126, 234, 0.1) 0%, transparent 70%);
+            animation: float 6s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% {
+                transform: translate(0, 0);
+            }
+            50% {
+                transform: translate(-20px, -20px);
+            }
+        }
+        
+        .cta-content-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 3rem;
+            background: white;
+            padding: 3rem;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+            position: relative;
+            z-index: 1;
+        }
+        
+        .cta-icon-wrapper {
+            position: relative;
+            flex-shrink: 0;
+        }
+        
+        .cta-icon-circle {
+            width: 120px;
+            height: 120px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            color: white;
+            position: relative;
+            z-index: 2;
+            animation: bounce 3s ease-in-out infinite;
+        }
+        
+        @keyframes bounce {
+            0%, 100% {
+                transform: translateY(0);
+            }
+            50% {
+                transform: translateY(-10px);
+            }
+        }
+        
+        .cta-icon-circle-bg {
+            position: absolute;
+            width: 140px;
+            height: 140px;
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.2) 0%, rgba(118, 75, 162, 0.2) 100%);
+            border-radius: 50%;
+            top: -10px;
+            left: -10px;
+            z-index: 1;
+            animation: pulse-bg 3s ease-in-out infinite;
+        }
+        
+        @keyframes pulse-bg {
+            0%, 100% {
+                transform: scale(1);
+                opacity: 0.5;
+            }
+            50% {
+                transform: scale(1.1);
+                opacity: 0.8;
+            }
+        }
+        
+        .cta-content {
+            flex: 1;
+        }
+        
+        .cta-text h2 {
+            font-size: 2.5rem;
+            color: var(--secondary-color);
+            margin-bottom: 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .cta-text h2 i {
+            color: #f39c12;
+            animation: sparkle 2s ease-in-out infinite;
+        }
+        
+        @keyframes sparkle {
+            0%, 100% {
+                transform: scale(1) rotate(0deg);
+            }
+            50% {
+                transform: scale(1.2) rotate(180deg);
+            }
+        }
+        
+        .cta-text p {
+            font-size: 1.2rem;
+            color: var(--text-secondary);
+            margin-bottom: 1.5rem;
+        }
+        
+        .cta-features {
+            display: flex;
+            gap: 1rem;
+            flex-wrap: wrap;
+            margin-bottom: 2rem;
+        }
+        
+        .feature-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 25px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+            animation: fadeInUp 0.6s ease-out forwards;
+            opacity: 0;
+        }
+        
+        .feature-badge:nth-child(1) {
+            animation-delay: 0.2s;
+        }
+        
+        .feature-badge:nth-child(2) {
+            animation-delay: 0.4s;
+        }
+        
+        .feature-badge:nth-child(3) {
+            animation-delay: 0.6s;
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .btn-submit-story {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border: none;
+            padding: 1.2rem 3rem;
+            border-radius: 50px;
+            font-size: 1.2rem;
+            font-weight: 700;
+            color: white;
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.4);
+            transition: all 0.3s ease;
+        }
+        
+        .btn-submit-story:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 15px 40px rgba(102, 126, 234, 0.6);
+        }
+        
+        .btn-submit-story:active {
+            transform: translateY(-1px);
+        }
+        
+        .btn-content {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .btn-shine {
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.3), transparent);
+            transition: left 0.5s;
+        }
+        
+        .btn-submit-story:hover .btn-shine {
+            left: 100%;
+        }
+        
+        @media (max-width: 768px) {
+            .story-card {
+                min-width: 320px;
+                padding: 1.5rem;
+            }
+            
+            .international-stories-section h2 {
+                font-size: 1.8rem;
+            }
+            
+            .story-flag {
+                font-size: 2rem;
+            }
+            
+            .cta-content-wrapper {
+                flex-direction: column;
+                text-align: center;
+                padding: 2rem;
+            }
+            
+            .cta-text h2 {
+                font-size: 2rem;
+                justify-content: center;
+            }
+            
+            .cta-features {
+                justify-content: center;
+            }
+            
+            .auto-toggle-btn {
+                top: -50px;
+                font-size: 0.9rem;
+                padding: 0.6rem 1.2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <i class="fas fa-graduation-cap"></i>
+                <span class="college-name">YM College Virtual Tour</span>
+            </div>
+            
+            <div class="nav-content">
+                <ul class="nav-menu" id="navMenu">
+                    <li><a href="index.html"><i class="fas fa-home"></i> <span data-translate="nav.home">Home</span></a></li>
+                    <li><a href="about.html"><i class="fas fa-info-circle"></i> <span data-translate="nav.about">About Us</span></a></li>
+                    <li><a href="blogs.html"><i class="fas fa-blog"></i> <span data-translate="nav.blogs">Blogs</span></a></li>
+                    <li><a href="student.html" class="active"><i class="fas fa-users"></i> <span data-translate="nav.student">Student Voice</span></a></li>
+                    <li><a href="contact.html"><i class="fas fa-envelope"></i> <span data-translate="nav.contact">Contact Us</span></a></li>
+                    <li class="nav-cta"><a href="auth.html" class="btn btn-primary"><i class="fas fa-sign-in-alt"></i> <span data-translate="nav.login">Login</span></a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="student-hero">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <h1 class="hero-title">Student Voice</h1>
+            <p class="hero-subtitle">Real stories from real students about their campus experience</p>
+        </div>
+    </section>
+
+    <!-- Filter Section -->
+    <section class="filter-section">
+        <div class="container">
+            <div class="filter-controls">
+                <button class="filter-btn active" data-filter="all">
+                    <i class="fas fa-th"></i> All Stories
+                </button>
+                <button class="filter-btn" data-filter="featured">
+                    <i class="fas fa-star"></i> Featured
+                </button>
+                <button class="filter-btn" data-program="Computer Science">
+                    <i class="fas fa-laptop-code"></i> Computer Science
+                </button>
+                <button class="filter-btn" data-program="Commerce">
+                    <i class="fas fa-chart-line"></i> Commerce
+                </button>
+                <button class="filter-btn" data-program="Arts">
+                    <i class="fas fa-palette"></i> Arts
+                </button>
+                <button class="filter-btn" data-program="Physics">
+                    <i class="fas fa-atom"></i> Physics
+                </button>
+                <button class="filter-btn" data-program="Microbiology">
+                    <i class="fas fa-microscope"></i> Microbiology
+                </button>
+                <button class="filter-btn" data-program="Chemistry">
+                    <i class="fas fa-flask"></i> Chemistry
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Statistics Section -->
+    <section class="student-stats">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-item">
+                    <div class="stat-number" id="totalTestimonials">0</div>
+                    <div class="stat-label">Student Stories</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">4.8/5</div>
+                    <div class="stat-label">Average Rating</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">95%</div>
+                    <div class="stat-label">Satisfaction Rate</div>
+                </div>
+                <div class="stat-item">
+                    <div class="stat-number">6</div>
+                    <div class="stat-label">Departments</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Testimonials Grid -->
+    <section class="testimonials-section">
+        <div class="container">
+            <div class="section-header-wrapper">
+                <div class="section-header">
+                    <div>
+                        <h2>What Our Students Say</h2>
+                        <p>Discover authentic experiences from students across different programs</p>
+                    </div>
+                    <button type="button" class="btn btn-primary btn-lg write-review-btn" onclick="showReviewForm()">
+                        <i class="fas fa-pen"></i> Write a Review
+                    </button>
+                </div>
+
+                <!-- Inline Review Form -->
+                <div id="inlineReviewForm" class="inline-review-form" style="display: none;">
+                <div class="review-form-card">
+                    <div class="review-form-header">
+                        <h3><i class="fas fa-share-alt"></i> Share Your Experience</h3>
+                        <button class="btn-close-inline" onclick="closeInlineReviewForm()">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    </div>
+                    
+                    <form id="inlineTestimonialForm">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="inlineReviewerName">Full Name *</label>
+                                <input type="text" id="inlineReviewerName" name="name" required>
+                            </div>
+                            <div class="form-group">
+                                <label for="inlineReviewerProgram">Program/Department *</label>
+                                <input type="text" id="inlineReviewerProgram" name="program" required 
+                                       placeholder="e.g., Computer Science, Mathematics">
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="inlineReviewerYear">Year *</label>
+                                <input type="number" id="inlineReviewerYear" name="year" required 
+                                       placeholder="e.g., 2024" min="1900" max="2100">
+                            </div>
+                            <div class="form-group">
+                                <label for="inlineReviewerRating">Rating *</label>
+                                <div class="star-rating-input">
+                                    <input type="radio" name="inlineRating" value="5" id="inlineStar5">
+                                    <label for="inlineStar5"><i class="fas fa-star"></i></label>
+                                    <input type="radio" name="inlineRating" value="4" id="inlineStar4">
+                                    <label for="inlineStar4"><i class="fas fa-star"></i></label>
+                                    <input type="radio" name="inlineRating" value="3" id="inlineStar3">
+                                    <label for="inlineStar3"><i class="fas fa-star"></i></label>
+                                    <input type="radio" name="inlineRating" value="2" id="inlineStar2">
+                                    <label for="inlineStar2"><i class="fas fa-star"></i></label>
+                                    <input type="radio" name="inlineRating" value="1" id="inlineStar1">
+                                    <label for="inlineStar1"><i class="fas fa-star"></i></label>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="inlineReviewContent">Your Review *</label>
+                            <textarea id="inlineReviewContent" name="content" rows="6" required 
+                                      maxlength="1000" placeholder="Share your experience..."></textarea>
+                            <span class="char-count-inline">0/1000</span>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="inlineReviewerPosition">Current Position (Optional)</label>
+                                <input type="text" id="inlineReviewerPosition" name="position" 
+                                       placeholder="e.g., Software Engineer">
+                            </div>
+                            <div class="form-group">
+                                <label for="inlineReviewerCompany">Company/Organization (Optional)</label>
+                                <input type="text" id="inlineReviewerCompany" name="company" 
+                                       placeholder="e.g., Google">
+                            </div>
+                        </div>
+
+                        <!-- File Attachments Section -->
+                        <div class="form-group">
+                            <label><i class="fas fa-paperclip"></i> Attachments (Optional)</label>
+                            <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1rem;">Upload photos, videos, or PDF documents to enhance your story</p>
+                            
+                            <!-- Photo Upload -->
+                            <div class="file-upload-section" style="margin-bottom: 1rem;">
+                                <label for="inlineReviewPhoto" class="file-upload-label" style="display: inline-block; padding: 0.5rem 1rem; background: var(--bg-tertiary); border: 1px solid var(--border-color); border-radius: var(--border-radius-md); cursor: pointer;">
+                                    <i class="fas fa-image"></i>
+                                    <span>Upload Photo</span>
+                                    <small style="display: block; font-size: 0.85rem; color: var(--text-secondary);">JPG, PNG, GIF (Max 5MB)</small>
+                                </label>
+                                <input type="file" id="inlineReviewPhoto" accept="image/*" style="display: none;" onchange="handleInlineFileSelect(this, 'inlinePhotoPreview')">
+                                <div id="inlinePhotoPreview" class="file-preview" style="margin-top: 0.5rem;"></div>
+                            </div>
+
+                            <!-- Video Upload -->
+                            <div class="file-upload-section" style="margin-bottom: 1rem;">
+                                <label for="inlineReviewVideo" class="file-upload-label" style="display: inline-block; padding: 0.5rem 1rem; background: var(--bg-tertiary); border: 1px solid var(--border-color); border-radius: var(--border-radius-md); cursor: pointer;">
+                                    <i class="fas fa-video"></i>
+                                    <span>Upload Video</span>
+                                    <small style="display: block; font-size: 0.85rem; color: var(--text-secondary);">MP4, WebM (Max 50MB)</small>
+                                </label>
+                                <input type="file" id="inlineReviewVideo" accept="video/*" style="display: none;" onchange="handleInlineFileSelect(this, 'inlineVideoPreview')">
+                                <div id="inlineVideoPreview" class="file-preview" style="margin-top: 0.5rem;"></div>
+                            </div>
+
+                            <!-- PDF Upload -->
+                            <div class="file-upload-section" style="margin-bottom: 1rem;">
+                                <label for="inlineReviewPDF" class="file-upload-label" style="display: inline-block; padding: 0.5rem 1rem; background: var(--bg-tertiary); border: 1px solid var(--border-color); border-radius: var(--border-radius-md); cursor: pointer;">
+                                    <i class="fas fa-file-pdf"></i>
+                                    <span>Upload PDF</span>
+                                    <small style="display: block; font-size: 0.85rem; color: var(--text-secondary);">PDF documents (Max 10MB)</small>
+                                </label>
+                                <input type="file" id="inlineReviewPDF" accept=".pdf" style="display: none;" onchange="handleInlineFileSelect(this, 'inlinePDFPreview')">
+                                <div id="inlinePDFPreview" class="file-preview" style="margin-top: 0.5rem;"></div>
+                            </div>
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="button" class="btn btn-secondary" onclick="closeInlineReviewForm()">
+                                Cancel
+                            </button>
+                            <button type="submit" class="btn btn-primary" id="inlineSubmitReviewBtn">
+                                <span class="btn-text">
+                                    <i class="fas fa-paper-plane"></i> Submit Review
+                                </span>
+                                <span class="btn-loader" style="display: none;">
+                                    <i class="fas fa-spinner fa-spin"></i> Submitting...
+                                </span>
+                            </button>
+                        </div>
+                    </form>
+
+                    <!-- Success Message -->
+                    <div id="inlineReviewSuccessMessage" class="alert alert-success" style="display: none;">
+                        <i class="fas fa-check-circle"></i>
+                        <div>
+                            <h4>Thank You!</h4>
+                            <p>Your review has been submitted and is pending approval.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            </div>
+
+            <div id="testimonialsGrid" class="testimonials-grid">
+                <!-- Current Student 1 -->
+                <div class="testimonial-card">
+                    <div class="testimonial-header">
+                        <div class="student-avatar">
+                            <i class="fas fa-user-graduate"></i>
+                        </div>
+                        <div class="student-info">
+                            <h3>Pratik Kumbhar</h3>
+                            <p class="student-program">B.Sc. Computer Science</p>
+                            <p class="student-year">Current Student - 3rd Year</p>
+                        </div>
+                        <div class="rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                    </div>
+                    <div class="testimonial-content">
+                        <p>"YM College has been an incredible journey for me. The Computer Science department offers cutting-edge curriculum with hands-on projects. The faculty members are always supportive and encourage innovation. I've participated in multiple hackathons and won several competitions, all thanks to the skills I learned here. The coding labs are well-equipped, and the E-Cell provides amazing opportunities for entrepreneurship. I'm grateful to be part of this institution!"</p>
+                    </div>
+                    <div class="testimonial-footer">
+                        <span class="badge">Current Student</span>
+                        <span class="date">October 2024</span>
+                    </div>
+                </div>
+
+                <!-- Current Student 2 -->
+                <div class="testimonial-card">
+                    <div class="testimonial-header">
+                        <div class="student-avatar">
+                            <i class="fas fa-user-graduate"></i>
+                        </div>
+                        <div class="student-info">
+                            <h3>Priya Thorat</h3>
+                            <p class="student-program">B.Com. Commerce</p>
+                            <p class="student-year">Current Student - 2nd Year</p>
+                        </div>
+                        <div class="rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                    </div>
+                    <div class="testimonial-content">
+                        <p>"The Commerce department at YM College is outstanding! The faculty brings real-world business experience into the classroom. I've learned so much about finance, accounting, and entrepreneurship. Being part of the E-Cell has been transformative - I've attended workshops, pitch competitions, and networking events with industry leaders. The college also helped me secure an internship at a leading firm. The campus life is vibrant with cultural events and clubs. Highly recommend YM College!"</p>
+                    </div>
+                    <div class="testimonial-footer">
+                        <span class="badge">Current Student</span>
+                        <span class="date">October 2024</span>
+                    </div>
+                </div>
+
+                <!-- Current Student 3 -->
+                <div class="testimonial-card">
+                    <div class="testimonial-header">
+                        <div class="student-avatar">
+                            <i class="fas fa-user-graduate"></i>
+                        </div>
+                        <div class="student-info">
+                            <h3>Sushil Yeole</h3>
+                            <p class="student-program">B.Sc. Physics</p>
+                            <p class="student-year">Current Student - 3rd Year</p>
+                        </div>
+                        <div class="rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star-half-alt"></i>
+                        </div>
+                    </div>
+                    <div class="testimonial-content">
+                        <p>"The Physics department has state-of-the-art laboratories and equipment. Our professors are highly qualified and passionate about teaching. I've had the opportunity to work on research projects in quantum mechanics and astrophysics. The college library has an excellent collection of reference books and journals. The annual science fest is always exciting with guest lectures from renowned scientists. YM College has prepared me well for my future in research and academia."</p>
+                    </div>
+                    <div class="testimonial-footer">
+                        <span class="badge">Current Student</span>
+                        <span class="date">October 2024</span>
+                    </div>
+                </div>
+
+                <!-- Current Student 4 -->
+                <div class="testimonial-card">
+                    <div class="testimonial-header">
+                        <div class="student-avatar">
+                            <i class="fas fa-user-graduate"></i>
+                        </div>
+                        <div class="student-info">
+                            <h3>Sneha Patil</h3>
+                            <p class="student-program">B.Sc. Microbiology</p>
+                            <p class="student-year">Current Student - 2nd Year</p>
+                        </div>
+                        <div class="rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                    </div>
+                    <div class="testimonial-content">
+                        <p>"Studying Microbiology at YM College has been an amazing experience! The labs are modern with advanced microscopes and equipment. Our faculty encourages us to think critically and conduct independent research. I've learned about bacteria, viruses, immunology, and biotechnology through practical experiments. The college also organizes industrial visits to pharmaceutical companies and research institutes. The supportive environment and excellent infrastructure make YM College the perfect place for aspiring microbiologists!"</p>
+                    </div>
+                    <div class="testimonial-footer">
+                        <span class="badge">Current Student</span>
+                        <span class="date">October 2024</span>
+                    </div>
+                </div>
+
+                <!-- Alumni 1 -->
+                <div class="testimonial-card featured">
+                    <div class="testimonial-header">
+                        <div class="student-avatar alumni">
+                            <i class="fas fa-user-tie"></i>
+                        </div>
+                        <div class="student-info">
+                            <h3>Anish Dahal</h3>
+                            <p class="student-program">B.Sc. Computer Science</p>
+                            <p class="student-year">Alumni - Class of 2023</p>
+                            <p class="student-position">Software Engineer at TCS</p>
+                        </div>
+                        <div class="rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                    </div>
+                    <div class="testimonial-content">
+                        <p>"YM College shaped my career in ways I never imagined. The Computer Science program provided a strong foundation in programming, algorithms, and software development. The faculty's guidance helped me crack campus placements at TCS. I was also part of the college's robotics team which won the national championship. The E-Cell initiatives taught me entrepreneurship skills that I use daily in my career. The friendships and memories I made here are priceless. Thank you, YM College, for everything!"</p>
+                    </div>
+                    <div class="testimonial-footer">
+                        <span class="badge alumni-badge">Alumni</span>
+                        <span class="date">Class of 2023</span>
+                    </div>
+                </div>
+
+                <!-- Alumni 2 -->
+                <div class="testimonial-card featured">
+                    <div class="testimonial-header">
+                        <div class="student-avatar alumni">
+                            <i class="fas fa-user-tie"></i>
+                        </div>
+                        <div class="student-info">
+                            <h3>Rahul Deshmukh</h3>
+                            <p class="student-program">B.Com. Commerce</p>
+                            <p class="student-year">Alumni - Class of 2022</p>
+                            <p class="student-position">Financial Analyst at Deloitte</p>
+                        </div>
+                        <div class="rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                    </div>
+                    <div class="testimonial-content">
+                        <p>"My time at YM College's Commerce department was transformative. The curriculum perfectly balanced theory with practical applications. I participated in business case competitions, financial modeling workshops, and E-Cell events that built my analytical and presentation skills. The placement cell was incredibly supportive and helped me prepare for interviews. Today, as a Financial Analyst at Deloitte, I use the knowledge and skills I gained at YM College every single day. The college truly prepares you for the corporate world!"</p>
+                    </div>
+                    <div class="testimonial-footer">
+                        <span class="badge alumni-badge">Alumni</span>
+                        <span class="date">Class of 2022</span>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Load More Button -->
+            <div class="load-more-container" style="display: none;">
+                <button id="loadMoreBtn" class="btn btn-primary btn-lg">
+                    <i class="fas fa-plus-circle"></i> Load More Stories
+                </button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Featured Quote Section -->
+    <section class="featured-quote">
+        <div class="container">
+            <div class="quote-content">
+                <i class="fas fa-quote-left quote-icon"></i>
+                <blockquote id="featuredQuote">
+                    <p>This campus has transformed my life. The faculty, facilities, and community have exceeded all my expectations.</p>
+                    <footer>
+                        <strong>Sarah Johnson</strong>
+                        <span>Computer Science, Class of 2024</span>
+                    </footer>
+                </blockquote>
+            </div>
+        </div>
+    </section>
+
+    <!-- International Student Stories Marquee -->
+    <section class="international-stories-section">
+        <div class="container">
+            <div class="section-header" style="text-align: center; margin-bottom: 2rem;">
+                <h2><i class="fas fa-globe-americas"></i> Global Student Voices</h2>
+                <p style="color: var(--text-secondary); font-size: 1.1rem;">Hear from our international students across the world</p>
+            </div>
+            
+            <div class="marquee-container">
+                <!-- Auto/Manual Toggle Button -->
+                <button class="auto-toggle-btn" id="autoToggleBtn" onclick="toggleAutoMode()" aria-label="Toggle Auto/Manual">
+                    <i class="fas fa-play"></i>
+                    <span>Auto</span>
+                </button>
+                
+                <!-- Slider Navigation -->
+                <button class="slider-nav prev" onclick="moveSlide(-1)" aria-label="Previous">
+                    <i class="fas fa-chevron-left"></i>
+                </button>
+                <button class="slider-nav next" onclick="moveSlide(1)" aria-label="Next">
+                    <i class="fas fa-chevron-right"></i>
+                </button>
+                
+                <div class="marquee-content" id="storiesSlider">
+                    <!-- Story 1 - Nepal -->
+                    <div class="story-card">
+                        <div class="story-flag">🇳🇵</div>
+                        <div class="story-header">
+                            <h4>Rajesh Sharma</h4>
+                            <p class="story-location">Kathmandu, Nepal</p>
+                            <p class="story-program">International Student - Computer Science</p>
+                        </div>
+                        <div class="story-rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <p class="story-text">"Coming from Nepal to YM College was the best decision of my life. The Computer Science program is world-class, and the faculty's dedication to student success is remarkable. I've gained skills that will help me build a career in tech!"</p>
+                    </div>
+
+                    <!-- Story 2 - Iran -->
+                    <div class="story-card">
+                        <div class="story-flag">🇮🇷</div>
+                        <div class="story-header">
+                            <h4>Amir Hosseini</h4>
+                            <p class="story-location">Tehran, Iran</p>
+                            <p class="story-program">Research Scholar - Physics</p>
+                        </div>
+                        <div class="story-rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <p class="story-text">"The Physics department at YM College has exceptional research facilities. My professors encouraged innovative thinking, and I was able to collaborate on groundbreaking research. The multicultural environment enriched my academic journey immensely."</p>
+                    </div>
+
+                    <!-- Story 3 - Iraq -->
+                    <div class="story-card">
+                        <div class="story-flag">🇮🇶</div>
+                        <div class="story-header">
+                            <h4>Fatima Al-Rashid</h4>
+                            <p class="story-location">Baghdad, Iraq</p>
+                            <p class="story-program">International Student - Microbiology</p>
+                        </div>
+                        <div class="story-rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <p class="story-text">"YM College provided me with cutting-edge laboratory facilities and mentorship that exceeded my expectations. The supportive community and cultural exchange programs helped me feel at home while pursuing my passion for microbiology."</p>
+                    </div>
+
+                    <!-- Story 4 - South Africa -->
+                    <div class="story-card">
+                        <div class="story-flag">🇿🇦</div>
+                        <div class="story-header">
+                            <h4>Thabo Mbeki</h4>
+                            <p class="story-location">Johannesburg, South Africa</p>
+                            <p class="story-program">Exchange Student - Commerce</p>
+                        </div>
+                        <div class="story-rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <p class="story-text">"The Commerce department's practical approach to business education is outstanding. The E-Cell initiatives and startup mentorship programs gave me invaluable insights into entrepreneurship. I'm grateful for the global perspective I gained here!"</p>
+                    </div>
+
+                    <!-- Story 5 - Bangladesh -->
+                    <div class="story-card">
+                        <div class="story-flag">🇧🇩</div>
+                        <div class="story-header">
+                            <h4>Nusrat Rahman</h4>
+                            <p class="story-location">Dhaka, Bangladesh</p>
+                            <p class="story-program">International Student - Chemistry</p>
+                        </div>
+                        <div class="story-rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <p class="story-text">"The Chemistry department has state-of-the-art labs and dedicated faculty who genuinely care about student success. The research opportunities and collaborative environment helped me develop both academically and personally. Highly recommend YM College!"</p>
+                    </div>
+
+                    <!-- Story 6 - South Sudan -->
+                    <div class="story-card">
+                        <div class="story-flag">🇸🇸</div>
+                        <div class="story-header">
+                            <h4>James Deng</h4>
+                            <p class="story-location">Juba, South Sudan</p>
+                            <p class="story-program">International Student - Arts & Literature</p>
+                        </div>
+                        <div class="story-rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <p class="story-text">"The Arts department at YM College offers a beautiful fusion of traditional and contemporary studies. The cultural festivals and literary events enriched my understanding of diverse perspectives. I'm proud to represent South Sudan here!"</p>
+                    </div>
+
+                    <!-- Duplicate for seamless loop -->
+                    <div class="story-card">
+                        <div class="story-flag">🇳🇵</div>
+                        <div class="story-header">
+                            <h4>Rajesh Sharma</h4>
+                            <p class="story-location">Kathmandu, Nepal</p>
+                            <p class="story-program">International Student - Computer Science</p>
+                        </div>
+                        <div class="story-rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <p class="story-text">"Coming from Nepal to YM College was the best decision of my life. The Computer Science program is world-class, and the faculty's dedication to student success is remarkable. I've gained skills that will help me build a career in tech!"</p>
+                    </div>
+
+                    <div class="story-card">
+                        <div class="story-flag">🇮🇷</div>
+                        <div class="story-header">
+                            <h4>Amir Hosseini</h4>
+                            <p class="story-location">Tehran, Iran</p>
+                            <p class="story-program">Research Scholar - Physics</p>
+                        </div>
+                        <div class="story-rating">
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                            <i class="fas fa-star"></i>
+                        </div>
+                        <p class="story-text">"The Physics department at YM College has exceptional research facilities. My professors encouraged innovative thinking, and I was able to collaborate on groundbreaking research. The multicultural environment enriched my academic journey immensely."</p>
+                    </div>
+                </div>
+                
+                <!-- Slider Indicators -->
+                <div class="slider-indicators">
+                    <span class="indicator active" onclick="goToSlide(0)"></span>
+                    <span class="indicator" onclick="goToSlide(1)"></span>
+                    <span class="indicator" onclick="goToSlide(2)"></span>
+                    <span class="indicator" onclick="goToSlide(3)"></span>
+                    <span class="indicator" onclick="goToSlide(4)"></span>
+                    <span class="indicator" onclick="goToSlide(5)"></span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Share Your Story CTA -->
+    <section class="share-story-cta">
+        <div class="container">
+            <div class="cta-content-wrapper">
+                <div class="cta-icon-wrapper">
+                    <div class="cta-icon-circle">
+                        <i class="fas fa-pen-fancy"></i>
+                    </div>
+                    <div class="cta-icon-circle-bg"></div>
+                </div>
+                <div class="cta-content">
+                    <div class="cta-text">
+                        <h2><i class="fas fa-star"></i> Share Your Story</h2>
+                        <p>Are you a current student or alumni? We'd love to hear about your experience at YM College!</p>
+                        <div class="cta-features">
+                            <span class="feature-badge"><i class="fas fa-check-circle"></i> Quick & Easy</span>
+                            <span class="feature-badge"><i class="fas fa-image"></i> Add Photos/Videos</span>
+                            <span class="feature-badge"><i class="fas fa-trophy"></i> Get Featured</span>
+                        </div>
+                    </div>
+                    <div class="cta-actions">
+                        <button type="button" class="btn-submit-story" onclick="showReviewForm()">
+                            <span class="btn-content">
+                                <i class="fas fa-paper-plane"></i>
+                                <span>Submit Your Story</span>
+                            </span>
+                            <span class="btn-shine"></span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Our Departments Showcase -->
+    <section class="programs-showcase">
+        <div class="container">
+            <h2 class="section-title">Explore Our Departments</h2>
+            <div class="programs-grid">
+                <div class="program-card">
+                    <div class="program-icon">
+                        <i class="fas fa-laptop-code"></i>
+                    </div>
+                    <h3>Computer Science</h3>
+                    <p>AI, Machine Learning, Software Development & Cybersecurity</p>
+                    <a href="dept-computer-science.html" class="btn btn-sm btn-primary">Learn More</a>
+                </div>
+
+                <div class="program-card">
+                    <div class="program-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3>Commerce</h3>
+                    <p>Finance, Accounting, Business & E-Cell Initiatives</p>
+                    <a href="dept-commerce.html" class="btn btn-sm btn-primary">Learn More</a>
+                </div>
+
+                <div class="program-card">
+                    <div class="program-icon">
+                        <i class="fas fa-palette"></i>
+                    </div>
+                    <h3>Arts</h3>
+                    <p>Languages, Literature, History & Social Sciences</p>
+                    <a href="dept-arts.html" class="btn btn-sm btn-primary">Learn More</a>
+                </div>
+
+                <div class="program-card">
+                    <div class="program-icon">
+                        <i class="fas fa-atom"></i>
+                    </div>
+                    <h3>Physics</h3>
+                    <p>Quantum Mechanics, Electronics & Astrophysics</p>
+                    <a href="dept-physics.html" class="btn btn-sm btn-primary">Learn More</a>
+                </div>
+
+                <div class="program-card">
+                    <div class="program-icon">
+                        <i class="fas fa-microscope"></i>
+                    </div>
+                    <h3>Microbiology</h3>
+                    <p>Bacteriology, Virology, Immunology & Biotechnology</p>
+                    <a href="dept-microbiology.html" class="btn btn-sm btn-primary">Learn More</a>
+                </div>
+
+                <div class="program-card">
+                    <div class="program-icon">
+                        <i class="fas fa-flask"></i>
+                    </div>
+                    <h3>Chemistry</h3>
+                    <p>Organic, Inorganic, Physical & Analytical Chemistry</p>
+                    <a href="dept-chemistry.html" class="btn btn-sm btn-primary">Learn More</a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Modern Footer -->
+    <footer class="modern-footer">
+        <div class="footer-wave">
+            <svg viewBox="0 0 1200 120" preserveAspectRatio="none">
+                <path d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V0H0V27.35A600.21,600.21,0,0,0,321.39,56.44Z" fill="currentColor"></path>
+            </svg>
+        </div>
+        
+        <div class="container">
+            <!-- Main Footer Content -->
+            <div class="footer-main">
+                <!-- About Section -->
+                <div class="footer-col footer-about">
+                    <div class="footer-logo">
+                        <i class="fas fa-graduation-cap"></i>
+                        <h3>YM College</h3>
+                    </div>
+                    <p class="footer-description" data-translate="footer.description">
+                        Bharati Vidyapeeth Yashwantrao Mohite College - NAAC A++ Accredited. Empowering students with quality education and holistic development since 1964.
+                    </p>
+                    <div class="footer-stats">
+                        <div class="stat-item">
+                            <i class="fas fa-users"></i>
+                            <div>
+                                <strong>5000+</strong>
+                                <span data-translate="stats.students">Students</span>
+                            </div>
+                        </div>
+                        <div class="stat-item">
+                            <i class="fas fa-chalkboard-teacher"></i>
+                            <div>
+                                <strong>200+</strong>
+                                <span data-translate="stats.faculty">Faculty</span>
+                            </div>
+                        </div>
+                        <div class="stat-item">
+                            <i class="fas fa-award"></i>
+                            <div>
+                                <strong>A++</strong>
+                                <span data-translate="stats.naacGrade">NAAC Grade</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quick Links -->
+                <div class="footer-col">
+                    <h4><i class="fas fa-link"></i> <span data-translate="footer.quickLinks">Quick Links</span></h4>
+                    <ul class="footer-links">
+                        <li><a href="index.html"><i class="fas fa-chevron-right"></i> <span data-translate="nav.home">Home</span></a></li>
+                        <li><a href="about.html"><i class="fas fa-chevron-right"></i> <span data-translate="nav.about">About Us</span></a></li>
+                        <li><a href="virtual-tour-clean.html"><i class="fas fa-vr-cardboard"></i> <span data-translate="footer.virtualTour">Virtual Tour</span></a></li>
+                        <li><a href="virtual-tour-360.html"><i class="fas fa-globe"></i> 360° Tour Gallery</a></li>
+                        <li><a href="blogs.html"><i class="fas fa-chevron-right"></i> <span data-translate="nav.blogs">Blogs</span></a></li>
+                        <li><a href="student.html"><i class="fas fa-chevron-right"></i> <span data-translate="nav.student">Student Voice</span></a></li>
+                        <li><a href="contact.html"><i class="fas fa-chevron-right"></i> <span data-translate="nav.contact">Contact Us</span></a></li>
+                        <li><a href="http://49.248.145.37:98/" target="_blank"><i class="fas fa-chevron-right"></i> <span data-translate="footer.applyNow">Apply Now</span></a></li>
+                    </ul>
+                </div>
+
+                <!-- Academics -->
+                <div class="footer-col">
+                    <h4><i class="fas fa-graduation-cap"></i> <span data-translate="footer.academics">Academics</span></h4>
+                    <ul class="footer-links">
+                        <li><a href="dept-computer-science.html"><i class="fas fa-chevron-right"></i> Computer Science</a></li>
+                        <li><a href="dept-physics.html"><i class="fas fa-chevron-right"></i> Physics</a></li>
+                        <li><a href="dept-chemistry.html"><i class="fas fa-chevron-right"></i> Chemistry</a></li>
+                        <li><a href="dept-microbiology.html"><i class="fas fa-chevron-right"></i> Microbiology</a></li>
+                        <li><a href="dept-commerce.html"><i class="fas fa-chevron-right"></i> Commerce</a></li>
+                        <li><a href="dept-arts.html"><i class="fas fa-chevron-right"></i> Arts</a></li>
+                    </ul>
+                </div>
+
+                <!-- Contact Info -->
+                <div class="footer-col">
+                    <h4><i class="fas fa-address-book"></i> <span data-translate="footer.contactUs">Contact Us</span></h4>
+                    <ul class="footer-contact">
+                        <li>
+                            <i class="fas fa-map-marker-alt"></i>
+                            <div>
+                                <strong data-translate="footer.address">Address</strong>
+                                <p data-translate="footer.addressText">Erandwane, Pune, Maharashtra - 411038</p>
+                            </div>
+                        </li>
+                        <li>
+                            <i class="fas fa-phone"></i>
+                            <div>
+                                <strong data-translate="footer.phone">Phone</strong>
+                                <p>+91 20 1234 5678</p>
+                            </div>
+                        </li>
+                        <li>
+                            <i class="fas fa-envelope"></i>
+                            <div>
+                                <strong data-translate="footer.email">Email</strong>
+                                <p>info@ymcollege.edu.in</p>
+                            </div>
+                        </li>
+                        <li>
+                            <i class="fas fa-clock"></i>
+                            <div>
+                                <strong data-translate="footer.officeHours">Office Hours</strong>
+                                <p data-translate="footer.officeHoursText">Mon - Sat: 9:00 AM - 5:00 PM</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Social Media Section -->
+            <div class="footer-social-section">
+                <h4><i class="fas fa-share-alt"></i> <span data-translate="footer.connectWithUs">Connect With Us</span></h4>
+                <p class="social-description" data-translate="footer.socialDescription">Stay connected and follow us on social media for the latest updates</p>
+                <div class="social-links">
+                    <a href="#" class="social-link facebook" aria-label="Facebook" title="Follow us on Facebook">
+                        <i class="fab fa-facebook-f"></i>
+                    </a>
+                    <a href="#" class="social-link twitter" aria-label="Twitter" title="Follow us on Twitter">
+                        <i class="fab fa-twitter"></i>
+                    </a>
+                    <a href="#" class="social-link instagram" aria-label="Instagram" title="Follow us on Instagram">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+                    <a href="#" class="social-link linkedin" aria-label="LinkedIn" title="Connect on LinkedIn">
+                        <i class="fab fa-linkedin-in"></i>
+                    </a>
+                    <a href="#" class="social-link youtube" aria-label="YouTube" title="Subscribe on YouTube">
+                        <i class="fab fa-youtube"></i>
+                    </a>
+                    <a href="https://medium.com/@anishdahal" target="_blank" class="social-link medium" aria-label="Medium" title="Read on Medium">
+                        <i class="fab fa-medium"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Newsletter Section -->
+            <div class="footer-newsletter">
+                <div class="newsletter-content">
+                    <div class="newsletter-text">
+                        <i class="fas fa-envelope-open-text"></i>
+                        <div>
+                            <h4 data-translate="footer.newsletter">Subscribe to Our Newsletter</h4>
+                            <p data-translate="footer.newsletterDesc">Get the latest updates, news, and events delivered to your inbox</p>
+                        </div>
+                    </div>
+                    <form class="newsletter-form" id="newsletterForm">
+                        <input type="email" data-translate="footer.emailPlaceholder" placeholder="Enter your email address" required>
+                        <button type="submit">
+                            <i class="fas fa-paper-plane"></i> <span data-translate="footer.subscribe">Subscribe</span>
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Footer Bottom -->
+            <div class="footer-bottom">
+                <div class="footer-bottom-content">
+                    <div class="footer-copyright">
+                        <p>&copy; 2025 <strong>YM College Virtual Tour</strong> | All Rights Reserved</p>
+                    </div>
+                    <div class="footer-credit">
+                        <p>Designed & Developed by <strong>Passa Group</strong></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Back to Top Button -->
+        <button class="back-to-top" id="backToTop" aria-label="Back to top">
+            <i class="fas fa-arrow-up"></i>
+        </button>
+    </footer>
+
+    <script src="js/config.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/student.js"></script>
+    
+    <!-- Theme System -->
+    <script src="js/theme-manager.js"></script>
+    <script src="js/device-toggle.js"></script>
+    
+    <!-- File Upload Handler -->
+    <script>
+        function handleInlineFileSelect(input, previewId) {
+            const preview = document.getElementById(previewId);
+            const file = input.files[0];
+            
+            if (file) {
+                const fileSize = (file.size / (1024 * 1024)).toFixed(2); // Size in MB
+                const fileName = file.name;
+                
+                // Check file size limits
+                const maxSize = input.accept.includes('video') ? 50 : (input.accept.includes('pdf') ? 10 : 5);
+                if (fileSize > maxSize) {
+                    alert(`File size exceeds ${maxSize}MB limit. Please choose a smaller file.`);
+                    input.value = '';
+                    preview.innerHTML = '';
+                    return;
+                }
+                
+                // Display file info
+                preview.innerHTML = `
+                    <div style="display: flex; align-items: center; gap: 0.5rem; padding: 0.5rem; background: var(--bg-secondary); border-radius: var(--border-radius-sm); margin-top: 0.5rem;">
+                        <i class="fas fa-check-circle" style="color: var(--success-color);"></i>
+                        <span style="flex: 1; font-size: 0.9rem;">${fileName} (${fileSize} MB)</span>
+                        <button type="button" onclick="clearInlineFile('${input.id}', '${previewId}')" style="background: none; border: none; color: var(--danger-color); cursor: pointer;">
+                            <i class="fas fa-times"></i>
+                        </button>
+                    </div>
+                `;
+            }
+        }
+        
+        function clearInlineFile(inputId, previewId) {
+            document.getElementById(inputId).value = '';
+            document.getElementById(previewId).innerHTML = '';
+        }
+    </script>
+    
+    <!-- International Stories Slider Script -->
+    <script>
+        let isAutoMode = true;
+        let isManualControl = false;
+        const slider = document.getElementById('storiesSlider');
+        const toggleBtn = document.getElementById('autoToggleBtn');
+        
+        function toggleAutoMode() {
+            isAutoMode = !isAutoMode;
+            
+            if (isAutoMode) {
+                // Switch to Auto mode
+                slider.classList.remove('paused');
+                toggleBtn.classList.remove('manual-mode');
+                toggleBtn.innerHTML = '<i class="fas fa-play"></i><span>Auto</span>';
+            } else {
+                // Switch to Manual mode
+                slider.classList.add('paused');
+                toggleBtn.classList.add('manual-mode');
+                toggleBtn.innerHTML = '<i class="fas fa-hand-pointer"></i><span>Manual</span>';
+            }
+        }
+        
+        function moveSlide(direction) {
+            // Only work in manual mode or temporarily pause auto
+            if (!isAutoMode) {
+                // Get current transform value
+                const style = window.getComputedStyle(slider);
+                const matrix = new DOMMatrix(style.transform);
+                const currentX = matrix.m41;
+                
+                // Calculate card width (400px + 32px gap)
+                const cardWidth = 432;
+                
+                // Calculate new position
+                let newX = currentX + (direction * -cardWidth);
+                
+                // Apply smooth transition
+                slider.style.transition = 'transform 0.5s ease-in-out';
+                slider.style.transform = `translateX(${newX}px)`;
+                
+                // Update indicators based on position
+                updateIndicators(newX);
+                
+                // Remove transition after animation
+                setTimeout(() => {
+                    slider.style.transition = '';
+                }, 500);
+            } else {
+                // In auto mode, temporarily pause for manual control
+                isManualControl = true;
+                slider.classList.add('paused');
+                
+                const style = window.getComputedStyle(slider);
+                const matrix = new DOMMatrix(style.transform);
+                const currentX = matrix.m41;
+                const cardWidth = 432;
+                let newX = currentX + (direction * -cardWidth);
+                
+                slider.style.transition = 'transform 0.5s ease-in-out';
+                slider.style.transform = `translateX(${newX}px)`;
+                updateIndicators(newX);
+                
+                // Resume auto after 3 seconds
+                setTimeout(() => {
+                    slider.style.transition = '';
+                    slider.classList.remove('paused');
+                    isManualControl = false;
+                }, 3000);
+            }
+        }
+        
+        function goToSlide(index) {
+            // Calculate position for the selected slide
+            const cardWidth = 432;
+            const newX = -(index * cardWidth);
+            
+            if (!isAutoMode) {
+                // Manual mode - direct jump
+                slider.style.transition = 'transform 0.5s ease-in-out';
+                slider.style.transform = `translateX(${newX}px)`;
+                updateIndicators(newX);
+                
+                setTimeout(() => {
+                    slider.style.transition = '';
+                }, 500);
+            } else {
+                // Auto mode - temporary pause
+                isManualControl = true;
+                slider.classList.add('paused');
+                
+                slider.style.transition = 'transform 0.5s ease-in-out';
+                slider.style.transform = `translateX(${newX}px)`;
+                updateIndicators(newX);
+                
+                // Resume auto after 3 seconds
+                setTimeout(() => {
+                    slider.style.transition = '';
+                    slider.classList.remove('paused');
+                    isManualControl = false;
+                }, 3000);
+            }
+        }
+        
+        function updateIndicators(currentX) {
+            const cardWidth = 432;
+            const currentIndex = Math.abs(Math.round(currentX / cardWidth)) % 6;
+            
+            document.querySelectorAll('.indicator').forEach((indicator, index) => {
+                indicator.classList.toggle('active', index === currentIndex);
+            });
+        }
+        
+        // Initialize
+        document.addEventListener('DOMContentLoaded', () => {
+            // Pause marquee on hover for better UX
+            const marqueeContainer = document.querySelector('.marquee-container');
+            if (marqueeContainer) {
+                marqueeContainer.addEventListener('mouseenter', () => {
+                    if (!isManualControl) {
+                        slider.classList.add('paused');
+                    }
+                });
+                marqueeContainer.addEventListener('mouseleave', () => {
+                    if (!isManualControl) {
+                        slider.classList.remove('paused');
+                    }
+                });
+            }
+            
+            // Set first indicator as active
+            const firstIndicator = document.querySelector('.indicator');
+            if (firstIndicator) {
+                firstIndicator.classList.add('active');
+            }
+        });
+    </script>
+</body>
+</html>

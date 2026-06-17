@@ -1,0 +1,756 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="YMC Virtual Tour - Bharati Vidyapeeth Yashwantrao Mohite College, Pune. NAAC A++ Accredited. Explore our campus through immersive 360° virtual tours.">
+    <title>YMC Virtual Tour | Bharati Vidyapeeth YM College Pune</title>
+    <link rel="stylesheet" href="css/responsive-system.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/navbar.css">
+    <link rel="stylesheet" href="css/preloader.css">
+    <link rel="stylesheet" href="css/home-enhancements.css">
+    <link rel="stylesheet" href="css/index-enhancements.css">
+    <link rel="stylesheet" href="css/index-modern-v2.css">
+    <link rel="stylesheet" href="css/highlights-modern.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://unpkg.com/aos@2.3.1/dist/aos.css">
+    
+    <!-- PWA Configuration -->
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#667eea">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+    <meta name="apple-mobile-web-app-title" content="YM Tour">
+    
+    <!-- Feature Styles -->
+    <link rel="stylesheet" href="css/pwa-styles.css">
+    <link rel="stylesheet" href="css/smart-search.css">
+    <link rel="stylesheet" href="css/progress-badges.css">
+    <link rel="stylesheet" href="css/blog-reactions.css">
+    <link rel="stylesheet" href="css/device-toggle.css">
+    <link rel="stylesheet" href="css/theme-modes.css">
+    
+    <!-- Translation System -->
+    <link rel="stylesheet" href="css/translator.css">
+</head>
+<body>
+    <!-- Preloader -->
+    <div id="preloader" class="preloader">
+        <div class="preloader-content">
+            <div class="logo-animation">
+                <i class="fas fa-graduation-cap"></i>
+            </div>
+            <h2>YM College</h2>
+            <p>Bharati Vidyapeeth</p>
+            <div class="loading-bar">
+                <div class="loading-progress"></div>
+            </div>
+            <p class="loading-text">Loading Virtual Tour...</p>
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <i class="fas fa-graduation-cap"></i>
+                <span class="college-name">YM College Virtual Tour</span>
+            </div>
+            
+            <!-- Integrated Search Bar -->
+            <div class="navbar-search">
+                <div class="search-box-nav">
+                    <i class="fas fa-search search-icon"></i>
+                    <input type="text" id="smartSearchInput" placeholder="Search..." class="search-input-nav">
+                    <button class="search-clear" id="searchClear" style="display: none;">
+                        <i class="fas fa-times"></i>
+                    </button>
+                </div>
+                <div class="search-results-dropdown" id="searchResults" style="display: none;">
+                    <div class="search-suggestions">
+                        <h4><i class="fas fa-lightbulb"></i> Results</h4>
+                        <div id="searchSuggestions"></div>
+                    </div>
+                    <div class="search-recommendations" id="searchRecommendations">
+                        <h4><i class="fas fa-star"></i> Quick Access</h4>
+                        <div class="recommendation-chips">
+                            <span class="chip" data-search="Computer Science"><i class="fas fa-laptop-code"></i> Computer Science</span>
+                            <span class="chip" data-search="Admissions"><i class="fas fa-graduation-cap"></i> Admissions</span>
+                            <span class="chip" data-search="Virtual Tour"><i class="fas fa-vr-cardboard"></i> Virtual Tour</span>
+                            <span class="chip" data-search="Placements"><i class="fas fa-briefcase"></i> Placements</span>
+                            <span class="chip" data-search="Library"><i class="fas fa-book"></i> Library</span>
+                            <span class="chip" data-search="Sports"><i class="fas fa-basketball-ball"></i> Sports</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- Mobile Menu Toggle -->
+            <button class="mobile-menu-toggle" id="mobileMenuToggle" aria-label="Toggle menu" aria-expanded="false">
+                <i class="fas fa-bars"></i>
+            </button>
+            
+            <div class="nav-content">
+                <ul class="nav-menu" id="navMenu">
+                    <li><a href="index.html" class="active"><i class="fas fa-home"></i> <span data-translate="nav.home">Home</span></a></li>
+                    <li><a href="about.html"><i class="fas fa-info-circle"></i> <span data-translate="nav.about">About Us</span></a></li>
+                    <li class="dropdown">
+                        <a href="#" class="dropdown-toggle" id="programsToggle"><i class="fas fa-graduation-cap"></i> <span data-translate="nav.programs">Programs</span> <i class="fas fa-chevron-down"></i></a>
+                    </li>
+                    <li><a href="blogs.html"><i class="fas fa-blog"></i> <span data-translate="nav.blogs">Blogs</span></a></li>
+                    <li><a href="student.html"><i class="fas fa-users"></i> <span data-translate="nav.student">Student Voice</span></a></li>
+                    <li class="nav-cta"><a href="auth.html" class="btn btn-primary"><i class="fas fa-sign-in-alt"></i> <span data-translate="nav.login">Login</span></a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Programs Modal -->
+    <div class="programs-modal" id="programsModal">
+        <div class="modal-overlay" id="modalOverlay"></div>
+        <div class="modal-content">
+            <button class="modal-close" id="modalClose">
+                <i class="fas fa-times"></i>
+            </button>
+            <h2 class="modal-title">Our Programs</h2>
+            <p class="modal-subtitle">Explore our diverse range of academic programs</p>
+            
+            <div class="programs-grid">
+                <!-- Computer Science -->
+                <div class="program-card" data-dept="computer-science">
+                    <div class="program-icon">
+                        <i class="fas fa-laptop-code"></i>
+                    </div>
+                    <h3>Computer Science</h3>
+                    <p>B.Sc. in Computer Science</p>
+                    <div class="program-stats">
+                        <span><i class="fas fa-users"></i> 120 Students</span>
+                        <span><i class="fas fa-chalkboard-teacher"></i> 8 Faculty</span>
+                    </div>
+                    <button class="btn-view-details" onclick="viewDepartment('computer-science')">
+                        View Details <i class="fas fa-arrow-right"></i>
+                    </button>
+                </div>
+
+                <!-- Physics -->
+                <div class="program-card" data-dept="physics">
+                    <div class="program-icon">
+                        <i class="fas fa-atom"></i>
+                    </div>
+                    <h3>Physics</h3>
+                    <p>B.Sc. in Physics</p>
+                    <div class="program-stats">
+                        <span><i class="fas fa-users"></i> 85 Students</span>
+                        <span><i class="fas fa-chalkboard-teacher"></i> 6 Faculty</span>
+                    </div>
+                    <button class="btn-view-details" onclick="viewDepartment('physics')">
+                        View Details <i class="fas fa-arrow-right"></i>
+                    </button>
+                </div>
+
+                <!-- Chemistry -->
+                <div class="program-card" data-dept="chemistry">
+                    <div class="program-icon">
+                        <i class="fas fa-flask"></i>
+                    </div>
+                    <h3>Chemistry</h3>
+                    <p>B.Sc. in Chemistry</p>
+                    <div class="program-stats">
+                        <span><i class="fas fa-users"></i> 95 Students</span>
+                        <span><i class="fas fa-chalkboard-teacher"></i> 7 Faculty</span>
+                    </div>
+                    <button class="btn-view-details" onclick="viewDepartment('chemistry')">
+                        View Details <i class="fas fa-arrow-right"></i>
+                    </button>
+                </div>
+
+                <!-- Microbiology -->
+                <div class="program-card" data-dept="microbiology">
+                    <div class="program-icon">
+                        <i class="fas fa-microscope"></i>
+                    </div>
+                    <h3>Microbiology</h3>
+                    <p>B.Sc. in Microbiology</p>
+                    <div class="program-stats">
+                        <span><i class="fas fa-users"></i> 70 Students</span>
+                        <span><i class="fas fa-chalkboard-teacher"></i> 5 Faculty</span>
+                    </div>
+                    <button class="btn-view-details" onclick="viewDepartment('microbiology')">
+                        View Details <i class="fas fa-arrow-right"></i>
+                    </button>
+                </div>
+
+                <!-- Arts -->
+                <div class="program-card" data-dept="arts">
+                    <div class="program-icon">
+                        <i class="fas fa-palette"></i>
+                    </div>
+                    <h3>Arts</h3>
+                    <p>B.A. in Arts & Humanities</p>
+                    <div class="program-stats">
+                        <span><i class="fas fa-users"></i> 150 Students</span>
+                        <span><i class="fas fa-chalkboard-teacher"></i> 10 Faculty</span>
+                    </div>
+                    <button class="btn-view-details" onclick="viewDepartment('arts')">
+                        View Details <i class="fas fa-arrow-right"></i>
+                    </button>
+                </div>
+
+                <!-- Commerce -->
+                <div class="program-card" data-dept="commerce">
+                    <div class="program-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3>Commerce</h3>
+                    <p>B.Com. in Commerce</p>
+                    <div class="program-stats">
+                        <span><i class="fas fa-users"></i> 200 Students</span>
+                        <span><i class="fas fa-chalkboard-teacher"></i> 12 Faculty</span>
+                    </div>
+                    <button class="btn-view-details" onclick="viewDepartment('commerce')">
+                        View Details <i class="fas fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <div class="hero-overlay"></div>
+        <div class="hero-content">
+            <h1 class="hero-title" data-translate="hero.title">Welcome to Yashwantrao Mohite College</h1>
+            <p class="hero-subtitle" data-translate="hero.subtitle">Experience our world-class campus through immersive 360° virtual tours</p>
+            <div class="hero-buttons">
+                <a href="virtual-tour.html" class="btn btn-primary btn-lg"><i class="fas fa-vr-cardboard"></i> <span data-translate="hero.tour">Start 360° Tour</span></a>
+                <a href="http://49.248.145.37:98/" target="_blank" class="btn btn-accent btn-lg"><i class="fas fa-graduation-cap"></i> <span data-translate="hero.apply">Apply for Admission</span></a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Features Section -->
+    <section class="features">
+        <div class="container">
+            <h2 class="section-title" data-translate="features.title">Why Choose YM College Virtual Tour?</h2>
+            <div class="features-grid">
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-video"></i>
+                    </div>
+                    <h3 data-translate="features.360.title">360° Virtual Tours</h3>
+                    <p data-translate="features.360.desc">Explore every corner of our campus with immersive panoramic views</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-calendar-check"></i>
+                    </div>
+                    <h3 data-translate="features.booking.title">Easy Booking</h3>
+                    <p data-translate="features.booking.desc">Schedule personalized tours at your convenience</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h3 data-translate="features.ai.title">AI Guide - SrIsh</h3>
+                    <p data-translate="features.ai.desc">Get instant answers from our intelligent virtual assistant</p>
+                </div>
+                <div class="feature-card">
+                    <div class="feature-icon">
+                        <i class="fas fa-mobile-alt"></i>
+                    </div>
+                    <h3 data-translate="features.mobile.title">Mobile Friendly</h3>
+                    <p data-translate="features.mobile.desc">Access tours from any device, anywhere</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Campus Highlights -->
+    <section class="highlights" id="highlights">
+        <div class="container">
+            <h2 class="section-title" data-aos="fade-up" data-translate="highlights.title">Campus Highlights</h2>
+            <p class="section-subtitle" data-aos="fade-up" data-aos-delay="100" data-translate="highlights.subtitle">Discover what makes YM College exceptional</p>
+            <div class="highlights-grid">
+                <div class="highlight-card clickable" data-highlight="infrastructure" data-aos="zoom-in" data-aos-delay="100">
+                    <div class="highlight-image">
+                        <i class="fas fa-building"></i>
+                    </div>
+                    <div class="highlight-content">
+                        <h3 data-translate="highlights.infrastructure.title">Modern Infrastructure</h3>
+                        <p data-translate="highlights.infrastructure.desc">State-of-the-art classrooms with smart technology</p>
+                        <span class="click-indicator"><i class="fas fa-hand-pointer"></i> <span data-translate="common.clickExplore">Click to explore</span></span>
+                    </div>
+                </div>
+
+                <div class="highlight-card clickable" data-highlight="laboratories" data-aos="zoom-in" data-aos-delay="200">
+                    <div class="highlight-image">
+                        <i class="fas fa-flask"></i>
+                    </div>
+                    <div class="highlight-content">
+                        <h3 data-translate="highlights.labs.title">Advanced Laboratories</h3>
+                        <p data-translate="highlights.labs.desc">Well-equipped labs with latest technology</p>
+                        <span class="click-indicator"><i class="fas fa-hand-pointer"></i> Click to explore</span>
+                    </div>
+                </div>
+
+                <div class="highlight-card clickable" data-highlight="library" data-aos="zoom-in" data-aos-delay="300">
+                    <div class="highlight-image">
+                        <i class="fas fa-book-reader"></i>
+                    </div>
+                    <div class="highlight-content">
+                        <h3 data-translate="highlights.library.title">Digital Library</h3>
+                        <p data-translate="highlights.library.desc">50,000+ books and digital resources</p>
+                        <span class="click-indicator"><i class="fas fa-hand-pointer"></i> Click to explore</span>
+                    </div>
+                </div>
+
+                <div class="highlight-card clickable" data-highlight="sports" data-aos="zoom-in" data-aos-delay="400">
+                    <div class="highlight-image">
+                        <i class="fas fa-trophy"></i>
+                    </div>
+                    <div class="highlight-content">
+                        <h3 data-translate="highlights.sports.title">Sports Complex</h3>
+                        <p data-translate="highlights.sports.desc">Comprehensive sports and fitness facilities</p>
+                        <span class="click-indicator"><i class="fas fa-hand-pointer"></i> Click to explore</span>
+                    </div>
+                </div>
+
+                <div class="highlight-card clickable" data-highlight="wifi" data-aos="zoom-in" data-aos-delay="100">
+                    <div class="highlight-image">
+                        <i class="fas fa-wifi"></i>
+                    </div>
+                    <div class="highlight-content">
+                        <h3>Wi-Fi Campus</h3>
+                        <p>High-speed internet across campus</p>
+                        <span class="click-indicator"><i class="fas fa-hand-pointer"></i> Click to explore</span>
+                    </div>
+                </div>
+
+                <div class="highlight-card clickable" data-highlight="cafeteria" data-aos="zoom-in" data-aos-delay="200">
+                    <div class="highlight-image">
+                        <i class="fas fa-utensils"></i>
+                    </div>
+                    <div class="highlight-content">
+                        <h3>Cafeteria & Canteen</h3>
+                        <p>Hygienic dining with nutritious meals</p>
+                        <span class="click-indicator"><i class="fas fa-hand-pointer"></i> Click to explore</span>
+                    </div>
+                </div>
+
+                <div class="highlight-card clickable" data-highlight="transport" data-aos="zoom-in" data-aos-delay="300">
+                    <div class="highlight-image">
+                        <i class="fas fa-bus"></i>
+                    </div>
+                    <div class="highlight-content">
+                        <h3>Transport Facility</h3>
+                        <p>Safe bus service across Pune</p>
+                        <span class="click-indicator"><i class="fas fa-hand-pointer"></i> Click to explore</span>
+                    </div>
+                </div>
+
+                <div class="highlight-card clickable" data-highlight="placement" data-aos="zoom-in" data-aos-delay="400">
+                    <div class="highlight-image">
+                        <i class="fas fa-briefcase"></i>
+                    </div>
+                    <div class="highlight-content">
+                        <h3>Placement Cell</h3>
+                        <p>Excellent job opportunities and guidance</p>
+                        <span class="click-indicator"><i class="fas fa-hand-pointer"></i> Click to explore</span>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Highlight Detail Modal -->
+    <div class="highlight-modal" id="highlightModal">
+        <div class="modal-overlay" id="highlightOverlay"></div>
+        <div class="highlight-modal-content">
+            <button class="modal-close-btn" id="closeHighlightModal">
+                <i class="fas fa-times"></i>
+            </button>
+            <div class="modal-header">
+                <div class="modal-icon" id="modalIcon"></div>
+                <h2 id="modalTitle"></h2>
+            </div>
+            <div class="modal-body" id="modalBody"></div>
+        </div>
+    </div>
+
+    <!-- Admission CTA Section -->
+    <section class="admission-cta">
+        <div class="container">
+            <div class="cta-content">
+                <div class="cta-text">
+                    <h2>Ready to Join Yashwantrao Mohite College?</h2>
+                    <p>Start your journey towards academic excellence. Apply now and become part of our vibrant community!</p>
+                    <ul class="cta-features">
+                        <li><i class="fas fa-check-circle"></i> Quality Education</li>
+                        <li><i class="fas fa-check-circle"></i> Modern Infrastructure</li>
+                        <li><i class="fas fa-check-circle"></i> Experienced Faculty</li>
+                        <li><i class="fas fa-check-circle"></i> Placement Support</li>
+                    </ul>
+                </div>
+                <div class="cta-action">
+                    <a href="http://49.248.145.37:98/" target="_blank" class="btn btn-admission btn-xl">
+                        <i class="fas fa-graduation-cap"></i>
+                        <span>Apply for Admission</span>
+                        <small>Click here to start your application</small>
+                    </a>
+                    <p class="cta-note">Or <a href="virtual-tour.html">take a virtual tour</a> first</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quick Explore Section -->
+    <section class="quick-explore">
+        <div class="container">
+            <h2 class="section-title">Explore Campus Virtually</h2>
+            <p class="section-subtitle">Click below to start your immersive 360° campus tour</p>
+            <a href="virtual-tour.html" class="explore-btn">
+                <div class="explore-icon">
+                    <i class="fas fa-vr-cardboard"></i>
+                </div>
+                <h3>Launch Virtual Tour</h3>
+                <p>Experience our campus in 360°</p>
+            </a>
+        </div>
+    </section>
+
+    <!-- Modern Footer -->
+    <footer class="modern-footer">
+        <div class="footer-wave">
+            <svg viewBox="0 0 1200 120" preserveAspectRatio="none">
+                <path d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V0H0V27.35A600.21,600.21,0,0,0,321.39,56.44Z" fill="currentColor"></path>
+            </svg>
+        </div>
+        
+        <div class="container">
+            <!-- Main Footer Content -->
+            <div class="footer-main">
+                <!-- About Section -->
+                <div class="footer-col footer-about">
+                    <div class="footer-logo">
+                        <i class="fas fa-graduation-cap"></i>
+                        <h3>YM College</h3>
+                    </div>
+                    <p class="footer-description" data-translate="footer.description">
+                        Bharati Vidyapeeth Yashwantrao Mohite College - NAAC A++ Accredited. Empowering students with quality education and holistic development since 1964.
+                    </p>
+                    <div class="footer-stats">
+                        <div class="stat-item">
+                            <i class="fas fa-users"></i>
+                            <div>
+                                <strong>5000+</strong>
+                                <span data-translate="stats.students">Students</span>
+                            </div>
+                        </div>
+                        <div class="stat-item">
+                            <i class="fas fa-chalkboard-teacher"></i>
+                            <div>
+                                <strong>200+</strong>
+                                <span data-translate="stats.faculty">Faculty</span>
+                            </div>
+                        </div>
+                        <div class="stat-item">
+                            <i class="fas fa-award"></i>
+                            <div>
+                                <strong>A++</strong>
+                                <span data-translate="stats.naacGrade">NAAC Grade</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quick Links -->
+                <div class="footer-col">
+                    <h4><i class="fas fa-link"></i> <span data-translate="footer.quickLinks">Quick Links</span></h4>
+                    <ul class="footer-links">
+                        <li><a href="index.html"><i class="fas fa-chevron-right"></i> <span data-translate="nav.home">Home</span></a></li>
+                        <li><a href="about.html"><i class="fas fa-chevron-right"></i> <span data-translate="nav.about">About Us</span></a></li>
+                        <li><a href="virtual-tour-clean.html"><i class="fas fa-vr-cardboard"></i> <span data-translate="footer.virtualTour">Virtual Tour</span></a></li>
+                        <li><a href="virtual-tour-360.html"><i class="fas fa-globe"></i> 360° Tour Gallery</a></li>
+                        <li><a href="blogs.html"><i class="fas fa-chevron-right"></i> <span data-translate="nav.blogs">Blogs</span></a></li>
+                        <li><a href="student.html"><i class="fas fa-chevron-right"></i> <span data-translate="nav.student">Student Voice</span></a></li>
+                        <li><a href="contact.html"><i class="fas fa-chevron-right"></i> <span data-translate="nav.contact">Contact Us</span></a></li>
+                        <li><a href="http://49.248.145.37:98/" target="_blank"><i class="fas fa-chevron-right"></i> <span data-translate="footer.applyNow">Apply Now</span></a></li>
+                    </ul>
+                </div>
+
+                <!-- Academics -->
+                <div class="footer-col">
+                    <h4><i class="fas fa-graduation-cap"></i> <span data-translate="footer.academics">Academics</span></h4>
+                    <ul class="footer-links">
+                        <li><a href="dept-computer-science.html"><i class="fas fa-chevron-right"></i> Computer Science</a></li>
+                        <li><a href="dept-physics.html"><i class="fas fa-chevron-right"></i> Physics</a></li>
+                        <li><a href="dept-chemistry.html"><i class="fas fa-chevron-right"></i> Chemistry</a></li>
+                        <li><a href="dept-microbiology.html"><i class="fas fa-chevron-right"></i> Microbiology</a></li>
+                        <li><a href="dept-commerce.html"><i class="fas fa-chevron-right"></i> Commerce</a></li>
+                        <li><a href="dept-arts.html"><i class="fas fa-chevron-right"></i> Arts</a></li>
+                    </ul>
+                </div>
+
+                <!-- Contact Info -->
+                <div class="footer-col">
+                    <h4><i class="fas fa-address-book"></i> <span data-translate="footer.contactUs">Contact Us</span></h4>
+                    <ul class="footer-contact">
+                        <li>
+                            <i class="fas fa-map-marker-alt"></i>
+                            <div>
+                                <strong data-translate="footer.address">Address</strong>
+                                <p data-translate="footer.addressText">Erandwane, Pune, Maharashtra - 411038</p>
+                            </div>
+                        </li>
+                        <li>
+                            <i class="fas fa-phone"></i>
+                            <div>
+                                <strong data-translate="footer.phone">Phone</strong>
+                                <p>+91 20 1234 5678</p>
+                            </div>
+                        </li>
+                        <li>
+                            <i class="fas fa-envelope"></i>
+                            <div>
+                                <strong data-translate="footer.email">Email</strong>
+                                <p>info@ymcollege.edu.in</p>
+                            </div>
+                        </li>
+                        <li>
+                            <i class="fas fa-clock"></i>
+                            <div>
+                                <strong data-translate="footer.officeHours">Office Hours</strong>
+                                <p data-translate="footer.officeHoursText">Mon - Sat: 9:00 AM - 5:00 PM</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Social Media Section -->
+            <div class="footer-social-section">
+                <h4><i class="fas fa-share-alt"></i> <span data-translate="footer.connectWithUs">Connect With Us</span></h4>
+                <p class="social-description" data-translate="footer.socialDescription">Stay connected and follow us on social media for the latest updates</p>
+                <div class="social-links">
+                    <a href="#" class="social-link facebook" aria-label="Facebook" title="Follow us on Facebook">
+                        <i class="fab fa-facebook-f"></i>
+                    </a>
+                    <a href="#" class="social-link twitter" aria-label="Twitter" title="Follow us on Twitter">
+                        <i class="fab fa-twitter"></i>
+                    </a>
+                    <a href="#" class="social-link instagram" aria-label="Instagram" title="Follow us on Instagram">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+                    <a href="#" class="social-link linkedin" aria-label="LinkedIn" title="Connect on LinkedIn">
+                        <i class="fab fa-linkedin-in"></i>
+                    </a>
+                    <a href="#" class="social-link youtube" aria-label="YouTube" title="Subscribe on YouTube">
+                        <i class="fab fa-youtube"></i>
+                    </a>
+                    <a href="https://medium.com/@anishdahal" target="_blank" class="social-link medium" aria-label="Medium" title="Read on Medium">
+                        <i class="fab fa-medium"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Newsletter Section -->
+            <div class="footer-newsletter">
+                <div class="newsletter-content">
+                    <div class="newsletter-text">
+                        <i class="fas fa-envelope-open-text"></i>
+                        <div>
+                            <h4 data-translate="footer.newsletter">Subscribe to Our Newsletter</h4>
+                            <p data-translate="footer.newsletterDesc">Get the latest updates, news, and events delivered to your inbox</p>
+                        </div>
+                    </div>
+                    <form class="newsletter-form" id="newsletterForm">
+                        <input type="email" data-translate="footer.emailPlaceholder" placeholder="Enter your email address" required>
+                        <button type="submit">
+                            <i class="fas fa-paper-plane"></i> <span data-translate="footer.subscribe">Subscribe</span>
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Footer Bottom -->
+            <div class="footer-bottom">
+                <div class="footer-bottom-content">
+                    <div class="footer-copyright">
+                        <p>&copy; 2025 <strong>YM College Virtual Tour</strong> | All Rights Reserved</p>
+                    </div>
+                    <div class="footer-credit">
+                        <p>Designed & Developed by <strong>Passa Group</strong></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Back to Top Button -->
+        <button class="back-to-top" id="backToTop" aria-label="Back to top">
+            <i class="fas fa-arrow-up"></i>
+        </button>
+    </footer>
+
+    <!-- AI Chatbot (SrIsh) -->
+    <button class="chatbot-toggle" id="chatbotToggle">
+        <i class="fas fa-robot"></i>
+    </button>
+
+    <div class="chatbot-modal" id="chatbotModal">
+        <div class="chatbot-header">
+            <h4><i class="fas fa-robot"></i> SrIsh - AI Assistant</h4>
+            <button class="chatbot-close" id="chatbotClose">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="chatbot-body" id="chatbotBody">
+            <div class="chatbot-message bot-message">
+                <p>Hello! I'm SrIsh, your virtual guide. How can I help you today?</p>
+            </div>
+        </div>
+        <div class="chatbot-footer">
+            <input type="text" id="chatbotInput" placeholder="Ask me anything..." class="form-control">
+            <button id="chatbotSend" class="btn btn-primary">
+                <i class="fas fa-paper-plane"></i>
+            </button>
+            <button id="chatbotVoice" class="btn btn-secondary">
+                <i class="fas fa-microphone"></i>
+            </button>
+        </div>
+    </div>
+
+    <script src="js/config.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/main.js"></script>
+    <script src="js/i18n.js"></script>
+    <script src="js/auth-enhanced.js"></script>
+    <script src="js/chatbot.js"></script>
+    <script src="js/index-enhancements.js"></script>
+    <script src="js/index-search.js"></script>
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script src="js/highlights-interactive.js"></script>
+    
+    <!-- Preloader Script -->
+    <script>
+        window.addEventListener('load', function() {
+            const preloader = document.getElementById('preloader');
+            setTimeout(function() {
+                preloader.classList.add('fade-out');
+                setTimeout(function() {
+                    preloader.style.display = 'none';
+                }, 500);
+            }, 2000); // Show preloader for 2 seconds
+        });
+    </script>
+    
+    <!-- Mobile Menu Script -->
+    <script>
+        document.addEventListener('DOMContentLoaded', function() {
+            const mobileMenuToggle = document.getElementById('mobileMenuToggle');
+            const navContent = document.querySelector('.nav-content');
+            const dropdownToggles = document.querySelectorAll('.dropdown > a');
+
+            // Toggle mobile menu
+            if (mobileMenuToggle) {
+                mobileMenuToggle.addEventListener('click', function(e) {
+                    e.stopPropagation();
+                    navContent.classList.toggle('active');
+                    const isExpanded = this.getAttribute('aria-expanded') === 'true';
+                    this.setAttribute('aria-expanded', !isExpanded);
+                    
+                    // Change icon
+                    const icon = this.querySelector('i');
+                    if (navContent.classList.contains('active')) {
+                        icon.classList.remove('fa-bars');
+                        icon.classList.add('fa-times');
+                    } else {
+                        icon.classList.remove('fa-times');
+                        icon.classList.add('fa-bars');
+                    }
+                });
+            }
+
+            // Handle dropdown toggle on mobile
+            dropdownToggles.forEach(toggle => {
+                toggle.addEventListener('click', function(e) {
+                    if (window.innerWidth <= 900) {
+                        e.preventDefault();
+                        const parent = this.parentElement;
+                        
+                        // Close other dropdowns
+                        document.querySelectorAll('.dropdown').forEach(dropdown => {
+                            if (dropdown !== parent) {
+                                dropdown.classList.remove('active');
+                            }
+                        });
+                        
+                        parent.classList.toggle('active');
+                    }
+                });
+            });
+
+            // Close menu when clicking outside
+            document.addEventListener('click', function(e) {
+                if (!e.target.closest('.navbar')) {
+                    navContent.classList.remove('active');
+                    if (mobileMenuToggle) {
+                        mobileMenuToggle.setAttribute('aria-expanded', 'false');
+                        const icon = mobileMenuToggle.querySelector('i');
+                        icon.classList.remove('fa-times');
+                        icon.classList.add('fa-bars');
+                    }
+                    
+                    // Close all dropdowns
+                    document.querySelectorAll('.dropdown').forEach(dropdown => {
+                        dropdown.classList.remove('active');
+                    });
+                }
+            });
+
+            // Close menu when a nav link is clicked (except dropdown toggle)
+            const navLinks = document.querySelectorAll('.nav-menu a:not(.dropdown-toggle)');
+            navLinks.forEach(link => {
+                link.addEventListener('click', () => {
+                    if (window.innerWidth <= 900) {
+                        navContent.classList.remove('active');
+                        if (mobileMenuToggle) {
+                            mobileMenuToggle.setAttribute('aria-expanded', 'false');
+                            const icon = mobileMenuToggle.querySelector('i');
+                            icon.classList.remove('fa-times');
+                            icon.classList.add('fa-bars');
+                        }
+                    }
+                });
+            });
+
+            // Handle window resize
+            window.addEventListener('resize', function() {
+                if (window.innerWidth > 900) {
+                    navContent.classList.remove('active');
+                    if (mobileMenuToggle) {
+                        mobileMenuToggle.setAttribute('aria-expanded', 'false');
+                        const icon = mobileMenuToggle.querySelector('i');
+                        icon.classList.remove('fa-times');
+                        icon.classList.add('fa-bars');
+                    }
+                    
+                    // Close all dropdowns
+                    document.querySelectorAll('.dropdown').forEach(dropdown => {
+                        dropdown.classList.remove('active');
+                    });
+                }
+            });
+        });
+    </script>
+    
+    <!-- Feature Scripts -->
+    <script src="js/translator.js"></script>
+    <script src="js/theme-manager.js"></script>
+    <script src="js/device-toggle.js"></script>
+    <script src="js/pwa-init.js"></script>
+    <script src="js/smart-search.js"></script>
+    <script src="js/progress-tracker.js"></script>
+    <script src="js/blog-reactions.js"></script>
+</body>
+</html>

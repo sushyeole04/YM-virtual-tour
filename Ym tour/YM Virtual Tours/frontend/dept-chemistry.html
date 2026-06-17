@@ -1,0 +1,330 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Chemistry Department | YM College</title>
+    <link rel="stylesheet" href="css/responsive-system.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/navbar.css">
+    <link rel="stylesheet" href="css/department-modern.css">
+    <link rel="stylesheet" href="css/index-modern-v2.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="stylesheet" href="https://unpkg.com/aos@2.3.1/dist/aos.css">
+    
+    <!-- Theme System -->
+    <link rel="stylesheet" href="css/theme-modes.css">
+    <link rel="stylesheet" href="css/device-toggle.css">
+    
+    <style>
+        .dept-hero {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        }
+        .stat-box {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+        }
+        .feature-card:hover {
+            border-color: #667eea;
+            box-shadow: 0 20px 40px rgba(102, 126, 234, 0.3);
+        }
+        .feature-card i {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+        }
+        .hod-image img {
+            border-color: #667eea;
+        }
+        .section-title::after {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+        }
+    </style>
+</head>
+<body>
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <i class="fas fa-graduation-cap"></i>
+                <span class="college-name">YM College Virtual Tour</span>
+            </div>
+            
+            <div class="nav-content">
+                <ul class="nav-menu" id="navMenu">
+                    <li><a href="index.html"><i class="fas fa-home"></i> <span data-translate="nav.home">Home</span></a></li>
+                    <li><a href="about.html"><i class="fas fa-info-circle"></i> <span data-translate="nav.about">About Us</span></a></li>
+                    <li><a href="blogs.html"><i class="fas fa-blog"></i> <span data-translate="nav.blogs">Blogs</span></a></li>
+                    <li><a href="student.html"><i class="fas fa-users"></i> <span data-translate="nav.student">Student Voice</span></a></li>
+                    <li><a href="contact.html"><i class="fas fa-envelope"></i> <span data-translate="nav.contact">Contact Us</span></a></li>
+                    <li class="nav-cta"><a href="auth.html" class="btn btn-primary"><i class="fas fa-sign-in-alt"></i> <span data-translate="nav.login">Login</span></a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+    <!-- Department Hero -->
+    <section class="dept-hero">
+        <div class="container" style="position: relative; z-index: 1;">
+            <h1><i class="fas fa-flask"></i> Chemistry Department</h1>
+            <p>Understanding Matter and Its Transformations</p>
+            <div class="stats-grid" style="margin-top: 3rem;">
+                <div class="stat-box" data-aos="fade-up" data-aos-delay="100">
+                    <h3>130+</h3>
+                    <p>Students</p>
+                </div>
+                <div class="stat-box" data-aos="fade-up" data-aos-delay="200">
+                    <h3>9+</h3>
+                    <p>Expert Faculty</p>
+                </div>
+                <div class="stat-box" data-aos="fade-up" data-aos-delay="300">
+                    <h3>3+</h3>
+                    <p>Modern Labs</p>
+                </div>
+                <div class="stat-box" data-aos="fade-up" data-aos-delay="400">
+                    <h3>88%</h3>
+                    <p>Placement Rate</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Department Overview -->
+    <section style="padding: 5rem 0;">
+        <div class="container">
+            <h2 class="section-title" data-aos="fade-up">Department Overview</h2>
+            <p style="text-align: center; max-width: 900px; margin: 0 auto 4rem; color: var(--text-secondary); line-height: 1.8; font-size: 1.1rem;" data-aos="fade-up" data-aos-delay="100">
+                The Chemistry Department provides comprehensive education in organic, inorganic, physical, and analytical chemistry 
+                with well-equipped laboratories for practical learning and research.
+            </p>
+
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 2.5rem; margin-top: 3rem;">
+                <div class="feature-card" data-aos="zoom-in" data-aos-delay="100">
+                    <i class="fas fa-leaf"></i>
+                    <h3>Organic Chemistry</h3>
+                    <p>Study of carbon compounds, synthesis, and reaction mechanisms</p>
+                </div>
+                <div class="feature-card" data-aos="zoom-in" data-aos-delay="200">
+                    <i class="fas fa-atom"></i>
+                    <h3>Inorganic Chemistry</h3>
+                    <p>Metals, minerals, coordination compounds, and crystal structures</p>
+                </div>
+                <div class="feature-card" data-aos="zoom-in" data-aos-delay="300">
+                    <i class="fas fa-temperature-high"></i>
+                    <h3>Physical Chemistry</h3>
+                    <p>Thermodynamics, kinetics, quantum chemistry, and spectroscopy</p>
+                </div>
+                <div class="feature-card" data-aos="zoom-in" data-aos-delay="400">
+                    <i class="fas fa-vial"></i>
+                    <h3>Analytical Chemistry</h3>
+                    <p>Chemical analysis, instrumentation, and quality control methods</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- HOD Section -->
+    <section class="hod-section">
+        <div class="container">
+            <h2 class="section-title" data-aos="fade-up">Head of Department</h2>
+            <div class="hod-card" data-aos="fade-up" data-aos-delay="200">
+                <div class="hod-image">
+                    <img src="https://randomuser.me/api/portraits/men/45.jpg" 
+                         alt="Dr. Vikram Kulkarni">
+                </div>
+                <div class="hod-content">
+                    <h3 style="font-size: 2rem; margin-bottom: 0.5rem; color: #333;">Dr. Vikram Kulkarni</h3>
+                    <p style="color: #667eea; font-weight: 600; margin-bottom: 1.5rem; font-size: 1.1rem;">Head of Department - Chemistry</p>
+                    <p style="line-height: 1.9; color: #555; font-size: 1.05rem;">
+                        "Our Chemistry department combines rigorous theoretical training with extensive laboratory experience, 
+                        preparing students for careers in research, industry, and academia. We focus on developing analytical 
+                        thinking and practical skills essential for modern chemistry."
+                    </p>
+                    <div style="margin-top: 2rem; display: flex; gap: 2rem; flex-wrap: wrap;">
+                        <p style="display: flex; align-items: center; gap: 0.5rem;"><i class="fas fa-envelope" style="color: #667eea;"></i> chemistry.hod@bharatividyapeeth.edu</p>
+                        <p style="display: flex; align-items: center; gap: 0.5rem;"><i class="fas fa-phone" style="color: #667eea;"></i> +91 20 2543 7242</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+    <!-- Modern Footer -->
+    <footer class="modern-footer">
+        <div class="footer-wave">
+            <svg viewBox="0 0 1200 120" preserveAspectRatio="none">
+                <path d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V0H0V27.35A600.21,600.21,0,0,0,321.39,56.44Z" fill="currentColor"></path>
+            </svg>
+        </div>
+        
+        <div class="container">
+            <!-- Main Footer Content -->
+            <div class="footer-main">
+                <!-- About Section -->
+                <div class="footer-col footer-about">
+                    <div class="footer-logo">
+                        <i class="fas fa-graduation-cap"></i>
+                        <h3>YM College</h3>
+                    </div>
+                    <p class="footer-description" data-translate="footer.description">
+                        Bharati Vidyapeeth Yashwantrao Mohite College - NAAC A++ Accredited. Empowering students with quality education and holistic development since 1964.
+                    </p>
+                    <div class="footer-stats">
+                        <div class="stat-item">
+                            <i class="fas fa-users"></i>
+                            <div>
+                                <strong>5000+</strong>
+                                <span data-translate="stats.students">Students</span>
+                            </div>
+                        </div>
+                        <div class="stat-item">
+                            <i class="fas fa-chalkboard-teacher"></i>
+                            <div>
+                                <strong>200+</strong>
+                                <span data-translate="stats.faculty">Faculty</span>
+                            </div>
+                        </div>
+                        <div class="stat-item">
+                            <i class="fas fa-award"></i>
+                            <div>
+                                <strong>A++</strong>
+                                <span data-translate="stats.naacGrade">NAAC Grade</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quick Links -->
+                <div class="footer-col">
+                    <h4><i class="fas fa-link"></i> <span data-translate="footer.quickLinks">Quick Links</span></h4>
+                    <ul class="footer-links">
+                        <li><a href="index.html"><i class="fas fa-chevron-right"></i> <span data-translate="nav.home">Home</span></a></li>
+                        <li><a href="about.html"><i class="fas fa-chevron-right"></i> <span data-translate="nav.about">About Us</span></a></li>
+                        <li><a href="virtual-tour-clean.html"><i class="fas fa-vr-cardboard"></i> <span data-translate="footer.virtualTour">Virtual Tour</span></a></li>
+                        <li><a href="virtual-tour-360.html"><i class="fas fa-globe"></i> 360° Tour Gallery</a></li>
+                        <li><a href="blogs.html"><i class="fas fa-chevron-right"></i> <span data-translate="nav.blogs">Blogs</span></a></li>
+                        <li><a href="student.html"><i class="fas fa-chevron-right"></i> <span data-translate="nav.student">Student Voice</span></a></li>
+                        <li><a href="contact.html"><i class="fas fa-chevron-right"></i> <span data-translate="nav.contact">Contact Us</span></a></li>
+                        <li><a href="http://49.248.145.37:98/" target="_blank"><i class="fas fa-chevron-right"></i> <span data-translate="footer.applyNow">Apply Now</span></a></li>
+                    </ul>
+                </div>
+
+                <!-- Academics -->
+                <div class="footer-col">
+                    <h4><i class="fas fa-graduation-cap"></i> <span data-translate="footer.academics">Academics</span></h4>
+                    <ul class="footer-links">
+                        <li><a href="dept-computer-science.html"><i class="fas fa-chevron-right"></i> Computer Science</a></li>
+                        <li><a href="dept-physics.html"><i class="fas fa-chevron-right"></i> Physics</a></li>
+                        <li><a href="dept-chemistry.html"><i class="fas fa-chevron-right"></i> Chemistry</a></li>
+                        <li><a href="dept-microbiology.html"><i class="fas fa-chevron-right"></i> Microbiology</a></li>
+                        <li><a href="dept-commerce.html"><i class="fas fa-chevron-right"></i> Commerce</a></li>
+                        <li><a href="dept-arts.html"><i class="fas fa-chevron-right"></i> Arts</a></li>
+                    </ul>
+                </div>
+
+                <!-- Contact Info -->
+                <div class="footer-col">
+                    <h4><i class="fas fa-address-book"></i> <span data-translate="footer.contactUs">Contact Us</span></h4>
+                    <ul class="footer-contact">
+                        <li>
+                            <i class="fas fa-map-marker-alt"></i>
+                            <div>
+                                <strong data-translate="footer.address">Address</strong>
+                                <p data-translate="footer.addressText">Erandwane, Pune, Maharashtra - 411038</p>
+                            </div>
+                        </li>
+                        <li>
+                            <i class="fas fa-phone"></i>
+                            <div>
+                                <strong data-translate="footer.phone">Phone</strong>
+                                <p>+91 20 1234 5678</p>
+                            </div>
+                        </li>
+                        <li>
+                            <i class="fas fa-envelope"></i>
+                            <div>
+                                <strong data-translate="footer.email">Email</strong>
+                                <p>info@ymcollege.edu.in</p>
+                            </div>
+                        </li>
+                        <li>
+                            <i class="fas fa-clock"></i>
+                            <div>
+                                <strong data-translate="footer.officeHours">Office Hours</strong>
+                                <p data-translate="footer.officeHoursText">Mon - Sat: 9:00 AM - 5:00 PM</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Social Media Section -->
+            <div class="footer-social-section">
+                <h4><i class="fas fa-share-alt"></i> <span data-translate="footer.connectWithUs">Connect With Us</span></h4>
+                <p class="social-description" data-translate="footer.socialDescription">Stay connected and follow us on social media for the latest updates</p>
+                <div class="social-links">
+                    <a href="#" class="social-link facebook" aria-label="Facebook" title="Follow us on Facebook">
+                        <i class="fab fa-facebook-f"></i>
+                    </a>
+                    <a href="#" class="social-link twitter" aria-label="Twitter" title="Follow us on Twitter">
+                        <i class="fab fa-twitter"></i>
+                    </a>
+                    <a href="#" class="social-link instagram" aria-label="Instagram" title="Follow us on Instagram">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+                    <a href="#" class="social-link linkedin" aria-label="LinkedIn" title="Connect on LinkedIn">
+                        <i class="fab fa-linkedin-in"></i>
+                    </a>
+                    <a href="#" class="social-link youtube" aria-label="YouTube" title="Subscribe on YouTube">
+                        <i class="fab fa-youtube"></i>
+                    </a>
+                    <a href="https://medium.com/@anishdahal" target="_blank" class="social-link medium" aria-label="Medium" title="Read on Medium">
+                        <i class="fab fa-medium"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Newsletter Section -->
+            <div class="footer-newsletter">
+                <div class="newsletter-content">
+                    <div class="newsletter-text">
+                        <i class="fas fa-envelope-open-text"></i>
+                        <div>
+                            <h4 data-translate="footer.newsletter">Subscribe to Our Newsletter</h4>
+                            <p data-translate="footer.newsletterDesc">Get the latest updates, news, and events delivered to your inbox</p>
+                        </div>
+                    </div>
+                    <form class="newsletter-form" id="newsletterForm">
+                        <input type="email" data-translate="footer.emailPlaceholder" placeholder="Enter your email address" required>
+                        <button type="submit">
+                            <i class="fas fa-paper-plane"></i> <span data-translate="footer.subscribe">Subscribe</span>
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Footer Bottom -->
+            <div class="footer-bottom">
+                <div class="footer-bottom-content">
+                    <div class="footer-copyright">
+                        <p>&copy; 2025 <strong>YM College Virtual Tour</strong> | All Rights Reserved</p>
+                    </div>
+                    <div class="footer-credit">
+                        <p>Designed & Developed by <strong>Passa Group</strong></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Back to Top Button -->
+        <button class="back-to-top" id="backToTop" aria-label="Back to top">
+            <i class="fas fa-arrow-up"></i>
+        </button>
+    </footer>
+
+    <!-- AOS Animation Library -->
+    <script src="https://unpkg.com/aos@2.3.1/dist/aos.js"></script>
+    <script>
+        AOS.init({
+            duration: 800,
+            easing: 'ease-in-out',
+            once: true,
+            offset: 100
+        });
+    </script>
+</body>
+</html>

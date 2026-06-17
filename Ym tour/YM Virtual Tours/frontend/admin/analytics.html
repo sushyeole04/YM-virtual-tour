@@ -1,0 +1,227 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Analytics Dashboard | YM College Admin</title>
+    <link rel="stylesheet" href="css/admin.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Chart.js for visualizations -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+</head>
+<body>
+    <!-- Sidebar -->
+    <div class="sidebar">
+        <div class="sidebar-header">
+            <i class="fas fa-graduation-cap"></i>
+            <h2>YM College</h2>
+        </div>
+        <nav class="sidebar-nav">
+            <a href="dashboard.html">
+                <i class="fas fa-home"></i>
+                <span>Dashboard</span>
+            </a>
+            <a href="analytics.html" class="active">
+                <i class="fas fa-chart-line"></i>
+                <span>Analytics</span>
+            </a>
+            <a href="appointments.html">
+                <i class="fas fa-calendar"></i>
+                <span>Appointments</span>
+            </a>
+            <a href="blogs.html">
+                <i class="fas fa-blog"></i>
+                <span>Blogs</span>
+            </a>
+            <a href="testimonials.html">
+                <i class="fas fa-star"></i>
+                <span>Testimonials</span>
+            </a>
+            <a href="highlights.html">
+                <i class="fas fa-image"></i>
+                <span>Highlights</span>
+            </a>
+            <a href="#" id="logoutBtn">
+                <i class="fas fa-sign-out-alt"></i>
+                <span>Logout</span>
+            </a>
+        </nav>
+    </div>
+
+    <!-- Main Content -->
+    <div class="main-content">
+        <!-- Header -->
+        <header class="content-header">
+            <div>
+                <h1>Virtual Tour Analytics</h1>
+                <p>Track visitor behavior and tour performance</p>
+            </div>
+            <div class="header-actions">
+                <select id="dateRange" class="date-range-select">
+                    <option value="7">Last 7 Days</option>
+                    <option value="30" selected>Last 30 Days</option>
+                    <option value="90">Last 90 Days</option>
+                    <option value="365">Last Year</option>
+                </select>
+                <button class="btn btn-primary" id="refreshData">
+                    <i class="fas fa-sync-alt"></i> Refresh
+                </button>
+            </div>
+        </header>
+
+        <!-- Stats Cards -->
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="stat-icon" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+                    <i class="fas fa-users"></i>
+                </div>
+                <div class="stat-content">
+                    <h3 id="totalVisitors">0</h3>
+                    <p>Total Visitors</p>
+                    <span class="stat-change positive" id="visitorChange">+0%</span>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">
+                    <i class="fas fa-map-marked-alt"></i>
+                </div>
+                <div class="stat-content">
+                    <h3 id="totalLocations">8</h3>
+                    <p>Tour Locations</p>
+                    <span class="stat-change neutral" id="locationChange">Active</span>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);">
+                    <i class="fas fa-clock"></i>
+                </div>
+                <div class="stat-content">
+                    <h3 id="avgDuration">0m</h3>
+                    <p>Avg. Session Duration</p>
+                    <span class="stat-change positive" id="durationChange">+0%</span>
+                </div>
+            </div>
+
+            <div class="stat-card">
+                <div class="stat-icon" style="background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);">
+                    <i class="fas fa-graduation-cap"></i>
+                </div>
+                <div class="stat-content">
+                    <h3 id="applyClicks">0</h3>
+                    <p>Apply Button Clicks</p>
+                    <span class="stat-change positive" id="applyChange">+0%</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- Charts Row 1 -->
+        <div class="charts-grid">
+            <div class="chart-card">
+                <div class="chart-header">
+                    <h3><i class="fas fa-chart-line"></i> Daily Visitor Trends</h3>
+                    <button class="btn-icon" title="Download Chart">
+                        <i class="fas fa-download"></i>
+                    </button>
+                </div>
+                <canvas id="visitorTrendsChart"></canvas>
+            </div>
+
+            <div class="chart-card">
+                <div class="chart-header">
+                    <h3><i class="fas fa-chart-pie"></i> Device Breakdown</h3>
+                    <button class="btn-icon" title="Download Chart">
+                        <i class="fas fa-download"></i>
+                    </button>
+                </div>
+                <canvas id="deviceChart"></canvas>
+            </div>
+        </div>
+
+        <!-- Charts Row 2 -->
+        <div class="charts-grid">
+            <div class="chart-card chart-card-wide">
+                <div class="chart-header">
+                    <h3><i class="fas fa-map-marker-alt"></i> Most Visited Locations</h3>
+                    <button class="btn-icon" title="Download Chart">
+                        <i class="fas fa-download"></i>
+                    </button>
+                </div>
+                <canvas id="locationsChart"></canvas>
+            </div>
+
+            <div class="chart-card">
+                <div class="chart-header">
+                    <h3><i class="fas fa-comments"></i> Chatbot Categories</h3>
+                    <button class="btn-icon" title="Download Chart">
+                        <i class="fas fa-download"></i>
+                    </button>
+                </div>
+                <canvas id="chatbotChart"></canvas>
+            </div>
+        </div>
+
+        <!-- Popular Queries Table -->
+        <div class="table-card">
+            <div class="table-header">
+                <h3><i class="fas fa-question-circle"></i> Popular Chatbot Queries</h3>
+                <button class="btn btn-secondary" id="exportQueries">
+                    <i class="fas fa-file-export"></i> Export
+                </button>
+            </div>
+            <div class="table-responsive">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Query</th>
+                            <th>Category</th>
+                            <th>Count</th>
+                            <th>Trend</th>
+                        </tr>
+                    </thead>
+                    <tbody id="queriesTableBody">
+                        <tr>
+                            <td colspan="5" class="text-center">Loading...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Location Details Table -->
+        <div class="table-card">
+            <div class="table-header">
+                <h3><i class="fas fa-map"></i> Location Visit Details</h3>
+                <button class="btn btn-secondary" id="exportLocations">
+                    <i class="fas fa-file-export"></i> Export
+                </button>
+            </div>
+            <div class="table-responsive">
+                <table class="data-table">
+                    <thead>
+                        <tr>
+                            <th>#</th>
+                            <th>Location</th>
+                            <th>Total Visits</th>
+                            <th>Unique Visitors</th>
+                            <th>Avg. Time Spent</th>
+                            <th>Popularity</th>
+                        </tr>
+                    </thead>
+                    <tbody id="locationsTableBody">
+                        <tr>
+                            <td colspan="6" class="text-center">Loading...</td>
+                        </tr>
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+
+    <script src="js/config.js"></script>
+    <script src="js/auth.js"></script>
+    <script src="js/analytics-dashboard.js"></script>
+</body>
+</html>

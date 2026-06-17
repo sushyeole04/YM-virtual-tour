@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teacher Dashboard | YM College Virtual Tour</title>
+    <link rel="stylesheet" href="css/responsive-system.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f5f7fa;
+        }
+
+        /* Top Navigation */
+        .top-nav {
+            background: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav-brand {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #667eea;
+        }
+
+        .nav-actions {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+        }
+
+        .notification-btn {
+            position: relative;
+            background: none;
+            border: none;
+            font-size: 1.3rem;
+            color: #666;
+            cursor: pointer;
+        }
+
+        .notification-badge {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            background: #ff4757;
+            color: white;
+            border-radius: 50%;
+            width: 18px;
+            height: 18px;
+            font-size: 0.7rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .user-menu {
+            display: flex;
+            align-items: center;
+            gap: 0.8rem;
+            cursor: pointer;
+            padding: 0.5rem 1rem;
+            border-radius: 50px;
+            transition: all 0.3s;
+        }
+
+        .user-menu:hover {
+            background: #f5f7fa;
+        }
+
+        .user-avatar {
+            width: 40px;
+            height: 40px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #f093fb, #f5576c);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+        }
+
+        /* Dashboard Layout */
+        .dashboard-layout {
+            display: flex;
+            min-height: calc(100vh - 80px);
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 260px;
+            background: white;
+            padding: 2rem 0;
+            box-shadow: 2px 0 10px rgba(0,0,0,0.05);
+        }
+
+        .sidebar-nav {
+            list-style: none;
+        }
+
+        .sidebar-nav li {
+            margin: 0.5rem 0;
+        }
+
+        .sidebar-nav a {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            padding: 1rem 2rem;
+            color: #666;
+            text-decoration: none;
+            transition: all 0.3s;
+            border-left: 3px solid transparent;
+        }
+
+        .sidebar-nav a:hover,
+        .sidebar-nav a.active {
+            background: #f5f7fa;
+            color: #f093fb;
+            border-left-color: #f093fb;
+        }
+
+        .sidebar-nav i {
+            font-size: 1.2rem;
+            width: 24px;
+        }
+
+        /* Main Content */
+        .main-content {
+            flex: 1;
+            padding: 2rem;
+            overflow-y: auto;
+        }
+
+        .page-header {
+            margin-bottom: 2rem;
+        }
+
+        .page-header h1 {
+            font-size: 2rem;
+            color: #333;
+            margin-bottom: 0.5rem;
+        }
+
+        .page-header p {
+            color: #666;
+        }
+
+        /* Stats Cards */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+        }
+
+        .stat-card {
+            background: white;
+            padding: 1.5rem;
+            border-radius: 12px;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            transition: all 0.3s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+
+        .stat-icon {
+            width: 60px;
+            height: 60px;
+            border-radius: 12px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            color: white;
+        }
+
+        .stat-icon.pink { background: linear-gradient(135deg, #f093fb, #f5576c); }
+        .stat-icon.blue { background: linear-gradient(135deg, #4facfe, #00f2fe); }
+        .stat-icon.green { background: linear-gradient(135deg, #43e97b, #38f9d7); }
+        .stat-icon.orange { background: linear-gradient(135deg, #fa709a, #fee140); }
+
+        .stat-info h3 {
+            font-size: 1.8rem;
+            color: #333;
+            margin-bottom: 0.3rem;
+        }
+
+        .stat-info p {
+            color: #666;
+            font-size: 0.9rem;
+        }
+
+        /* Content Grid */
+        .content-grid {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+
+        .content-card {
+            background: white;
+            border-radius: 12px;
+            padding: 1.5rem;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+        }
+
+        .card-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .card-header h3 {
+            font-size: 1.2rem;
+            color: #333;
+        }
+
+        .card-header a {
+            color: #f093fb;
+            text-decoration: none;
+            font-size: 0.9rem;
+        }
+
+        /* Student List */
+        .student-list {
+            list-style: none;
+        }
+
+        .student-item {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 1rem;
+            border-bottom: 1px solid #f0f0f0;
+            transition: all 0.3s;
+        }
+
+        .student-item:hover {
+            background: #f5f7fa;
+        }
+
+        .student-item:last-child {
+            border-bottom: none;
+        }
+
+        .student-info {
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+        }
+
+        .student-avatar {
+            width: 45px;
+            height: 45px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-weight: 600;
+        }
+
+        .student-details h4 {
+            font-size: 0.95rem;
+            color: #333;
+            margin-bottom: 0.3rem;
+        }
+
+        .student-details p {
+            font-size: 0.85rem;
+            color: #999;
+        }
+
+        .student-actions {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .btn-icon {
+            width: 35px;
+            height: 35px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s;
+        }
+
+        .btn-icon.view {
+            background: #e3f2fd;
+            color: #2196f3;
+        }
+
+        .btn-icon.message {
+            background: #f3e5f5;
+            color: #9c27b0;
+        }
+
+        .btn-icon:hover {
+            transform: scale(1.1);
+        }
+
+        /* Schedule */
+        .schedule-list {
+            list-style: none;
+        }
+
+        .schedule-item {
+            padding: 1rem;
+            background: #f5f7fa;
+            border-radius: 8px;
+            margin-bottom: 0.8rem;
+            border-left: 4px solid #f093fb;
+        }
+
+        .schedule-time {
+            font-size: 0.85rem;
+            color: #f093fb;
+            font-weight: 600;
+            margin-bottom: 0.3rem;
+        }
+
+        .schedule-title {
+            font-size: 0.95rem;
+            color: #333;
+            margin-bottom: 0.3rem;
+        }
+
+        .schedule-location {
+            font-size: 0.85rem;
+            color: #999;
+        }
+
+        /* Quick Actions */
+        .quick-actions {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 1rem;
+        }
+
+        .action-btn {
+            padding: 1.5rem;
+            background: white;
+            border: 2px solid #e0e0e0;
+            border-radius: 12px;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s;
+            text-decoration: none;
+            color: #333;
+        }
+
+        .action-btn:hover {
+            border-color: #f093fb;
+            transform: translateY(-3px);
+            box-shadow: 0 5px 15px rgba(240, 147, 251, 0.2);
+        }
+
+        .action-btn i {
+            font-size: 2rem;
+            color: #f093fb;
+            margin-bottom: 0.5rem;
+        }
+
+        .action-btn span {
+            display: block;
+            font-size: 0.9rem;
+        }
+
+        /* Analytics Chart */
+        .chart-container {
+            height: 200px;
+            display: flex;
+            align-items: flex-end;
+            justify-content: space-around;
+            gap: 1rem;
+            padding: 1rem 0;
+        }
+
+        .chart-bar {
+            flex: 1;
+            background: linear-gradient(to top, #f093fb, #f5576c);
+            border-radius: 8px 8px 0 0;
+            position: relative;
+            transition: all 0.3s;
+        }
+
+        .chart-bar:hover {
+            opacity: 0.8;
+        }
+
+        .chart-label {
+            text-align: center;
+            font-size: 0.85rem;
+            color: #666;
+            margin-top: 0.5rem;
+        }
+
+        /* Responsive */
+        @media (max-width: 1024px) {
+            .content-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .sidebar {
+                display: none;
+            }
+
+            .main-content {
+                padding: 1rem;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .quick-actions {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Top Navigation -->
+    <nav class="top-nav">
+        <div class="nav-brand">
+            <i class="fas fa-chalkboard-teacher"></i>
+            <span>YM College - Teacher Portal</span>
+        </div>
+        <div class="nav-actions">
+            <button class="notification-btn">
+                <i class="fas fa-bell"></i>
+                <span class="notification-badge">5</span>
+            </button>
+            <div class="user-menu" onclick="window.location.href='teacher-profile.html'">
+                <div class="user-avatar" id="userAvatar">T</div>
+                <div>
+                    <div style="font-weight: 600; font-size: 0.9rem;" id="userName">Teacher</div>
+                    <div style="font-size: 0.75rem; color: #999;">View Profile</div>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Dashboard Layout -->
+    <div class="dashboard-layout">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <ul class="sidebar-nav">
+                <li><a href="#" class="active"><i class="fas fa-home"></i> <span>Dashboard</span></a></li>
+                <li><a href="teacher-profile.html"><i class="fas fa-user"></i> <span>My Profile</span></a></li>
+                <li><a href="#"><i class="fas fa-users"></i> <span>My Students</span></a></li>
+                <li><a href="#"><i class="fas fa-calendar-alt"></i> <span>Schedule</span></a></li>
+                <li><a href="#"><i class="fas fa-chart-line"></i> <span>Analytics</span></a></li>
+                <li><a href="#"><i class="fas fa-file-alt"></i> <span>Reports</span></a></li>
+                <li><a href="virtual-tour.html"><i class="fas fa-vr-cardboard"></i> <span>Virtual Tours</span></a></li>
+                <li><a href="blogs.html"><i class="fas fa-blog"></i> <span>Blogs</span></a></li>
+                <li><a href="#"><i class="fas fa-cog"></i> <span>Settings</span></a></li>
+                <li><a href="index.html" onclick="logout()"><i class="fas fa-sign-out-alt"></i> <span>Logout</span></a></li>
+            </ul>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Page Header -->
+            <div class="page-header">
+                <h1>Welcome back, <span id="welcomeName">Teacher</span>! 👨‍🏫</h1>
+                <p>Here's an overview of your teaching activities today.</p>
+            </div>
+
+            <!-- Stats Grid -->
+            <div class="stats-grid">
+                <div class="stat-card">
+                    <div class="stat-icon pink">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3 id="totalStudents">125</h3>
+                        <p>Total Students</p>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon blue">
+                        <i class="fas fa-calendar-check"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3 id="classesToday">4</h3>
+                        <p>Classes Today</p>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon green">
+                        <i class="fas fa-clipboard-check"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3 id="assignmentsGraded">28</h3>
+                        <p>Assignments Graded</p>
+                    </div>
+                </div>
+
+                <div class="stat-card">
+                    <div class="stat-icon orange">
+                        <i class="fas fa-star"></i>
+                    </div>
+                    <div class="stat-info">
+                        <h3 id="avgRating">4.8</h3>
+                        <p>Average Rating</p>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quick Actions -->
+            <div class="content-card" style="margin-bottom: 1.5rem;">
+                <div class="card-header">
+                    <h3>Quick Actions</h3>
+                </div>
+                <div class="quick-actions">
+                    <a href="#" class="action-btn">
+                        <i class="fas fa-plus-circle"></i>
+                        <span>Create Assignment</span>
+                    </a>
+                    <a href="#" class="action-btn">
+                        <i class="fas fa-calendar-plus"></i>
+                        <span>Schedule Class</span>
+                    </a>
+                    <a href="#" class="action-btn">
+                        <i class="fas fa-file-upload"></i>
+                        <span>Upload Material</span>
+                    </a>
+                    <a href="#" class="action-btn">
+                        <i class="fas fa-envelope"></i>
+                        <span>Send Message</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Content Grid -->
+            <div class="content-grid">
+                <!-- Recent Students -->
+                <div class="content-card">
+                    <div class="card-header">
+                        <h3>Recent Students</h3>
+                        <a href="#">View All</a>
+                    </div>
+                    <ul class="student-list">
+                        <li class="student-item">
+                            <div class="student-info">
+                                <div class="student-avatar">A</div>
+                                <div class="student-details">
+                                    <h4>Anish Dahal</h4>
+                                    <p>Computer Science • 2020-2024</p>
+                                </div>
+                            </div>
+                            <div class="student-actions">
+                                <button class="btn-icon view" title="View Profile">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                                <button class="btn-icon message" title="Send Message">
+                                    <i class="fas fa-envelope"></i>
+                                </button>
+                            </div>
+                        </li>
+                        <li class="student-item">
+                            <div class="student-info">
+                                <div class="student-avatar">P</div>
+                                <div class="student-details">
+                                    <h4>Priya Sharma</h4>
+                                    <p>Physics • 2021-2025</p>
+                                </div>
+                            </div>
+                            <div class="student-actions">
+                                <button class="btn-icon view" title="View Profile">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                                <button class="btn-icon message" title="Send Message">
+                                    <i class="fas fa-envelope"></i>
+                                </button>
+                            </div>
+                        </li>
+                        <li class="student-item">
+                            <div class="student-info">
+                                <div class="student-avatar">R</div>
+                                <div class="student-details">
+                                    <h4>Rahul Kumar</h4>
+                                    <p>Chemistry • 2020-2024</p>
+                                </div>
+                            </div>
+                            <div class="student-actions">
+                                <button class="btn-icon view" title="View Profile">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                                <button class="btn-icon message" title="Send Message">
+                                    <i class="fas fa-envelope"></i>
+                                </button>
+                            </div>
+                        </li>
+                        <li class="student-item">
+                            <div class="student-info">
+                                <div class="student-avatar">S</div>
+                                <div class="student-details">
+                                    <h4>Sneha Patel</h4>
+                                    <p>Microbiology • 2021-2025</p>
+                                </div>
+                            </div>
+                            <div class="student-actions">
+                                <button class="btn-icon view" title="View Profile">
+                                    <i class="fas fa-eye"></i>
+                                </button>
+                                <button class="btn-icon message" title="Send Message">
+                                    <i class="fas fa-envelope"></i>
+                                </button>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+
+                <!-- Today's Schedule -->
+                <div class="content-card">
+                    <div class="card-header">
+                        <h3>Today's Schedule</h3>
+                        <a href="#">View Calendar</a>
+                    </div>
+                    <ul class="schedule-list">
+                        <li class="schedule-item">
+                            <div class="schedule-time">9:00 AM - 10:30 AM</div>
+                            <div class="schedule-title">Data Structures</div>
+                            <div class="schedule-location">Room 301, Computer Lab</div>
+                        </li>
+                        <li class="schedule-item">
+                            <div class="schedule-time">11:00 AM - 12:30 PM</div>
+                            <div class="schedule-title">Algorithms</div>
+                            <div class="schedule-location">Room 205, Lecture Hall</div>
+                        </li>
+                        <li class="schedule-item">
+                            <div class="schedule-time">2:00 PM - 3:30 PM</div>
+                            <div class="schedule-title">Database Systems</div>
+                            <div class="schedule-location">Room 102, Lab</div>
+                        </li>
+                        <li class="schedule-item">
+                            <div class="schedule-time">4:00 PM - 5:00 PM</div>
+                            <div class="schedule-title">Office Hours</div>
+                            <div class="schedule-location">Faculty Room 12</div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Student Engagement Analytics -->
+            <div class="content-card">
+                <div class="card-header">
+                    <h3>Student Engagement - Last 7 Days</h3>
+                    <a href="#">View Details</a>
+                </div>
+                <div class="chart-container">
+                    <div>
+                        <div class="chart-bar" style="height: 120px;"></div>
+                        <div class="chart-label">Mon</div>
+                    </div>
+                    <div>
+                        <div class="chart-bar" style="height: 150px;"></div>
+                        <div class="chart-label">Tue</div>
+                    </div>
+                    <div>
+                        <div class="chart-bar" style="height: 90px;"></div>
+                        <div class="chart-label">Wed</div>
+                    </div>
+                    <div>
+                        <div class="chart-bar" style="height: 180px;"></div>
+                        <div class="chart-label">Thu</div>
+                    </div>
+                    <div>
+                        <div class="chart-bar" style="height: 140px;"></div>
+                        <div class="chart-label">Fri</div>
+                    </div>
+                    <div>
+                        <div class="chart-bar" style="height: 100px;"></div>
+                        <div class="chart-label">Sat</div>
+                    </div>
+                    <div>
+                        <div class="chart-bar" style="height: 60px;"></div>
+                        <div class="chart-label">Sun</div>
+                    </div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <script>
+        // Load user data from session/localStorage
+        function loadUserData() {
+            const userData = JSON.parse(localStorage.getItem('teacherData') || '{}');
+            
+            if (userData.name) {
+                document.getElementById('userName').textContent = userData.name;
+                document.getElementById('welcomeName').textContent = userData.name.split(' ')[0];
+                document.getElementById('userAvatar').textContent = userData.name.charAt(0).toUpperCase();
+            }
+        }
+
+        // Logout function
+        function logout() {
+            if (confirm('Are you sure you want to logout?')) {
+                localStorage.removeItem('teacherData');
+                sessionStorage.clear();
+                window.location.href = 'auth.html';
+            }
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            loadUserData();
+        });
+    </script>
+</body>
+</html>

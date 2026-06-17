@@ -1,0 +1,39 @@
+{
+  "name": "virtual-tour-app",
+  "version": "1.0.0",
+  "description": "Full-stack Virtual Tour Website with Node.js, Express, and MongoDB",
+  "main": "backend/server.js",
+  "scripts": {
+    "start": "node backend/server.js",
+    "dev": "nodemon backend/server.js",
+    "server": "nodemon backend/server.js",
+    "client": "live-server frontend",
+    "dev:full": "concurrently \"npm run server\" \"npm run client\"",
+    "create-admin": "node create-admin.js"
+  },
+  "keywords": [
+    "virtual-tour",
+    "education",
+    "appointment-booking",
+    "cms"
+  ],
+  "author": "",
+  "license": "ISC",
+  "dependencies": {
+    "express": "^4.18.2",
+    "mongoose": "^7.5.0",
+    "cors": "^2.8.5",
+    "dotenv": "^16.3.1",
+    "bcryptjs": "^2.4.3",
+    "jsonwebtoken": "^9.0.2",
+    "multer": "^1.4.5-lts.1",
+    "helmet": "^7.0.0",
+    "express-validator": "^7.0.1",
+    "nodemailer": "^6.9.4",
+    "compression": "^1.7.4"
+  },
+  "devDependencies": {
+    "nodemon": "^3.0.1",
+    "concurrently": "^8.2.1"
+  }
+}

@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>My Dashboard | YM College</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/student-dashboard.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <i class="fas fa-graduation-cap"></i>
+                <span>YM College</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="virtual-tour.html">360° Tour</a></li>
+                <li><a href="student-dashboard.html" class="active">My Dashboard</a></li>
+                <li><a href="http://49.248.145.37:98/" target="_blank" class="apply-btn">
+                    <i class="fas fa-graduation-cap"></i> Apply Now
+                </a></li>
+                <li><a href="#" id="logoutBtn"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Dashboard Container -->
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <aside class="dashboard-sidebar">
+            <div class="user-profile">
+                <div class="user-avatar">
+                    <i class="fas fa-user-circle"></i>
+                </div>
+                <h3 id="userName">Student Name</h3>
+                <p id="userEmail">student@example.com</p>
+            </div>
+
+            <nav class="dashboard-nav">
+                <a href="#overview" class="nav-item active" data-section="overview">
+                    <i class="fas fa-home"></i>
+                    <span>Overview</span>
+                </a>
+                <a href="#tour-progress" class="nav-item" data-section="tour-progress">
+                    <i class="fas fa-map-marked-alt"></i>
+                    <span>Tour Progress</span>
+                </a>
+                <a href="#bookmarks" class="nav-item" data-section="bookmarks">
+                    <i class="fas fa-bookmark"></i>
+                    <span>Bookmarks</span>
+                </a>
+                <a href="#testimonials" class="nav-item" data-section="testimonials">
+                    <i class="fas fa-star"></i>
+                    <span>My Reviews</span>
+                </a>
+                <a href="#settings" class="nav-item" data-section="settings">
+                    <i class="fas fa-cog"></i>
+                    <span>Settings</span>
+                </a>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="dashboard-main">
+            <!-- Overview Section -->
+            <section id="overview" class="dashboard-section active">
+                <h2>Welcome Back!</h2>
+                <p class="section-subtitle">Continue your virtual tour journey</p>
+
+                <!-- Quick Stats -->
+                <div class="quick-stats">
+                    <div class="stat-box">
+                        <div class="stat-icon" style="background: linear-gradient(135deg, #667eea, #764ba2);">
+                            <i class="fas fa-map-marker-alt"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h4 id="visitedCount">0</h4>
+                            <p>Locations Visited</p>
+                        </div>
+                    </div>
+
+                    <div class="stat-box">
+                        <div class="stat-icon" style="background: linear-gradient(135deg, #f093fb, #f5576c);">
+                            <i class="fas fa-clock"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h4 id="totalTime">0m</h4>
+                            <p>Total Time Spent</p>
+                        </div>
+                    </div>
+
+                    <div class="stat-box">
+                        <div class="stat-icon" style="background: linear-gradient(135deg, #4facfe, #00f2fe);">
+                            <i class="fas fa-percentage"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h4 id="completionPercent">0%</h4>
+                            <p>Tour Completion</p>
+                        </div>
+                    </div>
+
+                    <div class="stat-box">
+                        <div class="stat-icon" style="background: linear-gradient(135deg, #fa709a, #fee140);">
+                            <i class="fas fa-bookmark"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h4 id="bookmarkCount">0</h4>
+                            <p>Bookmarked</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quick Actions -->
+                <div class="quick-actions">
+                    <h3>Quick Actions</h3>
+                    <div class="action-grid">
+                        <a href="virtual-tour.html" class="action-card">
+                            <i class="fas fa-vr-cardboard"></i>
+                            <h4>Continue Tour</h4>
+                            <p>Resume from where you left off</p>
+                        </a>
+
+                        <a href="http://49.248.145.37:98/" target="_blank" class="action-card">
+                            <i class="fas fa-graduation-cap"></i>
+                            <h4>Apply Now</h4>
+                            <p>Start your admission process</p>
+                        </a>
+
+                        <a href="student.html" class="action-card">
+                            <i class="fas fa-pen"></i>
+                            <h4>Write Review</h4>
+                            <p>Share your experience</p>
+                        </a>
+
+                        <a href="appointment.html" class="action-card">
+                            <i class="fas fa-calendar"></i>
+                            <h4>Book Tour</h4>
+                            <p>Schedule a campus visit</p>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Recent Activity -->
+                <div class="recent-activity">
+                    <h3>Recent Activity</h3>
+                    <div id="activityList" class="activity-list">
+                        <p class="text-muted">No recent activity</p>
+                    </div>
+                </div>
+            </section>
+
+            <!-- Tour Progress Section -->
+            <section id="tour-progress" class="dashboard-section">
+                <h2>Tour Progress</h2>
+                <p class="section-subtitle">Track your virtual campus exploration</p>
+
+                <!-- Progress Bar -->
+                <div class="progress-card">
+                    <div class="progress-header">
+                        <h4>Overall Completion</h4>
+                        <span class="progress-percentage" id="progressPercent">0%</span>
+                    </div>
+                    <div class="progress-bar-large">
+                        <div class="progress-fill" id="progressFill" style="width: 0%"></div>
+                    </div>
+                    <p class="progress-text">
+                        <span id="visitedLocations">0</span> of <span id="totalLocations">8</span> locations explored
+                    </p>
+                </div>
+
+                <!-- Visited Locations -->
+                <div class="locations-grid" id="visitedLocationsList">
+                    <!-- Populated dynamically -->
+                </div>
+            </section>
+
+            <!-- Bookmarks Section -->
+            <section id="bookmarks" class="dashboard-section">
+                <h2>Bookmarked Locations</h2>
+                <p class="section-subtitle">Your favorite campus spots</p>
+
+                <div class="bookmarks-grid" id="bookmarksList">
+                    <p class="text-muted">No bookmarks yet. Explore the virtual tour and bookmark your favorite locations!</p>
+                </div>
+            </section>
+
+            <!-- Testimonials Section -->
+            <section id="testimonials" class="dashboard-section">
+                <h2>My Reviews</h2>
+                <p class="section-subtitle">Testimonials you've submitted</p>
+
+                <div class="testimonials-list" id="myTestimonialsList">
+                    <p class="text-muted">You haven't submitted any reviews yet.</p>
+                </div>
+
+                <a href="student.html" class="btn btn-primary">
+                    <i class="fas fa-plus"></i> Write a Review
+                </a>
+            </section>
+
+            <!-- Settings Section -->
+            <section id="settings" class="dashboard-section">
+                <h2>Settings</h2>
+                <p class="section-subtitle">Manage your preferences</p>
+
+                <div class="settings-card">
+                    <h4>Profile Information</h4>
+                    <form id="profileForm">
+                        <div class="form-group">
+                            <label>Full Name</label>
+                            <input type="text" id="profileName" class="form-control" required>
+                        </div>
+                        <div class="form-group">
+                            <label>Email</label>
+                            <input type="email" id="profileEmail" class="form-control" readonly>
+                        </div>
+                        <div class="form-group">
+                            <label>Program Interest</label>
+                            <select id="programInterest" class="form-control">
+                                <option value="">Select a program</option>
+                                <option value="Engineering">Engineering</option>
+                                <option value="Business">Business</option>
+                                <option value="Arts">Arts & Sciences</option>
+                                <option value="Medicine">Medicine</option>
+                            </select>
+                        </div>
+                        <button type="submit" class="btn btn-primary">Save Changes</button>
+                    </form>
+                </div>
+
+                <div class="settings-card">
+                    <h4>Preferences</h4>
+                    <div class="preference-item">
+                        <label>
+                            <input type="checkbox" id="emailNotifications">
+                            <span>Receive email notifications</span>
+                        </label>
+                    </div>
+                    <div class="preference-item">
+                        <label>
+                            <input type="checkbox" id="tourReminders">
+                            <span>Tour completion reminders</span>
+                        </label>
+                    </div>
+                    <div class="preference-item">
+                        <label>
+                            <input type="checkbox" id="admissionUpdates">
+                            <span>Admission updates</span>
+                        </label>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="js/config.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/student-dashboard.js"></script>
+</body>
+</html>

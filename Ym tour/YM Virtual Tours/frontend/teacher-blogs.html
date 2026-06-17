@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blog Management | Teacher Portal</title>
+    <link rel="stylesheet" href="css/responsive-system.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f5f7fa;
+        }
+
+        /* Top Navigation */
+        .top-nav {
+            background: white;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+
+        .nav-brand {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 1.5rem;
+            font-weight: 700;
+            color: #f093fb;
+            cursor: pointer;
+        }
+
+        .back-btn {
+            background: #f5f7fa;
+            border: none;
+            padding: 0.7rem 1.5rem;
+            border-radius: 8px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.95rem;
+            transition: all 0.3s;
+        }
+
+        .back-btn:hover {
+            background: #e0e0e0;
+        }
+
+        /* Container */
+        .container {
+            max-width: 1400px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+        }
+
+        /* Page Header */
+        .page-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 2rem;
+        }
+
+        .page-header h1 {
+            font-size: 2rem;
+            color: #333;
+        }
+
+        .btn-create {
+            background: linear-gradient(135deg, #f093fb, #f5576c);
+            color: white;
+            border: none;
+            padding: 0.8rem 1.5rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: all 0.3s;
+        }
+
+        .btn-create:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(240, 147, 251, 0.3);
+        }
+
+        /* Tabs */
+        .tabs {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 2rem;
+            border-bottom: 2px solid #e0e0e0;
+        }
+
+        .tab {
+            padding: 1rem 2rem;
+            background: none;
+            border: none;
+            cursor: pointer;
+            font-size: 1rem;
+            color: #666;
+            border-bottom: 3px solid transparent;
+            transition: all 0.3s;
+        }
+
+        .tab.active {
+            color: #f093fb;
+            border-bottom-color: #f093fb;
+            font-weight: 600;
+        }
+
+        .tab:hover {
+            color: #f093fb;
+        }
+
+        /* Blog Grid */
+        .blog-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(350px, 1fr));
+            gap: 2rem;
+        }
+
+        .blog-card {
+            background: white;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 2px 10px rgba(0,0,0,0.05);
+            transition: all 0.3s;
+        }
+
+        .blog-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 5px 20px rgba(0,0,0,0.1);
+        }
+
+        .blog-image {
+            width: 100%;
+            height: 200px;
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 3rem;
+        }
+
+        .blog-content {
+            padding: 1.5rem;
+        }
+
+        .blog-meta {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1rem;
+        }
+
+        .blog-author {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.85rem;
+            color: #999;
+        }
+
+        .author-avatar {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, #f093fb, #f5576c);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 0.8rem;
+            font-weight: 600;
+        }
+
+        .blog-status {
+            padding: 0.3rem 0.8rem;
+            border-radius: 20px;
+            font-size: 0.75rem;
+            font-weight: 600;
+        }
+
+        .blog-status.pending {
+            background: #fff3cd;
+            color: #856404;
+        }
+
+        .blog-status.approved {
+            background: #d4edda;
+            color: #155724;
+        }
+
+        .blog-status.rejected {
+            background: #f8d7da;
+            color: #721c24;
+        }
+
+        .blog-title {
+            font-size: 1.3rem;
+            color: #333;
+            margin-bottom: 0.5rem;
+        }
+
+        .blog-excerpt {
+            color: #666;
+            font-size: 0.9rem;
+            line-height: 1.6;
+            margin-bottom: 1rem;
+        }
+
+        .blog-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: 1rem;
+            border-top: 1px solid #f0f0f0;
+        }
+
+        .blog-date {
+            font-size: 0.85rem;
+            color: #999;
+        }
+
+        .blog-actions {
+            display: flex;
+            gap: 0.5rem;
+        }
+
+        .btn-action {
+            padding: 0.5rem 1rem;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.85rem;
+            transition: all 0.3s;
+        }
+
+        .btn-approve {
+            background: #43e97b;
+            color: white;
+        }
+
+        .btn-approve:hover {
+            background: #38d66c;
+        }
+
+        .btn-reject {
+            background: #ff6b6b;
+            color: white;
+        }
+
+        .btn-reject:hover {
+            background: #ee5a6f;
+        }
+
+        .btn-edit {
+            background: #4facfe;
+            color: white;
+        }
+
+        .btn-edit:hover {
+            background: #3b9bef;
+        }
+
+        .btn-delete {
+            background: #ff6b6b;
+            color: white;
+        }
+
+        .btn-delete:hover {
+            background: #ee5a6f;
+        }
+
+        .btn-view {
+            background: #667eea;
+            color: white;
+        }
+
+        .btn-view:hover {
+            background: #5568d3;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.5);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: white;
+            border-radius: 12px;
+            padding: 2rem;
+            max-width: 800px;
+            width: 90%;
+            max-height: 90vh;
+            overflow-y: auto;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 1.5rem;
+        }
+
+        .modal-header h2 {
+            font-size: 1.5rem;
+            color: #333;
+        }
+
+        .btn-close {
+            background: none;
+            border: none;
+            font-size: 1.5rem;
+            cursor: pointer;
+            color: #999;
+        }
+
+        .form-group {
+            margin-bottom: 1.5rem;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: #666;
+            font-weight: 600;
+        }
+
+        .form-group input,
+        .form-group textarea,
+        .form-group select {
+            width: 100%;
+            padding: 0.8rem;
+            border: 2px solid #e0e0e0;
+            border-radius: 8px;
+            font-size: 0.95rem;
+        }
+
+        .form-group input:focus,
+        .form-group textarea:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: #f093fb;
+        }
+
+        .btn-submit {
+            background: linear-gradient(135deg, #f093fb, #f5576c);
+            color: white;
+            border: none;
+            padding: 1rem 2rem;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 1rem;
+            font-weight: 600;
+            width: 100%;
+            transition: all 0.3s;
+        }
+
+        .btn-submit:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px rgba(240, 147, 251, 0.3);
+        }
+
+        /* Empty State */
+        .empty-state {
+            text-align: center;
+            padding: 4rem 2rem;
+            color: #999;
+        }
+
+        .empty-state i {
+            font-size: 4rem;
+            margin-bottom: 1rem;
+            color: #ddd;
+        }
+
+        .empty-state h3 {
+            font-size: 1.5rem;
+            margin-bottom: 0.5rem;
+            color: #666;
+        }
+
+        /* Responsive */
+        @media (max-width: 768px) {
+            .blog-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .page-header {
+                flex-direction: column;
+                gap: 1rem;
+                align-items: flex-start;
+            }
+
+            .tabs {
+                overflow-x: auto;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Top Navigation -->
+    <nav class="top-nav">
+        <div class="nav-brand" onclick="window.location.href='index.html'">
+            <i class="fas fa-chalkboard-teacher"></i>
+            <span>YM College</span>
+        </div>
+        <button class="back-btn" onclick="window.location.href='teacher-dashboard-new.html'">
+            <i class="fas fa-arrow-left"></i>
+            <span>Back to Dashboard</span>
+        </button>
+    </nav>
+
+    <!-- Container -->
+    <div class="container">
+        <!-- Page Header -->
+        <div class="page-header">
+            <h1>📝 Blog Management</h1>
+            <button class="btn-create" onclick="openCreateModal()">
+                <i class="fas fa-plus"></i>
+                Create New Blog
+            </button>
+        </div>
+
+        <!-- Tabs -->
+        <div class="tabs">
+            <button class="tab active" onclick="switchTab('pending')">
+                Pending Review (5)
+            </button>
+            <button class="tab" onclick="switchTab('approved')">
+                Approved Blogs (23)
+            </button>
+            <button class="tab" onclick="switchTab('my-blogs')">
+                My Blogs (8)
+            </button>
+            <button class="tab" onclick="switchTab('all')">
+                All Blogs (36)
+            </button>
+        </div>
+
+        <!-- Blog Grid -->
+        <div class="blog-grid" id="blogGrid">
+            <!-- Pending Review Blogs -->
+            <div class="blog-card">
+                <div class="blog-image">
+                    <i class="fas fa-blog"></i>
+                </div>
+                <div class="blog-content">
+                    <div class="blog-meta">
+                        <div class="blog-author">
+                            <div class="author-avatar">A</div>
+                            <span>Anish Dahal</span>
+                        </div>
+                        <span class="blog-status pending">Pending</span>
+                    </div>
+                    <h3 class="blog-title">My Experience at YM College</h3>
+                    <p class="blog-excerpt">
+                        Starting my journey at YM College has been an incredible experience. The campus facilities and faculty support...
+                    </p>
+                    <div class="blog-footer">
+                        <span class="blog-date">
+                            <i class="fas fa-clock"></i> 2 hours ago
+                        </span>
+                        <div class="blog-actions">
+                            <button class="btn-action btn-view" onclick="viewBlog(1)">
+                                <i class="fas fa-eye"></i> View
+                            </button>
+                            <button class="btn-action btn-approve" onclick="approveBlog(1)">
+                                <i class="fas fa-check"></i> Approve
+                            </button>
+                            <button class="btn-action btn-reject" onclick="rejectBlog(1)">
+                                <i class="fas fa-times"></i> Reject
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="blog-card">
+                <div class="blog-image">
+                    <i class="fas fa-graduation-cap"></i>
+                </div>
+                <div class="blog-content">
+                    <div class="blog-meta">
+                        <div class="blog-author">
+                            <div class="author-avatar">P</div>
+                            <span>Priya Sharma</span>
+                        </div>
+                        <span class="blog-status pending">Pending</span>
+                    </div>
+                    <h3 class="blog-title">Virtual Tour: A Game Changer</h3>
+                    <p class="blog-excerpt">
+                        The virtual tour feature helped me explore the campus before admission. It's amazing how technology...
+                    </p>
+                    <div class="blog-footer">
+                        <span class="blog-date">
+                            <i class="fas fa-clock"></i> 5 hours ago
+                        </span>
+                        <div class="blog-actions">
+                            <button class="btn-action btn-view" onclick="viewBlog(2)">
+                                <i class="fas fa-eye"></i> View
+                            </button>
+                            <button class="btn-action btn-approve" onclick="approveBlog(2)">
+                                <i class="fas fa-check"></i> Approve
+                            </button>
+                            <button class="btn-action btn-reject" onclick="rejectBlog(2)">
+                                <i class="fas fa-times"></i> Reject
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <div class="blog-card">
+                <div class="blog-image">
+                    <i class="fas fa-book"></i>
+                </div>
+                <div class="blog-content">
+                    <div class="blog-meta">
+                        <div class="blog-author">
+                            <div class="author-avatar">R</div>
+                            <span>Rahul Kumar</span>
+                        </div>
+                        <span class="blog-status pending">Pending</span>
+                    </div>
+                    <h3 class="blog-title">Library Facilities Review</h3>
+                    <p class="blog-excerpt">
+                        The library at YM College is well-equipped with thousands of books and digital resources...
+                    </p>
+                    <div class="blog-footer">
+                        <span class="blog-date">
+                            <i class="fas fa-clock"></i> 1 day ago
+                        </span>
+                        <div class="blog-actions">
+                            <button class="btn-action btn-view" onclick="viewBlog(3)">
+                                <i class="fas fa-eye"></i> View
+                            </button>
+                            <button class="btn-action btn-approve" onclick="approveBlog(3)">
+                                <i class="fas fa-check"></i> Approve
+                            </button>
+                            <button class="btn-action btn-reject" onclick="rejectBlog(3)">
+                                <i class="fas fa-times"></i> Reject
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Create/Edit Blog Modal -->
+    <div class="modal" id="blogModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2 id="modalTitle">Create New Blog</h2>
+                <button class="btn-close" onclick="closeModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <form id="blogForm">
+                <div class="form-group">
+                    <label>Blog Title *</label>
+                    <input type="text" id="blogTitle" placeholder="Enter blog title" required>
+                </div>
+
+                <div class="form-group">
+                    <label>Category *</label>
+                    <select id="blogCategory" required>
+                        <option value="">Select category</option>
+                        <option value="campus-life">Campus Life</option>
+                        <option value="academics">Academics</option>
+                        <option value="events">Events</option>
+                        <option value="facilities">Facilities</option>
+                        <option value="student-experience">Student Experience</option>
+                        <option value="tips-advice">Tips & Advice</option>
+                    </select>
+                </div>
+
+                <div class="form-group">
+                    <label>Excerpt *</label>
+                    <textarea id="blogExcerpt" rows="3" placeholder="Brief description (150 characters)" required></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label>Content *</label>
+                    <textarea id="blogContent" rows="10" placeholder="Write your blog content here..." required></textarea>
+                </div>
+
+                <div class="form-group">
+                    <label>Tags (comma separated)</label>
+                    <input type="text" id="blogTags" placeholder="e.g., campus, facilities, experience">
+                </div>
+
+                <button type="submit" class="btn-submit">
+                    <i class="fas fa-paper-plane"></i> Publish Blog
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <script>
+        // Switch tabs
+        function switchTab(tab) {
+            // Update active tab
+            document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+            event.target.classList.add('active');
+
+            // Filter blogs based on tab
+            // In real implementation, fetch from backend
+            console.log('Switched to tab:', tab);
+        }
+
+        // Open create modal
+        function openCreateModal() {
+            document.getElementById('modalTitle').textContent = 'Create New Blog';
+            document.getElementById('blogForm').reset();
+            document.getElementById('blogModal').classList.add('active');
+        }
+
+        // Close modal
+        function closeModal() {
+            document.getElementById('blogModal').classList.remove('active');
+        }
+
+        // View blog
+        function viewBlog(blogId) {
+            alert(`Viewing blog ${blogId}. Full blog view will open here.`);
+            // In real implementation, open full blog view
+        }
+
+        // Approve blog
+        async function approveBlog(blogId) {
+            if (!confirm('Approve this blog?')) return;
+
+            try {
+                const response = await fetch('/backend/approve_blog.php', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        blog_id: blogId,
+                        action: 'approve'
+                    })
+                });
+
+                const result = await response.json();
+
+                if (result.success) {
+                    alert('Blog approved successfully!');
+                    location.reload();
+                } else {
+                    alert(result.message);
+                }
+            } catch (error) {
+                console.error('Error:', error);
+                alert('Approval failed. Please try again.');
+            }
+        }
+
+        // Reject blog
+        async function rejectBlog(blogId) {
+            const reason = prompt('Enter rejection reason:');
+            if (!reason) return;
+
+            try {
+                const response = await fetch('/backend/approve_blog.php', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        blog_id: blogId,
+                        action: 'reject',
+                        reason: reason
+                    })
+                });
+
+                const result = await response.json();
+
+                if (result.success) {
+                    alert('Blog rejected.');
+                    location.reload();
+                } else {
+                    alert(result.message);
+                }
+            } catch (error) {
+                console.error('Error:', error);
+                alert('Rejection failed. Please try again.');
+            }
+        }
+
+        // Submit blog form
+        document.getElementById('blogForm').addEventListener('submit', async function(e) {
+            e.preventDefault();
+
+            const blogData = {
+                title: document.getElementById('blogTitle').value,
+                category: document.getElementById('blogCategory').value,
+                excerpt: document.getElementById('blogExcerpt').value,
+                content: document.getElementById('blogContent').value,
+                tags: document.getElementById('blogTags').value
+            };
+
+            try {
+                const response = await fetch('/backend/create_blog.php', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(blogData)
+                });
+
+                const result = await response.json();
+
+                if (result.success) {
+                    alert('Blog published successfully!');
+                    closeModal();
+                    location.reload();
+                } else {
+                    alert(result.message);
+                }
+            } catch (error) {
+                console.error('Error:', error);
+                alert('Failed to publish blog. Please try again.');
+            }
+        });
+
+        // Close modal on outside click
+        document.getElementById('blogModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeModal();
+            }
+        });
+    </script>
+</body>
+</html>

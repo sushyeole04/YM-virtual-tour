@@ -1,0 +1,639 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>360° Virtual Tour | Yashwantrao Mohite College</title>
+    <link rel="stylesheet" href="css/virtual-tour-dashboard.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar tour-nav">
+        <div class="container">
+            <div class="nav-brand">
+                <i class="fas fa-graduation-cap"></i>
+                <span>YM College Virtual Tour</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html"><i class="fas fa-home"></i> Home</a></li>
+                <li><a href="#" id="exitTour"><i class="fas fa-sign-out-alt"></i> Exit Tour</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Tour Container -->
+    <div class="tour-container">
+        <!-- 360° Panorama Viewer -->
+        <div id="panorama"></div>
+
+        <!-- Location Navigator - Left Side -->
+        <div class="location-navigator">
+            <h4>📍 Explore Campus</h4>
+            <div class="location-grid" id="locationGrid"></div>
+        </div>
+
+        <!-- Location Info Panel - Bottom Center -->
+        <div class="location-info">
+            <h3 id="locationName">Main Building</h3>
+            <p id="locationDesc">Welcome to Yashwantrao Mohite College</p>
+        </div>
+
+        <!-- Floating Apply Button -->
+        <a href="http://49.248.145.37:98/" target="_blank" class="floating-apply-btn">
+            <i class="fas fa-graduation-cap"></i>
+            <span>Apply for Admission</span>
+        </a>
+
+        <!-- Floating Find Button -->
+        <button class="floating-find-btn" id="openStudentNav">
+            <i class="fas fa-location-dot"></i>
+            <span>Find Class/Lab</span>
+        </button>
+
+        <!-- Floating Chatbot Button - Ask SrIsh -->
+        <button class="floating-chat-btn" id="openChatbot">
+            <i class="fas fa-robot"></i>
+            <span>Ask SrIsh</span>
+        </button>
+    </div>
+
+    <!-- Student Navigator Modal -->
+    <div class="student-modal" id="studentNavModal">
+        <div class="student-container">
+            <div class="student-header">
+                <div class="student-title">
+                    <i class="fas fa-map"></i>
+                    <span>Find Classroom / Lab</span>
+                </div>
+                <button class="close-student" id="closeStudentNav">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="student-tabs">
+                <button class="student-tab active" data-tab="locations">
+                    <i class="fas fa-location-dot"></i> Locations
+                </button>
+                <button class="student-tab" data-tab="classrooms">
+                    <i class="fas fa-door-open"></i> Classrooms
+                </button>
+            </div>
+            <div class="student-search">
+                <input type="text" id="studentSearchInput" placeholder="Search locations or classrooms (e.g. CS Lab, MB-201)">
+            </div>
+            <div class="student-results" id="studentResults">
+                <div class="student-empty">Search for a location or classroom to get started</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Chatbot Modal - Ask SrIsh -->
+    <div class="student-modal" id="chatbotModal">
+        <div class="student-container" style="max-width: 600px; height: 600px;">
+            <div class="student-header" style="background: linear-gradient(135deg, #8e44ad, #9b59b6);">
+                <div class="student-title">
+                    <i class="fas fa-robot"></i>
+                    <span>Ask SrIsh - Your Virtual Guide</span>
+                </div>
+                <button class="close-student" id="closeChat">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            
+            <!-- Chat Messages Area -->
+            <div class="chat-messages" id="chatMessages">
+                <div class="bot-message">
+                    <div class="message-avatar">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <div class="message-bubble bot-bubble">
+                        <p>Hello! I'm SrIsh 🤖, your virtual guide for YM College. How can I help you today?</p>
+                    </div>
+                </div>
+                
+                <!-- Quick Action Buttons -->
+                <div class="quick-actions" id="quickActions">
+                    <button class="quick-btn" data-query="courses">📚 Courses Offered</button>
+                    <button class="quick-btn" data-query="admission">🎓 Admission Process</button>
+                    <button class="quick-btn" data-query="facilities">🏢 Campus Facilities</button>
+                    <button class="quick-btn" data-query="contact">📞 Contact Info</button>
+                    <button class="quick-btn" data-query="location">📍 Find Location</button>
+                    <button class="quick-btn" data-query="fees">💰 Fee Structure</button>
+                </div>
+            </div>
+            
+            <!-- Chat Input Area -->
+            <div class="chat-input-area">
+                <input type="text" id="chatInput" placeholder="Type your question here..." />
+                <button id="sendMessage" class="send-btn">
+                    <i class="fas fa-paper-plane"></i>
+                </button>
+                <button id="voiceInput" class="voice-btn" title="Voice Input">
+                    <i class="fas fa-microphone"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Loading Screen -->
+    <div class="loading-screen" id="loadingScreen">
+        <div class="loader">
+            <div class="spinner"></div>
+            <h2>Loading Virtual Tour...</h2>
+            <p>Preparing your immersive experience</p>
+        </div>
+    </div>
+
+    <script>
+        // Campus locations with Marzipano tours
+        const locations = [
+            { id: 'library', name: 'Library', icon: 'fa-book', desc: 'Extensive collection of books and digital resources' },
+            { id: 'cs lab1', name: 'CS Lab', icon: 'fa-laptop-code', desc: 'State-of-the-art computer laboratory' },
+            { id: 'main building', name: 'Main Building', icon: 'fa-building', desc: 'Administrative center and classrooms' },
+            { id: 'garden', name: 'Garden', icon: 'fa-tree', desc: 'Beautiful green spaces for relaxation' },
+            { id: 'ground', name: 'Sports Ground', icon: 'fa-running', desc: 'Athletic facilities and sports' },
+            { id: 'cafe', name: 'Cafeteria', icon: 'fa-utensils', desc: 'Modern dining facilities' },
+            { id: 'admin office', name: 'Admin Office', icon: 'fa-user-tie', desc: 'Administrative services' },
+            { id: 'hod', name: 'HOD Office', icon: 'fa-user-graduate', desc: 'Department head offices' },
+            { id: 'student parking', name: 'Student Parking', icon: 'fa-parking', desc: 'Secure parking for students' },
+            { id: 'staff parking', name: 'Staff Parking', icon: 'fa-car', desc: 'Faculty parking area' }
+        ];
+
+        let currentLocationIndex = 0;
+
+        // Sample classroom data
+        const classrooms = [
+            { name: 'MB-201', location: 'main building', floor: '2nd Floor', type: 'Classroom' },
+            { name: 'MB-301', location: 'main building', floor: '3rd Floor', type: 'Classroom' },
+            { name: 'CS Lab 1', location: 'cs lab1', floor: '1st Floor', type: 'Laboratory' },
+            { name: 'Library Reading Room', location: 'library', floor: 'Ground Floor', type: 'Study Area' },
+            { name: 'Admin Office', location: 'admin office', floor: 'Ground Floor', type: 'Office' },
+            { name: 'HOD Room', location: 'hod', floor: '1st Floor', type: 'Office' },
+            { name: 'Cafeteria Hall', location: 'cafe', floor: 'Ground Floor', type: 'Dining' }
+        ];
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', function() {
+            // Populate location grid
+            const locationGrid = document.getElementById('locationGrid');
+            locations.forEach((loc, index) => {
+                const item = document.createElement('div');
+                item.className = 'location-item' + (index === 0 ? ' active' : '');
+                item.innerHTML = `<i class="fas ${loc.icon}"></i><span>${loc.name}</span>`;
+                item.onclick = () => loadLocation(index);
+                locationGrid.appendChild(item);
+            });
+
+            // Load first location
+            loadLocation(0);
+
+            // Exit tour button
+            document.getElementById('exitTour').onclick = function(e) {
+                e.preventDefault();
+                if (confirm('Are you sure you want to exit the virtual tour?')) {
+                    window.location.href = 'index.html';
+                }
+            };
+
+            // Student Navigator Modal
+            const modal = document.getElementById('studentNavModal');
+            const openBtn = document.getElementById('openStudentNav');
+            const closeBtn = document.getElementById('closeStudentNav');
+            const searchInput = document.getElementById('studentSearchInput');
+            const resultsDiv = document.getElementById('studentResults');
+            const tabs = document.querySelectorAll('.student-tab');
+
+            openBtn.onclick = () => {
+                modal.classList.add('active');
+                showLocations();
+            };
+
+            closeBtn.onclick = () => {
+                modal.classList.remove('active');
+            };
+
+            modal.onclick = (e) => {
+                if (e.target === modal) {
+                    modal.classList.remove('active');
+                }
+            };
+
+            // Chatbot Modal
+            const chatModal = document.getElementById('chatbotModal');
+            const openChatBtn = document.getElementById('openChatbot');
+            const closeChatBtn = document.getElementById('closeChat');
+
+            openChatBtn.onclick = () => {
+                chatModal.classList.add('active');
+            };
+
+            closeChatBtn.onclick = () => {
+                chatModal.classList.remove('active');
+            };
+
+            chatModal.onclick = (e) => {
+                if (e.target === chatModal) {
+                    chatModal.classList.remove('active');
+                }
+            };
+
+            // Chatbot Functionality
+            const chatMessages = document.getElementById('chatMessages');
+            const chatInput = document.getElementById('chatInput');
+            const sendBtn = document.getElementById('sendMessage');
+            const voiceBtn = document.getElementById('voiceInput');
+            const quickBtns = document.querySelectorAll('.quick-btn');
+
+            // Gemini API Configuration
+            const GEMINI_API_KEY = 'YOUR_GEMINI_API_KEY_HERE'; // Replace with your actual API key
+            const GEMINI_API_URL = `https://generativelanguage.googleapis.com/v1beta/models/gemini-pro:generateContent?key=${GEMINI_API_KEY}`;
+
+            // College Context for Gemini
+            const collegeContext = `You are SrIsh, a friendly virtual guide for Yashwantrao Mohite College (YM College), Pune, India.
+
+COLLEGE INFORMATION:
+- Established: 1978
+- Affiliation: Bharati Vidyapeeth (Deemed to be University)
+- NAAC Grade: A++
+- Location: Pune, Maharashtra, India
+- Students from: 29 states and 32 countries
+
+COURSES OFFERED:
+Undergraduate:
+- B.Sc. Computer Science
+- B.Sc. Physics, Chemistry, Mathematics
+- B.Com (Commerce)
+- B.A. (Arts)
+
+Postgraduate:
+- M.Sc. Computer Science
+- M.Sc. Physics, Chemistry
+- M.Com
+
+FACILITIES:
+- Advanced Computer Labs
+- Well-stocked Library (10,000+ books)
+- Modern Science Laboratories
+- Sports Ground & Gymnasium
+- Hygienic Cafeteria
+- Healthcare Center
+- Seminar Hall (500 capacity)
+- Parking Facilities
+- Hostel Accommodation
+
+ADMISSION:
+- Website: http://49.248.145.37:98/
+- Eligibility: 12th pass for UG, Graduation for PG
+- Merit-based selection
+
+FEE STRUCTURE (Approx.):
+- B.Sc.: ₹25,000 - ₹35,000/year
+- B.Com: ₹20,000 - ₹30,000/year
+- B.A.: ₹18,000 - ₹25,000/year
+- M.Sc.: ₹30,000 - ₹45,000/year
+- M.Com: ₹25,000 - ₹35,000/year
+
+AWARDS:
+- Best NSS Unit Award
+- Multiple Sports Excellence Awards
+
+Always be helpful, friendly, and provide accurate information about YM College. Use emojis to make responses engaging.`;
+
+            // Knowledge Base (Fallback)
+            const knowledgeBase = {
+                courses: {
+                    response: "YM College offers diverse programs:\n\n📚 **Undergraduate Courses:**\n• B.Sc. Computer Science\n• B.Sc. Physics, Chemistry, Mathematics\n• B.Com (Commerce)\n• B.A. (Arts)\n\n🎓 **Postgraduate Courses:**\n• M.Sc. Computer Science\n• M.Sc. Physics, Chemistry\n• M.Com\n\nAll courses are affiliated with Bharati Vidyapeeth (Deemed University)."
+                },
+                admission: {
+                    response: "📝 **Admission Process:**\n\n1. **Online Application:** Visit http://49.248.145.37:98/\n2. **Eligibility:** 12th pass for UG, Graduation for PG\n3. **Documents Required:**\n   • Mark sheets\n   • Transfer certificate\n   • Caste certificate (if applicable)\n   • Aadhar card\n4. **Merit-based selection**\n5. **Fee payment & enrollment**\n\n📞 Contact: +91-XXX-XXXX-XXXX"
+                },
+                facilities: {
+                    response: "🏢 **World-Class Facilities:**\n\n• 💻 Advanced Computer Labs\n• 📚 Well-stocked Library (10,000+ books)\n• 🔬 Modern Science Laboratories\n• 🏃 Sports Ground & Gymnasium\n• 🍽️ Hygienic Cafeteria\n• 🏥 Healthcare Center\n• 🎭 Seminar Hall (500 capacity)\n• 🚗 Parking Facilities\n• 🏠 Hostel Accommodation\n\nAll facilities are maintained to international standards!"
+                },
+                contact: {
+                    response: "📞 **Contact Information:**\n\n🏢 **Address:**\nYashwantrao Mohite College\nBharati Vidyapeeth Campus\nPune, Maharashtra, India\n\n📧 **Email:** info@ymcollege.edu.in\n📱 **Phone:** +91-XXX-XXXX-XXXX\n🌐 **Website:** www.ymcollege.edu.in\n\n**Office Hours:**\nMon-Sat: 9:00 AM - 5:00 PM\n\n**Admission Helpline:** Available 24/7"
+                },
+                location: {
+                    response: "📍 **Find Your Way:**\n\nI can help you navigate to:\n• Library\n• Computer Labs\n• Main Building\n• Sports Ground\n• Cafeteria\n• Admin Office\n\nClick 'Find Class/Lab' button (green button on right) to search for specific classrooms and locations!"
+                },
+                fees: {
+                    response: "💰 **Fee Structure (Approx.):**\n\n**Undergraduate:**\n• B.Sc.: ₹25,000 - ₹35,000/year\n• B.Com: ₹20,000 - ₹30,000/year\n• B.A.: ₹18,000 - ₹25,000/year\n\n**Postgraduate:**\n• M.Sc.: ₹30,000 - ₹45,000/year\n• M.Com: ₹25,000 - ₹35,000/year\n\n*Fees may vary. Scholarships available for merit students.*\n\nFor exact fees, visit: http://49.248.145.37:98/"
+                }
+            };
+
+            // Add user message
+            function addUserMessage(text) {
+                const messageDiv = document.createElement('div');
+                messageDiv.className = 'user-message';
+                messageDiv.innerHTML = `
+                    <div class="message-avatar">
+                        <i class="fas fa-user"></i>
+                    </div>
+                    <div class="message-bubble user-bubble">
+                        <p>${text}</p>
+                    </div>
+                `;
+                chatMessages.appendChild(messageDiv);
+                chatMessages.scrollTop = chatMessages.scrollHeight;
+            }
+
+            // Add bot message
+            function addBotMessage(text) {
+                // Show typing indicator
+                const typingDiv = document.createElement('div');
+                typingDiv.className = 'bot-message typing-indicator-msg';
+                typingDiv.innerHTML = `
+                    <div class="message-avatar">
+                        <i class="fas fa-robot"></i>
+                    </div>
+                    <div class="typing-indicator">
+                        <div class="typing-dot"></div>
+                        <div class="typing-dot"></div>
+                        <div class="typing-dot"></div>
+                    </div>
+                `;
+                chatMessages.appendChild(typingDiv);
+                chatMessages.scrollTop = chatMessages.scrollHeight;
+
+                // Remove typing indicator and show message after delay
+                setTimeout(() => {
+                    typingDiv.remove();
+                    const messageDiv = document.createElement('div');
+                    messageDiv.className = 'bot-message';
+                    messageDiv.innerHTML = `
+                        <div class="message-avatar">
+                            <i class="fas fa-robot"></i>
+                        </div>
+                        <div class="message-bubble bot-bubble">
+                            <p>${text.replace(/\n/g, '<br>')}</p>
+                        </div>
+                    `;
+                    chatMessages.appendChild(messageDiv);
+                    chatMessages.scrollTop = chatMessages.scrollHeight;
+                }, 1000);
+            }
+
+            // Call Gemini API
+            async function callGeminiAPI(userMessage) {
+                try {
+                    const response = await fetch(GEMINI_API_URL, {
+                        method: 'POST',
+                        headers: {
+                            'Content-Type': 'application/json',
+                        },
+                        body: JSON.stringify({
+                            contents: [{
+                                parts: [{
+                                    text: `${collegeContext}\n\nUser Question: ${userMessage}\n\nProvide a helpful, friendly response about YM College. Keep it concise and use emojis.`
+                                }]
+                            }],
+                            generationConfig: {
+                                temperature: 0.7,
+                                topK: 40,
+                                topP: 0.95,
+                                maxOutputTokens: 1024,
+                            }
+                        })
+                    });
+
+                    if (!response.ok) {
+                        throw new Error('API request failed');
+                    }
+
+                    const data = await response.json();
+                    return data.candidates[0].content.parts[0].text;
+                } catch (error) {
+                    console.error('Gemini API Error:', error);
+                    return null;
+                }
+            }
+
+            // Process user query (with Gemini fallback to local)
+            async function processQuery(query) {
+                // Check if API key is configured
+                if (GEMINI_API_KEY && GEMINI_API_KEY !== 'YOUR_GEMINI_API_KEY_HERE') {
+                    // Try Gemini API first
+                    const geminiResponse = await callGeminiAPI(query);
+                    if (geminiResponse) {
+                        return geminiResponse;
+                    }
+                }
+
+                // Fallback to local knowledge base
+                const lowerQuery = query.toLowerCase();
+                
+                // Check knowledge base
+                for (const [key, value] of Object.entries(knowledgeBase)) {
+                    if (lowerQuery.includes(key) || 
+                        lowerQuery.includes(key.replace('_', ' '))) {
+                        return value.response;
+                    }
+                }
+
+                // Keyword matching
+                if (lowerQuery.includes('course') || lowerQuery.includes('program') || lowerQuery.includes('degree')) {
+                    return knowledgeBase.courses.response;
+                } else if (lowerQuery.includes('admission') || lowerQuery.includes('apply') || lowerQuery.includes('join')) {
+                    return knowledgeBase.admission.response;
+                } else if (lowerQuery.includes('facility') || lowerQuery.includes('infrastructure') || lowerQuery.includes('lab')) {
+                    return knowledgeBase.facilities.response;
+                } else if (lowerQuery.includes('contact') || lowerQuery.includes('phone') || lowerQuery.includes('email') || lowerQuery.includes('address')) {
+                    return knowledgeBase.contact.response;
+                } else if (lowerQuery.includes('location') || lowerQuery.includes('find') || lowerQuery.includes('where')) {
+                    return knowledgeBase.location.response;
+                } else if (lowerQuery.includes('fee') || lowerQuery.includes('cost') || lowerQuery.includes('price')) {
+                    return knowledgeBase.fees.response;
+                } else if (lowerQuery.includes('hello') || lowerQuery.includes('hi') || lowerQuery.includes('hey')) {
+                    return "Hello! 👋 I'm SrIsh, your virtual guide. I can help you with courses, admissions, facilities, fees, and more. What would you like to know?";
+                } else if (lowerQuery.includes('thank')) {
+                    return "You're welcome! 😊 Feel free to ask if you have any other questions about YM College!";
+                } else {
+                    return "I'm here to help! I can provide information about:\n\n📚 Courses & Programs\n🎓 Admission Process\n🏢 Campus Facilities\n💰 Fee Structure\n📞 Contact Information\n📍 Campus Navigation\n\nWhat would you like to know?";
+                }
+            }
+
+            // Send message
+            async function sendMessage() {
+                const message = chatInput.value.trim();
+                if (!message) return;
+
+                // Hide quick actions after first message
+                const quickActions = document.getElementById('quickActions');
+                if (quickActions) quickActions.style.display = 'none';
+
+                addUserMessage(message);
+                chatInput.value = '';
+
+                const response = await processQuery(message);
+                addBotMessage(response);
+            }
+
+            // Event listeners
+            sendBtn.onclick = sendMessage;
+            chatInput.onkeypress = (e) => {
+                if (e.key === 'Enter') {
+                    sendMessage();
+                }
+            };
+
+            // Quick action buttons
+            quickBtns.forEach(btn => {
+                btn.onclick = async () => {
+                    const query = btn.getAttribute('data-query');
+                    const text = btn.textContent;
+                    
+                    document.getElementById('quickActions').style.display = 'none';
+                    addUserMessage(text);
+                    
+                    const response = await processQuery(query);
+                    addBotMessage(response);
+                };
+            });
+
+            // Voice input
+            let recognition;
+            if ('webkitSpeechRecognition' in window || 'SpeechRecognition' in window) {
+                const SpeechRecognition = window.SpeechRecognition || window.webkitSpeechRecognition;
+                recognition = new SpeechRecognition();
+                recognition.continuous = false;
+                recognition.interimResults = false;
+
+                recognition.onresult = (event) => {
+                    const transcript = event.results[0][0].transcript;
+                    chatInput.value = transcript;
+                    voiceBtn.classList.remove('recording');
+                };
+
+                recognition.onerror = () => {
+                    voiceBtn.classList.remove('recording');
+                };
+
+                recognition.onend = () => {
+                    voiceBtn.classList.remove('recording');
+                };
+
+                voiceBtn.onclick = () => {
+                    if (voiceBtn.classList.contains('recording')) {
+                        recognition.stop();
+                    } else {
+                        recognition.start();
+                        voiceBtn.classList.add('recording');
+                    }
+                };
+            } else {
+                voiceBtn.style.display = 'none';
+            }
+
+            // Tab switching
+            tabs.forEach(tab => {
+                tab.onclick = () => {
+                    tabs.forEach(t => t.classList.remove('active'));
+                    tab.classList.add('active');
+                    const tabType = tab.getAttribute('data-tab');
+                    if (tabType === 'locations') {
+                        showLocations();
+                    } else {
+                        showClassrooms();
+                    }
+                };
+            });
+
+            // Search functionality
+            searchInput.oninput = (e) => {
+                const query = e.target.value.toLowerCase();
+                const activeTab = document.querySelector('.student-tab.active').getAttribute('data-tab');
+                
+                if (activeTab === 'locations') {
+                    const filtered = locations.filter(loc => 
+                        loc.name.toLowerCase().includes(query)
+                    );
+                    displayLocations(filtered);
+                } else {
+                    const filtered = classrooms.filter(room => 
+                        room.name.toLowerCase().includes(query) ||
+                        room.floor.toLowerCase().includes(query) ||
+                        room.type.toLowerCase().includes(query)
+                    );
+                    displayClassrooms(filtered);
+                }
+            };
+
+            function showLocations() {
+                searchInput.value = '';
+                displayLocations(locations);
+            }
+
+            function showClassrooms() {
+                searchInput.value = '';
+                displayClassrooms(classrooms);
+            }
+
+            function displayLocations(locs) {
+                if (locs.length === 0) {
+                    resultsDiv.innerHTML = '<div class="student-empty">No locations found</div>';
+                    return;
+                }
+                resultsDiv.innerHTML = locs.map(loc => `
+                    <div class="student-item" onclick="goToLocation('${loc.id}')">
+                        <i class="fas ${loc.icon}"></i>
+                        <div>
+                            <strong>${loc.name}</strong>
+                            <div class="meta">${loc.desc}</div>
+                        </div>
+                    </div>
+                `).join('');
+            }
+
+            function displayClassrooms(rooms) {
+                if (rooms.length === 0) {
+                    resultsDiv.innerHTML = '<div class="student-empty">No classrooms found</div>';
+                    return;
+                }
+                resultsDiv.innerHTML = rooms.map(room => `
+                    <div class="student-item" onclick="goToLocation('${room.location}')">
+                        <i class="fas fa-door-open"></i>
+                        <div>
+                            <strong>${room.name}</strong>
+                            <span class="badge badge-floor">${room.floor}</span>
+                            <div class="meta">${room.type} - ${room.location}</div>
+                        </div>
+                    </div>
+                `).join('');
+            }
+
+            window.goToLocation = function(locationId) {
+                const index = locations.findIndex(loc => loc.id === locationId);
+                if (index !== -1) {
+                    loadLocation(index);
+                    modal.classList.remove('active');
+                }
+            };
+        });
+
+        function loadLocation(index) {
+            currentLocationIndex = index;
+            const location = locations[index];
+            
+            // Update UI
+            document.getElementById('locationName').textContent = location.name;
+            document.getElementById('locationDesc').textContent = location.desc;
+            
+            // Update active button
+            document.querySelectorAll('.location-item').forEach((item, i) => {
+                item.classList.toggle('active', i === index);
+            });
+            
+            // Load Marzipano tour in iframe
+            const panorama = document.getElementById('panorama');
+            panorama.innerHTML = `<iframe src="../marzipano/${location.id}/app-files/index.html" 
+                                         style="width:100%; height:100%; border:none;" 
+                                         allowfullscreen></iframe>`;
+            
+            // Hide loading screen
+            setTimeout(() => {
+                document.getElementById('loadingScreen').classList.add('hidden');
+            }, 1000);
+        }
+    </script>
+</body>
+</html>

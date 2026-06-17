@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teacher Dashboard | YM College</title>
+    <link rel="stylesheet" href="css/teacher-dashboard.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navbar -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <div class="nav-brand">
+                <i class="fas fa-graduation-cap logo-icon"></i>
+                <span class="brand-text">YM College</span>
+            </div>
+            <div class="nav-menu">
+                <a href="index.html"><i class="fas fa-home"></i> Home</a>
+                <a href="virtual-tour.html"><i class="fas fa-vr-cardboard"></i> Virtual Tour</a>
+                <a href="contact.html"><i class="fas fa-envelope"></i> Contact</a>
+                <button class="btn-apply" onclick="window.open('http://49.248.145.37:98/', '_blank')">
+                    <i class="fas fa-graduation-cap"></i> Apply Now
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <div class="dashboard-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="user-profile">
+                <div class="avatar">
+                    <i class="fas fa-chalkboard-teacher"></i>
+                </div>
+                <h3 id="teacherName">Loading...</h3>
+                <p id="teacherEmail">Loading...</p>
+                <span class="badge badge-teacher">Teacher</span>
+            </div>
+
+            <nav class="sidebar-nav">
+                <a href="#" class="nav-item active" data-section="overview">
+                    <i class="fas fa-tachometer-alt"></i>
+                    <span>Overview</span>
+                </a>
+                <a href="#" class="nav-item" data-section="students">
+                    <i class="fas fa-users"></i>
+                    <span>My Students</span>
+                </a>
+                <a href="#" class="nav-item" data-section="courses">
+                    <i class="fas fa-book"></i>
+                    <span>Courses</span>
+                </a>
+                <a href="#" class="nav-item" data-section="assignments">
+                    <i class="fas fa-tasks"></i>
+                    <span>Assignments</span>
+                </a>
+                <a href="#" class="nav-item" data-section="attendance">
+                    <i class="fas fa-clipboard-check"></i>
+                    <span>Attendance</span>
+                </a>
+                <a href="#" class="nav-item" data-section="schedule">
+                    <i class="fas fa-calendar-alt"></i>
+                    <span>Schedule</span>
+                </a>
+                <a href="#" class="nav-item" data-section="resources">
+                    <i class="fas fa-folder-open"></i>
+                    <span>Resources</span>
+                </a>
+                <a href="#" class="nav-item" data-section="settings">
+                    <i class="fas fa-cog"></i>
+                    <span>Settings</span>
+                </a>
+                <a href="#" class="nav-item logout" onclick="logout()">
+                    <i class="fas fa-sign-out-alt"></i>
+                    <span>Logout</span>
+                </a>
+            </nav>
+        </aside>
+
+        <!-- Main Content -->
+        <main class="main-content">
+            <!-- Overview Section -->
+            <section id="overview" class="content-section active">
+                <h1 class="page-title">Dashboard Overview</h1>
+
+                <!-- Stats Cards -->
+                <div class="stats-grid">
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);">
+                            <i class="fas fa-users"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="totalStudents">0</h3>
+                            <p>Total Students</p>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);">
+                            <i class="fas fa-book"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="totalCourses">0</h3>
+                            <p>Active Courses</p>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);">
+                            <i class="fas fa-tasks"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="pendingAssignments">0</h3>
+                            <p>Pending Reviews</p>
+                        </div>
+                    </div>
+
+                    <div class="stat-card">
+                        <div class="stat-icon" style="background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%);">
+                            <i class="fas fa-percentage"></i>
+                        </div>
+                        <div class="stat-info">
+                            <h3 id="avgAttendance">0%</h3>
+                            <p>Avg Attendance</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quick Actions -->
+                <div class="section-header">
+                    <h2>Quick Actions</h2>
+                </div>
+                <div class="action-grid">
+                    <div class="action-card" onclick="showSection('assignments')">
+                        <i class="fas fa-plus-circle"></i>
+                        <h3>Create Assignment</h3>
+                        <p>Add new assignment for students</p>
+                    </div>
+                    <div class="action-card" onclick="showSection('attendance')">
+                        <i class="fas fa-clipboard-check"></i>
+                        <h3>Mark Attendance</h3>
+                        <p>Record today's attendance</p>
+                    </div>
+                    <div class="action-card" onclick="showSection('resources')">
+                        <i class="fas fa-upload"></i>
+                        <h3>Upload Resource</h3>
+                        <p>Share study materials</p>
+                    </div>
+                    <div class="action-card" onclick="showSection('schedule')">
+                        <i class="fas fa-calendar-plus"></i>
+                        <h3>Schedule Class</h3>
+                        <p>Plan upcoming sessions</p>
+                    </div>
+                </div>
+
+                <!-- Recent Activity -->
+                <div class="section-header">
+                    <h2>Recent Activity</h2>
+                </div>
+                <div class="activity-list" id="recentActivity">
+                    <!-- Activity items will be loaded here -->
+                </div>
+            </section>
+
+            <!-- Students Section -->
+            <section id="students" class="content-section">
+                <h1 class="page-title">My Students</h1>
+                
+                <div class="toolbar">
+                    <div class="search-box">
+                        <i class="fas fa-search"></i>
+                        <input type="text" placeholder="Search students..." id="studentSearch">
+                    </div>
+                    <select class="filter-select" id="courseFilter">
+                        <option value="">All Courses</option>
+                    </select>
+                </div>
+
+                <div class="table-container">
+                    <table class="data-table">
+                        <thead>
+                            <tr>
+                                <th>Student Name</th>
+                                <th>Roll No</th>
+                                <th>Course</th>
+                                <th>Attendance</th>
+                                <th>Performance</th>
+                                <th>Actions</th>
+                            </tr>
+                        </thead>
+                        <tbody id="studentsTableBody">
+                            <!-- Students will be loaded here -->
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+            <!-- Courses Section -->
+            <section id="courses" class="content-section">
+                <h1 class="page-title">My Courses</h1>
+                
+                <button class="btn-primary" onclick="openAddCourseModal()">
+                    <i class="fas fa-plus"></i> Add New Course
+                </button>
+
+                <div class="courses-grid" id="coursesGrid">
+                    <!-- Courses will be loaded here -->
+                </div>
+            </section>
+
+            <!-- Assignments Section -->
+            <section id="assignments" class="content-section">
+                <h1 class="page-title">Assignments</h1>
+                
+                <button class="btn-primary" onclick="openAddAssignmentModal()">
+                    <i class="fas fa-plus"></i> Create Assignment
+                </button>
+
+                <div class="assignments-list" id="assignmentsList">
+                    <!-- Assignments will be loaded here -->
+                </div>
+            </section>
+
+            <!-- Attendance Section -->
+            <section id="attendance" class="content-section">
+                <h1 class="page-title">Attendance Management</h1>
+                
+                <div class="attendance-controls">
+                    <select class="filter-select" id="attendanceCourse">
+                        <option value="">Select Course</option>
+                    </select>
+                    <input type="date" class="date-input" id="attendanceDate">
+                    <button class="btn-primary" onclick="loadAttendance()">
+                        <i class="fas fa-sync"></i> Load
+                    </button>
+                </div>
+
+                <div class="attendance-grid" id="attendanceGrid">
+                    <!-- Attendance will be loaded here -->
+                </div>
+
+                <button class="btn-success" onclick="saveAttendance()">
+                    <i class="fas fa-save"></i> Save Attendance
+                </button>
+            </section>
+
+            <!-- Schedule Section -->
+            <section id="schedule" class="content-section">
+                <h1 class="page-title">Class Schedule</h1>
+                
+                <button class="btn-primary" onclick="openAddScheduleModal()">
+                    <i class="fas fa-plus"></i> Add Schedule
+                </button>
+
+                <div class="schedule-calendar" id="scheduleCalendar">
+                    <!-- Schedule will be loaded here -->
+                </div>
+            </section>
+
+            <!-- Resources Section -->
+            <section id="resources" class="content-section">
+                <h1 class="page-title">Study Resources</h1>
+                
+                <button class="btn-primary" onclick="openUploadResourceModal()">
+                    <i class="fas fa-upload"></i> Upload Resource
+                </button>
+
+                <div class="resources-grid" id="resourcesGrid">
+                    <!-- Resources will be loaded here -->
+                </div>
+            </section>
+
+            <!-- Settings Section -->
+            <section id="settings" class="content-section">
+                <h1 class="page-title">Settings</h1>
+                
+                <div class="settings-container">
+                    <div class="settings-card">
+                        <h3><i class="fas fa-user"></i> Profile Settings</h3>
+                        <form id="profileForm">
+                            <div class="form-group">
+                                <label>Full Name</label>
+                                <input type="text" id="settingsName" class="form-control">
+                            </div>
+                            <div class="form-group">
+                                <label>Email</label>
+                                <input type="email" id="settingsEmail" class="form-control" readonly>
+                            </div>
+                            <div class="form-group">
+                                <label>Phone</label>
+                                <input type="tel" id="settingsPhone" class="form-control">
+                            </div>
+                            <div class="form-group">
+                                <label>Department</label>
+                                <input type="text" id="settingsDepartment" class="form-control">
+                            </div>
+                            <button type="submit" class="btn-primary">
+                                <i class="fas fa-save"></i> Save Changes
+                            </button>
+                        </form>
+                    </div>
+
+                    <div class="settings-card">
+                        <h3><i class="fas fa-lock"></i> Change Password</h3>
+                        <form id="passwordForm">
+                            <div class="form-group">
+                                <label>Current Password</label>
+                                <input type="password" id="currentPassword" class="form-control">
+                            </div>
+                            <div class="form-group">
+                                <label>New Password</label>
+                                <input type="password" id="newPassword" class="form-control">
+                            </div>
+                            <div class="form-group">
+                                <label>Confirm Password</label>
+                                <input type="password" id="confirmPassword" class="form-control">
+                            </div>
+                            <button type="submit" class="btn-primary">
+                                <i class="fas fa-key"></i> Update Password
+                            </button>
+                        </form>
+                    </div>
+                </div>
+            </section>
+        </main>
+    </div>
+
+    <script src="js/teacher-dashboard.js"></script>
+</body>
+</html>

@@ -1,0 +1,645 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Portal | YM College Virtual Tour</title>
+    
+    <link rel="stylesheet" href="css/responsive-system.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/portal.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <style>
+        /* Specific page overrides */
+        .dashboard-container {
+            display: flex;
+            flex-direction: column;
+            gap: 2rem;
+            width: 100%;
+        }
+        
+        .bookmarks-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(285px, 1fr));
+            gap: 1.5rem;
+            margin-top: 1rem;
+        }
+
+        .bookmark-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-md);
+            padding: 1.5rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+            transition: var(--transition-fast);
+        }
+
+        .bookmark-card:hover {
+            border-color: var(--primary-light);
+            transform: translateY(-3px);
+        }
+
+        .bookmark-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .bookmark-header i {
+            font-size: 1.5rem;
+            color: var(--primary-light);
+        }
+
+        .btn-bookmark-action {
+            background: transparent;
+            border: none;
+            color: var(--danger-color);
+            cursor: pointer;
+            font-size: 1rem;
+            opacity: 0.7;
+            transition: var(--transition-fast);
+        }
+
+        .btn-bookmark-action:hover {
+            opacity: 1;
+            transform: scale(1.1);
+        }
+
+        .btn-go-tour {
+            width: 100%;
+            padding: 0.6rem;
+            border: none;
+            background: var(--primary-color);
+            color: white;
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+            font-family: inherit;
+            font-weight: 600;
+            font-size: 0.85rem;
+            text-align: center;
+            transition: var(--transition-fast);
+        }
+
+        .btn-go-tour:hover {
+            background: var(--primary-dark);
+        }
+
+        /* Profile forms styles */
+        .profile-layout {
+            display: grid;
+            grid-template-columns: 1fr 2fr;
+            gap: 2rem;
+        }
+
+        .profile-avatar-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: 2.5rem 1.5rem;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 1.25rem;
+        }
+
+        .profile-avatar-large {
+            width: 100px;
+            height: 100px;
+            border-radius: 50%;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            font-weight: 700;
+            color: white;
+            box-shadow: var(--glass-shadow);
+        }
+
+        .profile-form-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-lg);
+            padding: 2rem;
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+
+        /* Checklists */
+        .checklist-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+            gap: 1rem;
+        }
+
+        .checklist-item {
+            display: flex;
+            align-items: center;
+            gap: 0.75rem;
+            padding: 1rem;
+            background: rgba(255, 255, 255, 0.01);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius-sm);
+        }
+
+        .checklist-item.visited {
+            background: rgba(16, 185, 129, 0.04);
+            border-color: rgba(16, 185, 129, 0.2);
+        }
+
+        .checklist-item i {
+            font-size: 1.1rem;
+            color: var(--text-muted);
+        }
+
+        .checklist-item.visited i {
+            color: var(--success-color);
+        }
+
+        .checklist-item span {
+            font-size: 0.9rem;
+            font-weight: 500;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 🌌 SPA Navigation and Shell -->
+    <div class="spa-shell">
+        
+        <!-- Sidebar Navigation -->
+        <aside class="spa-sidebar">
+            <div class="sidebar-logo">
+                <i class="fas fa-graduation-cap"></i>
+                <span>Student Hub</span>
+            </div>
+            <ul class="sidebar-menu">
+                <li>
+                    <button class="menu-item-btn active" id="menu-dashboard" onclick="togglePortalTab('dashboard')">
+                        <i class="fas fa-chart-pie"></i>
+                        <span>Dashboard</span>
+                    </button>
+                </li>
+                <li>
+                    <button class="menu-item-btn" id="menu-bookmarks" onclick="togglePortalTab('bookmarks')">
+                        <i class="fas fa-bookmark"></i>
+                        <span>My Bookmarks</span>
+                    </button>
+                </li>
+                <li>
+                    <button class="menu-item-btn" id="menu-progress" onclick="togglePortalTab('progress')">
+                        <i class="fas fa-list-check"></i>
+                        <span>Tour Progress</span>
+                    </button>
+                </li>
+                <li>
+                    <button class="menu-item-btn" id="menu-settings" onclick="togglePortalTab('settings')">
+                        <i class="fas fa-user-cog"></i>
+                        <span>My Profile</span>
+                    </button>
+                </li>
+                <li style="margin-top: auto; border-top: 1px solid var(--border-color); padding-top: 1rem;">
+                    <button class="menu-item-btn" onclick="window.location.href='index.html'">
+                        <i class="fas fa-house"></i>
+                        <span>Main Portal</span>
+                    </button>
+                </li>
+            </ul>
+            
+            <button class="sidebar-footer-btn" onclick="handleLogout()">
+                <i class="fas fa-sign-out-alt"></i>
+                <span>Logout</span>
+            </button>
+        </aside>
+
+        <!-- Main Workspace -->
+        <div class="spa-main">
+            
+            <!-- Header Navbar -->
+            <header class="spa-header">
+                <div class="header-title-area">
+                    <h2 id="portalSectionTitle">Student Dashboard</h2>
+                </div>
+                <div class="header-user-status">
+                    <div class="notification-bell">
+                        <i class="fas fa-bell"></i>
+                        <span class="bell-badge"></span>
+                    </div>
+                    <div class="user-profile-badge" onclick="togglePortalTab('settings')">
+                        <div class="avatar-circle" id="navAvatarLetter">S</div>
+                        <span class="profile-username" id="navUsername">Student</span>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Portals Sections -->
+            <main class="spa-content">
+
+                <!-- 📊 TAB 1: MAIN DASHBOARD -->
+                <section id="tab-section-dashboard" class="spa-section active">
+                    <div class="dashboard-container">
+                        
+                        <!-- Welcome Hero -->
+                        <div class="home-hero" style="padding: 2.5rem; margin-bottom: 0;">
+                            <div class="hero-text-block">
+                                <h1>Welcome back, <span id="welcomeStudentName">Explorer</span>! 👋</h1>
+                                <p>Locate your classrooms, review your bookmarked campus sites, or launch the 360° virtual tour to continue checking off highlights.</p>
+                                <div class="hero-ctas" style="margin-top: 1.25rem;">
+                                    <button class="btn-premium primary" onclick="window.location.href='index.html?section=tour'">
+                                        <i class="fas fa-vr-cardboard"></i> Launch 360° Tour
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Stats Row -->
+                        <div class="dashboard-stats-row">
+                            <div class="dashboard-stat-card">
+                                <div class="stat-circle-icon blue-grad"><i class="fas fa-map-location-dot"></i></div>
+                                <div class="stat-values-info">
+                                    <h4 id="statsVisitedTours">0 / 10</h4>
+                                    <p>Tours Visited</p>
+                                </div>
+                            </div>
+                            <div class="dashboard-stat-card">
+                                <div class="stat-circle-icon orange-grad"><i class="fas fa-bookmark"></i></div>
+                                <div class="stat-values-info">
+                                    <h4 id="statsBookmarksCount">0</h4>
+                                    <p>Bookmarks Saved</p>
+                                </div>
+                            </div>
+                            <div class="dashboard-stat-card">
+                                <div class="stat-circle-icon green-grad"><i class="fas fa-hourglass-half"></i></div>
+                                <div class="stat-values-info">
+                                    <h4>45 mins</h4>
+                                    <p>Time Active</p>
+                                </div>
+                            </div>
+                            <div class="dashboard-stat-card">
+                                <div class="stat-circle-icon purple-grad"><i class="fas fa-award"></i></div>
+                                <div class="stat-values-info">
+                                    <h4>Explorer</h4>
+                                    <p>Level Rank</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Content splits -->
+                        <div class="dashboard-content-panels">
+                            
+                            <!-- Visited Checklist Overview -->
+                            <div class="dashboard-card-panel">
+                                <div class="panel-header-row">
+                                    <h3>📍 Top Checkpoint Progress</h3>
+                                </div>
+                                <div class="progress-container-item">
+                                    <div class="progress-info-row"><span>Library Checkpoint</span><span id="prog-library">0%</span></div>
+                                    <div class="progress-track-bg"><div class="progress-track-fill" id="fill-library" style="width: 0%;"></div></div>
+                                </div>
+                                <div class="progress-container-item">
+                                    <div class="progress-info-row"><span>CS Laboratory Checkpoint</span><span id="prog-cs-lab">0%</span></div>
+                                    <div class="progress-track-bg"><div class="progress-track-fill" id="fill-cs-lab" style="width: 0%;"></div></div>
+                                </div>
+                                <div class="progress-container-item">
+                                    <div class="progress-info-row"><span>Main Campus Checkpoint</span><span id="prog-main-building">0%</span></div>
+                                    <div class="progress-track-bg"><div class="progress-track-fill" id="fill-main-building" style="width: 0%;"></div></div>
+                                </div>
+                            </div>
+
+                            <!-- Activity Logs -->
+                            <div class="dashboard-card-panel">
+                                <div class="panel-header-row">
+                                    <h3>🔔 Activity Notifications</h3>
+                                </div>
+                                <div class="activity-history-list" id="dashboardActivityList">
+                                    <div class="activity-history-item">
+                                        <div class="activity-indicator-icon"><i class="fas fa-circle-info"></i></div>
+                                        <div class="activity-details-info">
+                                            <h5>Dashboard initialized</h5>
+                                            <p>Just now</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 🔖 TAB 2: MY BOOKMARKS -->
+                <section id="tab-section-bookmarks" class="spa-section">
+                    <div class="section-headline" style="margin-bottom: 1.5rem;">
+                        <h2>Saved Panoramic Locations</h2>
+                        <p>Launch immersive 360° images directly for your bookmarked locations.</p>
+                    </div>
+                    <div class="bookmarks-grid" id="bookmarksContainerGrid">
+                        <!-- JS Populated -->
+                    </div>
+                </section>
+
+                <!-- 📋 TAB 3: TOUR PROGRESS -->
+                <section id="tab-section-progress" class="spa-section">
+                    <div class="section-headline" style="margin-bottom: 1.5rem;">
+                        <h2>Campus Checkpoints Checklist</h2>
+                        <p>Explore all locations in the 360° tour to fill your progress and complete the college explorer milestones.</p>
+                    </div>
+                    <div class="dashboard-card-panel">
+                        <div class="panel-header-row">
+                            <h3>📍 Detailed Visited Tracker</h3>
+                        </div>
+                        <div class="checklist-grid" id="checkpointChecklistGrid">
+                            <!-- JS Populated -->
+                        </div>
+                    </div>
+                </section>
+
+                <!-- ⚙️ TAB 4: PROFILE SETTINGS -->
+                <section id="tab-section-settings" class="spa-section">
+                    <div class="profile-layout">
+                        
+                        <!-- Profile Card -->
+                        <div class="profile-avatar-card">
+                            <div class="profile-avatar-large" id="profileBigAvatar">S</div>
+                            <div>
+                                <h3 id="profileCardName" style="font-weight:700;">Student User</h3>
+                                <p id="profileCardEmail" style="color:var(--text-muted); font-size:0.85rem;">student@ymcollege.edu</p>
+                            </div>
+                            <span class="hero-badge" style="width:fit-content; margin-bottom:0;">Student Role</span>
+                        </div>
+
+                        <!-- Settings Form -->
+                        <div class="profile-form-card">
+                            <h3 style="font-weight:700; border-bottom:1px solid var(--border-color); padding-bottom:0.75rem;">Account Settings</h3>
+                            <div class="form-group-block">
+                                <label>Username Name</label>
+                                <input type="text" id="settingsNameInput" class="form-control-input" placeholder="Anish Dahal">
+                            </div>
+                            <div class="form-group-block">
+                                <label>Registered Email</label>
+                                <input type="email" id="settingsEmailInput" class="form-control-input" placeholder="student@ymcollege.edu">
+                            </div>
+                            <button class="btn-premium primary" style="align-self: flex-start; margin-top: 1rem;" onclick="submitSaveProfile()">
+                                <i class="fas fa-save"></i> Save Profile Details
+                            </button>
+                        </div>
+
+                    </div>
+                </section>
+
+            </main>
+        </div>
+    </div>
+
+    <!-- 📚 API and Config scripts -->
+    <script src="js/config.js"></script>
+    <script src="js/api.js"></script>
+
+    <!-- ⚙️ Student Portal Manager Script -->
+    <script>
+        // Immersive locations names mapping
+        const locationsMap = {
+            'library': { name: 'Library', icon: 'fa-book', desc: 'Comprehensive study and reading environment.' },
+            'cs lab1': { name: 'CS Laboratory', icon: 'fa-laptop-code', desc: 'Technologically equipped programming lab.' },
+            'main building': { name: 'Main Campus Building', icon: 'fa-building', desc: 'Administrative and academic main center.' },
+            'garden': { name: 'Campus Garden', icon: 'fa-tree', desc: 'Calm green area for student relaxation.' },
+            'ground': { name: 'Athletic Ground', icon: 'fa-running', desc: 'Sports arena and physical training field.' },
+            'cafe': { name: 'College Cafeteria', icon: 'fa-utensils', desc: 'Clean, healthy catering services.' },
+            'admin office': { name: 'Administration Office', icon: 'fa-user-tie', desc: 'Official student administration inquiries.' },
+            'hod': { name: 'HOD Office', icon: 'fa-user-graduate', desc: 'Department office guidance and counselors.' },
+            'student parking': { name: 'Student Parking', icon: 'fa-parking', desc: 'Parking spots reserved for student vehicles.' },
+            'staff parking': { name: 'Staff Parking', icon: 'fa-car', desc: 'Dedicated faculty parking lot.' }
+        };
+
+        let activeTab = 'dashboard';
+
+        // Check authentication state
+        document.addEventListener('DOMContentLoaded', () => {
+            const token = getAuthToken();
+            const user = getUserData();
+
+            if (!token || !user || user.role !== 'user') {
+                alert('Session expired or access denied. Please log in as a student.');
+                window.location.href = 'index.html';
+                return;
+            }
+
+            loadUserData();
+            loadDashboardData();
+            
+            // Handle visual tabs activation
+            const queryParams = new URLSearchParams(window.location.search);
+            const initialTab = queryParams.get('tab') || 'dashboard';
+            togglePortalTab(initialTab);
+        });
+
+        // Load profile names
+        function loadUserData() {
+            const user = getUserData();
+            if (user) {
+                const name = user.username || 'Student';
+                const email = user.email || '';
+                
+                document.getElementById('navUsername').textContent = name;
+                document.getElementById('navAvatarLetter').textContent = name.charAt(0).toUpperCase();
+                document.getElementById('welcomeStudentName').textContent = name;
+                
+                // Set Profile fields
+                document.getElementById('profileBigAvatar').textContent = name.charAt(0).toUpperCase();
+                document.getElementById('profileCardName').textContent = name;
+                document.getElementById('profileCardEmail').textContent = email;
+                document.getElementById('settingsNameInput').value = name;
+                document.getElementById('settingsEmailInput').value = email;
+            }
+        }
+
+        // Toggle Sidebar Navigation Tabs
+        function togglePortalTab(tabId) {
+            const validTabs = ['dashboard', 'bookmarks', 'progress', 'settings'];
+            if (!validTabs.includes(tabId)) tabId = 'dashboard';
+            
+            activeTab = tabId;
+
+            // Toggle Sidebar menu button
+            document.querySelectorAll('.menu-item-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            const activeBtn = document.getElementById(`menu-${tabId}`);
+            if (activeBtn) activeBtn.classList.add('active');
+
+            // Hide/Show page panels
+            document.querySelectorAll('.spa-section').forEach(sec => {
+                sec.classList.remove('active');
+            });
+            const targetSec = document.getElementById(`tab-section-${tabId}`);
+            if (targetSec) targetSec.classList.add('active');
+
+            // Set Title text
+            const sectionTitles = {
+                'dashboard': 'Student Dashboard',
+                'bookmarks': 'My Saved Bookmarks',
+                'progress': 'Tour Progress Tracker',
+                'settings': 'My Profile Settings'
+            };
+            document.getElementById('portalSectionTitle').textContent = sectionTitles[tabId];
+            
+            // Reload dashboard metrics when toggling
+            if (tabId === 'dashboard' || tabId === 'bookmarks' || tabId === 'progress') {
+                loadDashboardData();
+            }
+        }
+
+        // Fetch progress and bookmarks details from backend
+        async function loadDashboardData() {
+            try {
+                const res = await api.get('/api/analytics/progress');
+                if (res.success && res.data) {
+                    const progressData = res.data;
+
+                    // 1. Update stats row indicators
+                    const visitedList = progressData.visitedLocations || [];
+                    const bookmarksList = progressData.bookmarks || [];
+
+                    document.getElementById('statsVisitedTours').textContent = `${visitedList.length} / 10`;
+                    document.getElementById('statsBookmarksCount').textContent = bookmarksList.length;
+
+                    // 2. Render Checkpoints checklist
+                    renderProgressChecklist(visitedList);
+
+                    // 3. Render Bookmarks grid
+                    renderBookmarksGrid(bookmarksList);
+
+                    // 4. Update specific dashboard meters
+                    updateDashboardMeters(visitedList);
+                }
+            } catch (err) {
+                console.error('Failed to load student statistics from server:', err);
+            }
+        }
+
+        // Render checkpoints checklist tab
+        function renderProgressChecklist(visitedList) {
+            const container = document.getElementById('checkpointChecklistGrid');
+            container.innerHTML = '';
+
+            Object.entries(locationsMap).forEach(([id, loc]) => {
+                const hasVisited = visitedList.includes(id);
+                const item = document.createElement('div');
+                item.className = `checklist-item${hasVisited ? ' visited' : ''}`;
+                item.innerHTML = `<i class="fas ${hasVisited ? 'fa-square-check' : 'fa-square'}"></i>
+                                  <span>${loc.name}</span>`;
+                container.appendChild(item);
+            });
+        }
+
+        // Render bookmarks tab grid
+        function renderBookmarksGrid(bookmarksList) {
+            const container = document.getElementById('bookmarksContainerGrid');
+            container.innerHTML = '';
+
+            if (bookmarksList.length === 0) {
+                container.innerHTML = '<div style="grid-column: span 3; text-align: center; padding: 3rem; color: var(--text-muted);"><i class="fas fa-folder-open" style="font-size: 2.5rem; margin-bottom:1rem; display:block;"></i>No saved bookmarks yet. Go explore the 360° tour and bookmark campus highlights!</div>';
+                return;
+            }
+
+            bookmarksList.forEach(locId => {
+                const locInfo = locationsMap[locId] || { name: locId, icon: 'fa-location-dot', desc: 'Campus viewpoint' };
+                const card = document.createElement('div');
+                card.className = 'bookmark-card';
+                card.innerHTML = `
+                    <div class="bookmark-header">
+                        <div style="display:flex; align-items:center; gap:0.5rem;">
+                            <i class="fas ${locInfo.icon}"></i>
+                            <h4 style="font-weight:700;">${locInfo.name}</h4>
+                        </div>
+                        <button class="btn-bookmark-action" onclick="removeBookmark('${locId}')" title="Delete Bookmark">
+                            <i class="fas fa-trash-alt"></i>
+                        </button>
+                    </div>
+                    <p style="font-size:0.85rem; color:var(--text-muted); line-height:1.4; flex:1;">${locInfo.desc}</p>
+                    <button class="btn-go-tour" onclick="launchTourToLocation('${locId}')">
+                        <i class="fas fa-vr-cardboard"></i> Go To Panoramic View
+                    </button>
+                `;
+                container.appendChild(card);
+            });
+        }
+
+        // Update main dashboard bars
+        function updateDashboardMeters(visitedList) {
+            const checkPoints = {
+                'library': { textId: 'prog-library', fillId: 'fill-library' },
+                'cs lab1': { textId: 'prog-cs-lab', fillId: 'fill-cs-lab' },
+                'main building': { textId: 'prog-main-building', fillId: 'fill-main-building' }
+            };
+
+            Object.entries(checkPoints).forEach(([id, ids]) => {
+                const visited = visitedList.includes(id);
+                document.getElementById(ids.textId).textContent = visited ? '100%' : '0%';
+                document.getElementById(ids.fillId).style.width = visited ? '100%' : '0%';
+            });
+        }
+
+        // Delete Bookmark Action
+        async function removeBookmark(locationId) {
+            if (confirm('Are you sure you want to remove this bookmark from your list?')) {
+                try {
+                    const res = await api.delete(`/api/analytics/bookmark/${locationId}`);
+                    if (res.success) {
+                        alert('Bookmark removed successfully.');
+                        loadDashboardData();
+                    }
+                } catch (err) {
+                    alert('Error removing bookmark: ' + err.message);
+                }
+            }
+        }
+
+        // Go directly to location on tour
+        function launchTourToLocation(locationId) {
+            // Redirect to SPA tour tab with direct location trigger
+            window.location.href = `index.html?section=tour&location=${locationId}`;
+        }
+
+        // Profile updates submission
+        async function submitSaveProfile() {
+            const username = document.getElementById('settingsNameInput').value.trim();
+            const email = document.getElementById('settingsEmailInput').value.trim();
+
+            if (!username || !email) {
+                alert('Fields cannot be empty.');
+                return;
+            }
+
+            try {
+                const res = await api.put('/api/auth/profile', { username, email });
+                if (res.success) {
+                    alert('Profile updated successfully!');
+                    // Update client-side local cache
+                    const cachedUser = getUserData();
+                    cachedUser.username = username;
+                    cachedUser.email = email;
+                    setUserData(cachedUser);
+                    
+                    loadUserData();
+                }
+            } catch (err) {
+                alert('Update failed: ' + err.message);
+            }
+        }
+
+        // Handle Logout
+        function handleLogout() {
+            if (confirm('Are you sure you want to logout?')) {
+                api.logout().finally(() => {
+                    window.location.href = 'index.html';
+                });
+            }
+        }
+    </script>
+</body>
+</html>

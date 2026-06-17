@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Login - Select Role | YM College Virtual Tour</title>
+    <link rel="stylesheet" href="css/responsive-system.css">
+    <link rel="stylesheet" href="css/auth-pages.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .role-selection-container {
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            padding: 2rem;
+        }
+
+        .role-selection-wrapper {
+            max-width: 1200px;
+            width: 100%;
+        }
+
+        .role-header {
+            text-align: center;
+            color: white;
+            margin-bottom: 3rem;
+        }
+
+        .role-header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            font-weight: 700;
+        }
+
+        .role-header p {
+            font-size: 1.2rem;
+            opacity: 0.9;
+        }
+
+        .role-cards {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+
+        .role-card {
+            background: white;
+            border-radius: 20px;
+            padding: 3rem 2rem;
+            text-align: center;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .role-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 5px;
+            background: linear-gradient(90deg, #667eea, #764ba2);
+            transform: scaleX(0);
+            transition: transform 0.3s ease;
+        }
+
+        .role-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(0, 0, 0, 0.3);
+        }
+
+        .role-card:hover::before {
+            transform: scaleX(1);
+        }
+
+        .role-icon {
+            width: 100px;
+            height: 100px;
+            margin: 0 auto 1.5rem;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            color: white;
+        }
+
+        .role-card h3 {
+            font-size: 1.8rem;
+            margin-bottom: 1rem;
+            color: #333;
+        }
+
+        .role-card p {
+            color: #666;
+            font-size: 1rem;
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+        }
+
+        .role-features {
+            list-style: none;
+            padding: 0;
+            margin: 1.5rem 0;
+            text-align: left;
+        }
+
+        .role-features li {
+            padding: 0.5rem 0;
+            color: #555;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+
+        .role-features li i {
+            color: #667eea;
+        }
+
+        .btn-select-role {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            border: none;
+            padding: 1rem 2rem;
+            border-radius: 50px;
+            font-size: 1.1rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            width: 100%;
+        }
+
+        .btn-select-role:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+        }
+
+        .back-home {
+            text-align: center;
+            margin-top: 2rem;
+        }
+
+        .back-home a {
+            color: white;
+            text-decoration: none;
+            font-size: 1.1rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: all 0.3s ease;
+        }
+
+        .back-home a:hover {
+            transform: translateX(-5px);
+        }
+
+        @media (max-width: 768px) {
+            .role-header h1 {
+                font-size: 2rem;
+            }
+
+            .role-cards {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="role-selection-container">
+        <div class="role-selection-wrapper">
+            <div class="role-header">
+                <h1><i class="fas fa-graduation-cap"></i> YM College Virtual Tour</h1>
+                <p>Select your role to continue</p>
+            </div>
+
+            <div class="role-cards">
+                <!-- Student Card -->
+                <div class="role-card" onclick="window.location.href='student-login.html'">
+                    <div class="role-icon">
+                        <i class="fas fa-user-graduate"></i>
+                    </div>
+                    <h3>Student</h3>
+                    <p>Register and explore our campus virtually</p>
+                    <ul class="role-features">
+                        <li><i class="fas fa-check-circle"></i> Register instantly</li>
+                        <li><i class="fas fa-check-circle"></i> Access 360° tours</li>
+                        <li><i class="fas fa-check-circle"></i> Bookmark locations</li>
+                        <li><i class="fas fa-check-circle"></i> Track progress</li>
+                    </ul>
+                    <button class="btn-select-role">
+                        <i class="fas fa-arrow-right"></i> Continue as Student
+                    </button>
+                </div>
+
+                <!-- Teacher Card -->
+                <div class="role-card" onclick="window.location.href='teacher-login.html'">
+                    <div class="role-icon">
+                        <i class="fas fa-chalkboard-teacher"></i>
+                    </div>
+                    <h3>Teacher</h3>
+                    <p>Apply for access and manage student tours</p>
+                    <ul class="role-features">
+                        <li><i class="fas fa-check-circle"></i> Apply for slot</li>
+                        <li><i class="fas fa-check-circle"></i> Admin approval required</li>
+                        <li><i class="fas fa-check-circle"></i> Manage students</li>
+                        <li><i class="fas fa-check-circle"></i> View analytics</li>
+                    </ul>
+                    <button class="btn-select-role">
+                        <i class="fas fa-arrow-right"></i> Continue as Teacher
+                    </button>
+                </div>
+
+                <!-- Admin Card -->
+                <div class="role-card" onclick="window.location.href='admin-login.html'">
+                    <div class="role-icon">
+                        <i class="fas fa-user-shield"></i>
+                    </div>
+                    <h3>Admin</h3>
+                    <p>Manage the entire system and approve teachers</p>
+                    <ul class="role-features">
+                        <li><i class="fas fa-check-circle"></i> Direct login access</li>
+                        <li><i class="fas fa-check-circle"></i> Approve teachers</li>
+                        <li><i class="fas fa-check-circle"></i> View all users</li>
+                        <li><i class="fas fa-check-circle"></i> System analytics</li>
+                    </ul>
+                    <button class="btn-select-role">
+                        <i class="fas fa-arrow-right"></i> Continue as Admin
+                    </button>
+                </div>
+            </div>
+
+            <div class="back-home">
+                <a href="index.html">
+                    <i class="fas fa-arrow-left"></i> Back to Home
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Add animation on load
+        document.addEventListener('DOMContentLoaded', function() {
+            const cards = document.querySelectorAll('.role-card');
+            cards.forEach((card, index) => {
+                card.style.opacity = '0';
+                card.style.transform = 'translateY(30px)';
+                setTimeout(() => {
+                    card.style.transition = 'all 0.5s ease';
+                    card.style.opacity = '1';
+                    card.style.transform = 'translateY(0)';
+                }, index * 150);
+            });
+        });
+    </script>
+</body>
+</html>

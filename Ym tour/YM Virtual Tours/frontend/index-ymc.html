@@ -1,0 +1,548 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="YMC Virtual Tour - Immersive 360° Digital Campus Experience of Bharati Vidyapeeth Yashwantrao Mohite College, Pune">
+    <title>YMC Virtual Tour | Bharati Vidyapeeth YM College Pune</title>
+    <link rel="stylesheet" href="css/responsive-system.css">
+    <link rel="stylesheet" href="css/ymc-enhanced.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Theme Toggle -->
+    <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+        <i class="fas fa-moon" id="themeIcon"></i>
+    </button>
+
+    <!-- Language Switcher -->
+    <div class="language-switcher">
+        <button class="lang-btn active" data-lang="en">EN</button>
+        <button class="lang-btn" data-lang="hi">हिं</button>
+        <button class="lang-btn" data-lang="mr">मर</button>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <i class="fas fa-graduation-cap"></i>
+                <div class="brand-text">
+                    <span class="college-name" data-i18n="collegeName">YM College</span>
+                    <span class="tagline" data-i18n="tagline">Bharati Vidyapeeth</span>
+                </div>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index-ymc.html" class="active" data-i18n="navHome">Home</a></li>
+                <li class="dropdown">
+                    <a href="#" data-i18n="navDepartments">Departments</a>
+                    <ul class="dropdown-menu">
+                        <li><a href="dept-computer-science.html"><i class="fas fa-laptop-code"></i> Computer Science</a></li>
+                        <li><a href="dept-arts.html"><i class="fas fa-palette"></i> Arts</a></li>
+                        <li><a href="dept-physics.html"><i class="fas fa-atom"></i> Physics</a></li>
+                        <li><a href="dept-microbiology.html"><i class="fas fa-microscope"></i> Microbiology</a></li>
+                        <li><a href="dept-commerce.html"><i class="fas fa-chart-line"></i> Commerce</a></li>
+                        <li><a href="dept-chemistry.html"><i class="fas fa-flask"></i> Chemistry</a></li>
+                    </ul>
+                </li>
+                <li><a href="virtual-tour.html" data-i18n="nav360Tour">360° Tour</a></li>
+                <li><a href="blogs.html" data-i18n="navBlogs">E-Cell Insights</a></li>
+                <li><a href="achievements.html" data-i18n="navAchievements">Achievements</a></li>
+                <li><a href="contact.html" data-i18n="navContact">Contact</a></li>
+                <li><a href="http://49.248.145.37:98/" target="_blank" class="apply-btn">
+                    <i class="fas fa-graduation-cap"></i> <span data-i18n="applyNow">Apply Now</span>
+                </a></li>
+                <li><a href="auth.html" class="login-btn">
+                    <i class="fas fa-sign-in-alt"></i> <span data-i18n="login">Login</span>
+                </a></li>
+            </ul>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero-ymc">
+        <div class="hero-overlay"></div>
+        <div class="hero-content container">
+            <div class="hero-badge">
+                <i class="fas fa-award"></i>
+                <span data-i18n="naacBadge">NAAC A++ Accredited 2024</span>
+            </div>
+            <h1 class="hero-title animate-fade-in" data-i18n="heroTitle">
+                Bharati Vidyapeeth (Deemed to be University)<br>
+                Yashwantrao Mohite College
+            </h1>
+            <p class="hero-subtitle animate-fade-in" data-i18n="heroSubtitle">
+                Arts, Science & Commerce | Kothrud, Pune | Established 1978
+            </p>
+            <p class="hero-description animate-fade-in" data-i18n="heroDescription">
+                Experience our world-class campus through immersive 360° virtual tours
+            </p>
+            <div class="hero-buttons animate-fade-in">
+                <a href="virtual-tour.html" class="btn btn-primary btn-lg btn-mobile-full">
+                    <i class="fas fa-vr-cardboard"></i> <span data-i18n="startTour">Start Virtual Tour</span>
+                </a>
+                <a href="http://49.248.145.37:98/" target="_blank" class="btn btn-accent btn-lg btn-mobile-full">
+                    <i class="fas fa-graduation-cap"></i> <span data-i18n="applyAdmission">Apply for Admission</span>
+                </a>
+                <a href="#principal-message" class="btn btn-outline btn-lg btn-mobile-full">
+                    <i class="fas fa-play-circle"></i> <span data-i18n="principalMessage">Principal's Message</span>
+                </a>
+            </div>
+            
+            <!-- Quick Stats -->
+            <div class="hero-stats">
+                <div class="stat-item">
+                    <h3>46+</h3>
+                    <p data-i18n="yearsExcellence">Years of Excellence</p>
+                </div>
+                <div class="stat-item">
+                    <h3>A++</h3>
+                    <p data-i18n="naacGrade">NAAC Grade</p>
+                </div>
+                <div class="stat-item">
+                    <h3>6</h3>
+                    <p data-i18n="departments">Departments</p>
+                </div>
+                <div class="stat-item">
+                    <h3>100%</h3>
+                    <p data-i18n="placement">Placement Support</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- College Overview Section -->
+    <section class="college-overview">
+        <div class="container">
+            <div class="row">
+                <div class="col-12 col-lg-6">
+                    <div class="overview-content animate-slide-left">
+                        <h2 class="section-title" data-i18n="aboutTitle">About YM College</h2>
+                        <div class="college-badge">
+                            <i class="fas fa-university"></i>
+                            <span data-i18n="established">Established 1978</span>
+                        </div>
+                        <p class="lead" data-i18n="aboutLead">
+                            Bharati Vidyapeeth (Deemed to be University), Yashwantrao Mohite College of Arts, Science & Commerce is a constituent unit located in Kothrud, Pune, Maharashtra.
+                        </p>
+                        
+                        <div class="vision-mission">
+                            <div class="vm-card">
+                                <h4><i class="fas fa-eye"></i> <span data-i18n="vision">Vision</span></h4>
+                                <p data-i18n="visionText">"To be recognized globally for academic excellence, innovation, and holistic student development."</p>
+                            </div>
+                            <div class="vm-card">
+                                <h4><i class="fas fa-bullseye"></i> <span data-i18n="mission">Mission</span></h4>
+                                <p data-i18n="missionText">"To nurture intellectual curiosity, ethical values, and leadership through education and research."</p>
+                            </div>
+                        </div>
+
+                        <div class="infrastructure-tags">
+                            <span class="tag"><i class="fas fa-chalkboard-teacher"></i> Digital Classrooms</span>
+                            <span class="tag"><i class="fas fa-laptop"></i> Computer Labs</span>
+                            <span class="tag"><i class="fas fa-flask"></i> Science Labs</span>
+                            <span class="tag"><i class="fas fa-book"></i> Library</span>
+                            <span class="tag"><i class="fas fa-theater-masks"></i> Auditorium</span>
+                            <span class="tag"><i class="fas fa-dumbbell"></i> Gymkhana</span>
+                            <span class="tag"><i class="fas fa-utensils"></i> Canteen</span>
+                            <span class="tag"><i class="fas fa-briefcase"></i> Placement Cell</span>
+                            <span class="tag"><i class="fas fa-lightbulb"></i> E-Cell</span>
+                            <span class="tag"><i class="fas fa-microscope"></i> Research Labs</span>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12 col-lg-6">
+                    <div class="overview-media animate-slide-right">
+                        <div class="video-container">
+                            <iframe 
+                                src="https://www.youtube.com/embed/dQw4w9WgXcQ" 
+                                title="Campus Overview Video"
+                                frameborder="0" 
+                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                                allowfullscreen>
+                            </iframe>
+                            <p class="video-caption" data-i18n="campusOverview">Campus Overview 360° Video</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Principal's Message -->
+    <section class="principal-message" id="principal-message">
+        <div class="container">
+            <h2 class="section-title text-center" data-i18n="principalMessageTitle">Message from the Principal</h2>
+            <div class="row align-center">
+                <div class="col-12 col-md-4">
+                    <div class="principal-photo">
+                        <img src="images/principal-placeholder.jpg" alt="Principal" onerror="this.src='https://via.placeholder.com/300x400?text=Principal'">
+                        <div class="principal-info">
+                            <h3>Dr. [Principal Name]</h3>
+                            <p>Principal</p>
+                            <p>YM College, Pune</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12 col-md-8">
+                    <div class="message-content card">
+                        <div class="video-container">
+                            <iframe 
+                                src="https://www.youtube.com/embed/dQw4w9WgXcQ" 
+                                title="Principal's Welcome Message"
+                                frameborder="0" 
+                                allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" 
+                                allowfullscreen>
+                            </iframe>
+                        </div>
+                        <blockquote>
+                            <p data-i18n="principalQuote">
+                                "Welcome to Yashwantrao Mohite College! We are committed to providing quality education and fostering an environment of innovation, research, and holistic development. Our NAAC A++ accreditation reflects our dedication to excellence."
+                            </p>
+                        </blockquote>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Achievements Section -->
+    <section class="achievements">
+        <div class="container">
+            <h2 class="section-title text-center" data-i18n="achievementsTitle">Our Achievements</h2>
+            <div class="achievements-grid">
+                <div class="achievement-card card animate-scale">
+                    <div class="achievement-icon">
+                        <i class="fas fa-trophy"></i>
+                    </div>
+                    <h3 data-i18n="naacAccreditation">NAAC A++ Accreditation</h3>
+                    <p data-i18n="naacYear">Achieved in 2024</p>
+                </div>
+                <div class="achievement-card card animate-scale">
+                    <div class="achievement-icon">
+                        <i class="fas fa-award"></i>
+                    </div>
+                    <h3 data-i18n="topCollege">Top College Recognition</h3>
+                    <p data-i18n="topCollegeDesc">Among Bharati Vidyapeeth University</p>
+                </div>
+                <div class="achievement-card card animate-scale">
+                    <div class="achievement-icon">
+                        <i class="fas fa-medal"></i>
+                    </div>
+                    <h3 data-i18n="studentAwards">Student & Faculty Awards</h3>
+                    <p data-i18n="studentAwardsDesc">State and National levels</p>
+                </div>
+                <div class="achievement-card card animate-scale">
+                    <div class="achievement-icon">
+                        <i class="fas fa-lightbulb"></i>
+                    </div>
+                    <h3 data-i18n="ecellActive">Active E-Cell</h3>
+                    <p data-i18n="ecellDesc">IIT Bombay & NEC Challenge</p>
+                </div>
+                <div class="achievement-card card animate-scale">
+                    <div class="achievement-icon">
+                        <i class="fas fa-book-open"></i>
+                    </div>
+                    <h3 data-i18n="researchPublications">Research Publications</h3>
+                    <p data-i18n="researchDesc">UGC/AICTE Grants</p>
+                </div>
+                <div class="achievement-card card animate-scale">
+                    <div class="achievement-icon">
+                        <i class="fas fa-briefcase"></i>
+                    </div>
+                    <h3 data-i18n="placementAssistance">100% Placement Assistance</h3>
+                    <p data-i18n="placementDesc">Skill Development Programs</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Departments Section -->
+    <section class="departments">
+        <div class="container">
+            <h2 class="section-title text-center" data-i18n="departmentsTitle">Explore Our Departments</h2>
+            <p class="section-subtitle text-center" data-i18n="departmentsSubtitle">
+                Interactive 360° virtual tours of each department
+            </p>
+            
+            <div class="departments-grid">
+                <!-- Computer Science -->
+                <div class="dept-card card">
+                    <div class="dept-icon">
+                        <i class="fas fa-laptop-code"></i>
+                    </div>
+                    <h3 data-i18n="deptCS">Computer Science</h3>
+                    <p data-i18n="deptCSDesc">AI, ML, Software Development</p>
+                    <a href="dept-computer-science.html" class="btn btn-primary btn-sm">
+                        <i class="fas fa-vr-cardboard"></i> <span data-i18n="exploreDept">Explore</span>
+                    </a>
+                </div>
+
+                <!-- Arts -->
+                <div class="dept-card card">
+                    <div class="dept-icon">
+                        <i class="fas fa-palette"></i>
+                    </div>
+                    <h3 data-i18n="deptArts">Arts</h3>
+                    <p data-i18n="deptArtsDesc">Languages, History, Social Sciences</p>
+                    <a href="dept-arts.html" class="btn btn-primary btn-sm">
+                        <i class="fas fa-vr-cardboard"></i> <span data-i18n="exploreDept">Explore</span>
+                    </a>
+                </div>
+
+                <!-- Physics -->
+                <div class="dept-card card">
+                    <div class="dept-icon">
+                        <i class="fas fa-atom"></i>
+                    </div>
+                    <h3 data-i18n="deptPhysics">Physics</h3>
+                    <p data-i18n="deptPhysicsDesc">Lab Infrastructure, Research Projects</p>
+                    <a href="dept-physics.html" class="btn btn-primary btn-sm">
+                        <i class="fas fa-vr-cardboard"></i> <span data-i18n="exploreDept">Explore</span>
+                    </a>
+                </div>
+
+                <!-- Microbiology -->
+                <div class="dept-card card">
+                    <div class="dept-icon">
+                        <i class="fas fa-microscope"></i>
+                    </div>
+                    <h3 data-i18n="deptMicro">Microbiology</h3>
+                    <p data-i18n="deptMicroDesc">Modern Lab Setup, Research</p>
+                    <a href="dept-microbiology.html" class="btn btn-primary btn-sm">
+                        <i class="fas fa-vr-cardboard"></i> <span data-i18n="exploreDept">Explore</span>
+                    </a>
+                </div>
+
+                <!-- Commerce -->
+                <div class="dept-card card">
+                    <div class="dept-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3 data-i18n="deptCommerce">Commerce</h3>
+                    <p data-i18n="deptCommerceDesc">Finance, Business, Entrepreneurship</p>
+                    <a href="dept-commerce.html" class="btn btn-primary btn-sm">
+                        <i class="fas fa-vr-cardboard"></i> <span data-i18n="exploreDept">Explore</span>
+                    </a>
+                </div>
+
+                <!-- Chemistry -->
+                <div class="dept-card card">
+                    <div class="dept-icon">
+                        <i class="fas fa-flask"></i>
+                    </div>
+                    <h3 data-i18n="deptChemistry">Chemistry</h3>
+                    <p data-i18n="deptChemistryDesc">Lab Experiments, Faculty Profiles</p>
+                    <a href="dept-chemistry.html" class="btn btn-primary btn-sm">
+                        <i class="fas fa-vr-cardboard"></i> <span data-i18n="exploreDept">Explore</span>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- E-Cell Blog Section -->
+    <section class="ecell-blogs">
+        <div class="container">
+            <h2 class="section-title text-center" data-i18n="ecellBlogsTitle">Insights from E-Cell</h2>
+            <p class="section-subtitle text-center" data-i18n="ecellBlogsSubtitle">
+                Business Strategy, Growth, and Innovation
+            </p>
+            
+            <div class="blogs-grid">
+                <div class="blog-card card">
+                    <div class="blog-meta">
+                        <span class="blog-tag">Business Strategy</span>
+                        <span class="blog-date">5 min read</span>
+                    </div>
+                    <h3>Scaling Smart: How Startups Grow</h3>
+                    <p>Explore effective strategies for sustainable startup growth...</p>
+                    <a href="https://medium.com/@anishdahal" target="_blank" class="btn btn-outline btn-sm">
+                        Read More <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+
+                <div class="blog-card card">
+                    <div class="blog-meta">
+                        <span class="blog-tag">Finance</span>
+                        <span class="blog-date">7 min read</span>
+                    </div>
+                    <h3>Financial Strategies on Sustainable Growth</h3>
+                    <p>Learn about financial planning for long-term success...</p>
+                    <a href="https://medium.com/@anishdahal" target="_blank" class="btn btn-outline btn-sm">
+                        Read More <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+
+                <div class="blog-card card">
+                    <div class="blog-meta">
+                        <span class="blog-tag">Strategy</span>
+                        <span class="blog-date">6 min read</span>
+                    </div>
+                    <h3>From Vision to Action: Making Strategy Work</h3>
+                    <p>Transform your vision into actionable business strategies...</p>
+                    <a href="https://medium.com/@anishdahal" target="_blank" class="btn btn-outline btn-sm">
+                        Read More <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+
+                <div class="blog-card card">
+                    <div class="blog-meta">
+                        <span class="blog-tag">Growth</span>
+                        <span class="blog-date">5 min read</span>
+                    </div>
+                    <h3>The Strength of Customer-Centric Growth</h3>
+                    <p>Discover how customer focus drives business success...</p>
+                    <a href="https://medium.com/@anishdahal" target="_blank" class="btn btn-outline btn-sm">
+                        Read More <i class="fas fa-arrow-right"></i>
+                    </a>
+                </div>
+            </div>
+
+            <div class="text-center mt-3">
+                <a href="blogs.html" class="btn btn-primary">
+                    View All Insights <i class="fas fa-arrow-right"></i>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Notable Alumni Section -->
+    <section class="alumni">
+        <div class="container">
+            <h2 class="section-title text-center" data-i18n="alumniTitle">Notable Alumni</h2>
+            <div class="alumni-grid">
+                <div class="alumni-card card">
+                    <img src="https://via.placeholder.com/150" alt="Alumni">
+                    <h4>Alumni Name</h4>
+                    <p class="alumni-position">CEO, Tech Company</p>
+                    <p class="alumni-bio">Brief achievement description...</p>
+                </div>
+                <!-- Add more alumni cards -->
+            </div>
+        </div>
+    </section>
+
+    <!-- Student Clubs Carousel -->
+    <section class="clubs">
+        <div class="container">
+            <h2 class="section-title text-center" data-i18n="clubsTitle">Student Clubs & Activities</h2>
+            <div class="clubs-carousel">
+                <div class="club-card card">
+                    <i class="fas fa-lightbulb"></i>
+                    <h4>E-Cell</h4>
+                    <p>Entrepreneurship & Innovation</p>
+                </div>
+                <div class="club-card card">
+                    <i class="fas fa-flag"></i>
+                    <h4>NCC</h4>
+                    <p>National Cadet Corps</p>
+                </div>
+                <div class="club-card card">
+                    <i class="fas fa-hands-helping"></i>
+                    <h4>NSS</h4>
+                    <p>National Service Scheme</p>
+                </div>
+                <div class="club-card card">
+                    <i class="fas fa-music"></i>
+                    <h4>Cultural Club</h4>
+                    <p>Arts & Performance</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="container text-center">
+            <h2 data-i18n="ctaTitle">Ready to Join YM College?</h2>
+            <p data-i18n="ctaSubtitle">Start your journey towards academic excellence today</p>
+            <div class="cta-buttons">
+                <a href="http://49.248.145.37:98/" target="_blank" class="btn btn-accent btn-lg">
+                    <i class="fas fa-graduation-cap"></i> <span data-i18n="applyNow">Apply for Admission</span>
+                </a>
+                <a href="virtual-tour.html" class="btn btn-outline btn-lg">
+                    <i class="fas fa-vr-cardboard"></i> <span data-i18n="takeTour">Take Virtual Tour</span>
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-12 col-md-4">
+                    <h4 data-i18n="footerAbout">About YM College</h4>
+                    <p data-i18n="footerAboutText">
+                        Bharati Vidyapeeth (Deemed to be University), Yashwantrao Mohite College - NAAC A++ Accredited
+                    </p>
+                    <div class="social-links">
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-instagram"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                    </div>
+                </div>
+                <div class="col-12 col-md-4">
+                    <h4 data-i18n="footerQuickLinks">Quick Links</h4>
+                    <ul class="footer-links">
+                        <li><a href="virtual-tour.html" data-i18n="nav360Tour">360° Tour</a></li>
+                        <li><a href="achievements.html" data-i18n="navAchievements">Achievements</a></li>
+                        <li><a href="blogs.html" data-i18n="navBlogs">E-Cell Insights</a></li>
+                        <li><a href="contact.html" data-i18n="navContact">Contact Us</a></li>
+                    </ul>
+                </div>
+                <div class="col-12 col-md-4">
+                    <h4 data-i18n="footerContact">Contact</h4>
+                    <p><i class="fas fa-map-marker-alt"></i> Kothrud, Pune, Maharashtra</p>
+                    <p><i class="fas fa-phone"></i> +91-XXX-XXX-XXXX</p>
+                    <p><i class="fas fa-envelope"></i> info@ymcollege.edu.in</p>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 YM College Virtual Tour. Developed by Passa Group as part of Field Project.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- AI Chatbot (SrIsh) -->
+    <button class="chatbot-toggle" id="chatbotToggle">
+        <i class="fas fa-robot"></i>
+    </button>
+
+    <div class="chatbot-modal" id="chatbotModal">
+        <div class="chatbot-header">
+            <h4><i class="fas fa-robot"></i> SrIsh - AI Assistant</h4>
+            <button class="chatbot-close" id="chatbotClose">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="chatbot-body" id="chatbotBody">
+            <div class="chatbot-message bot-message">
+                <p>Hello! I'm SrIsh, your virtual guide. How can I help you today?</p>
+            </div>
+        </div>
+        <div class="chatbot-footer">
+            <input type="text" id="chatbotInput" placeholder="Ask me anything..." class="form-control">
+            <button id="chatbotSend" class="btn btn-primary">
+                <i class="fas fa-paper-plane"></i>
+            </button>
+            <button id="chatbotVoice" class="btn btn-secondary">
+                <i class="fas fa-microphone"></i>
+            </button>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="js/config.js"></script>
+    <script src="js/ymc-enhanced.js"></script>
+    <script src="js/chatbot.js"></script>
+    <script src="js/i18n.js"></script>
+</body>
+</html>

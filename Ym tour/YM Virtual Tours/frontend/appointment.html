@@ -1,0 +1,196 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Book Your Tour | Virtual Campus Tour</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <i class="fas fa-graduation-cap"></i>
+                <span>Virtual Tour</span>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="tours.html">Tours</a></li>
+                <li><a href="blogs.html">Blog</a></li>
+                <li><a href="student.html">Student Voice</a></li>
+                <li><a href="appointment.html" class="active">Book Tour</a></li>
+                <li><a href="admin/login.html" class="admin-link"><i class="fas fa-user-shield"></i> Admin</a></li>
+            </ul>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Appointment Form Section -->
+    <section class="appointment-section">
+        <div class="container">
+            <div class="appointment-header">
+                <h1>Book Your Virtual Tour</h1>
+                <p>Fill out the form below to schedule your personalized campus tour</p>
+            </div>
+
+            <div class="appointment-content">
+                <div class="appointment-form-wrapper">
+                    <form id="appointmentForm" class="appointment-form">
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="visitorName">Full Name *</label>
+                                <input type="text" id="visitorName" name="visitorName" required>
+                                <span class="error-message"></span>
+                            </div>
+                            <div class="form-group">
+                                <label for="email">Email Address *</label>
+                                <input type="email" id="email" name="email" required>
+                                <span class="error-message"></span>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="phone">Phone Number *</label>
+                                <input type="tel" id="phone" name="phone" required>
+                                <span class="error-message"></span>
+                            </div>
+                            <div class="form-group">
+                                <label for="numberOfVisitors">Number of Visitors</label>
+                                <input type="number" id="numberOfVisitors" name="numberOfVisitors" min="1" max="20" value="1">
+                                <span class="error-message"></span>
+                            </div>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="preferredDate">Preferred Date *</label>
+                                <input type="date" id="preferredDate" name="preferredDate" required>
+                                <span class="error-message"></span>
+                            </div>
+                            <div class="form-group">
+                                <label for="preferredTime">Preferred Time *</label>
+                                <select id="preferredTime" name="preferredTime" required>
+                                    <option value="">Select a time</option>
+                                    <option value="09:00">9:00 AM</option>
+                                    <option value="10:00">10:00 AM</option>
+                                    <option value="11:00">11:00 AM</option>
+                                    <option value="12:00">12:00 PM</option>
+                                    <option value="13:00">1:00 PM</option>
+                                    <option value="14:00">2:00 PM</option>
+                                    <option value="15:00">3:00 PM</option>
+                                    <option value="16:00">4:00 PM</option>
+                                    <option value="17:00">5:00 PM</option>
+                                </select>
+                                <span class="error-message"></span>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="tourType">Tour Type *</label>
+                            <select id="tourType" name="tourType" required>
+                                <option value="">Select tour type</option>
+                                <option value="campus-tour">General Campus Tour</option>
+                                <option value="academic-facilities">Academic Facilities</option>
+                                <option value="residential-halls">Residential Halls</option>
+                                <option value="sports-facilities">Sports Facilities</option>
+                                <option value="full-tour">Full Campus Tour</option>
+                            </select>
+                            <span class="error-message"></span>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="specialRequests">Special Requests (Optional)</label>
+                            <textarea id="specialRequests" name="specialRequests" rows="4" maxlength="500"></textarea>
+                            <span class="char-count">0/500</span>
+                        </div>
+
+                        <div class="form-actions">
+                            <button type="submit" class="btn btn-primary btn-lg" id="submitBtn">
+                                <span class="btn-text">Submit Request</span>
+                                <span class="btn-loader" style="display: none;">
+                                    <i class="fas fa-spinner fa-spin"></i> Submitting...
+                                </span>
+                            </button>
+                        </div>
+                    </form>
+
+                    <!-- Success Message -->
+                    <div id="successMessage" class="alert alert-success" style="display: none;">
+                        <i class="fas fa-check-circle"></i>
+                        <div>
+                            <h3>Appointment Request Submitted!</h3>
+                            <p>We'll contact you shortly to confirm your tour.</p>
+                        </div>
+                    </div>
+
+                    <!-- Error Message -->
+                    <div id="errorMessage" class="alert alert-error" style="display: none;">
+                        <i class="fas fa-exclamation-circle"></i>
+                        <div>
+                            <h3>Submission Failed</h3>
+                            <p id="errorText">Please try again later.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="appointment-info">
+                    <div class="info-card">
+                        <h3><i class="fas fa-info-circle"></i> Tour Information</h3>
+                        <ul>
+                            <li><i class="fas fa-clock"></i> Tours typically last 60-90 minutes</li>
+                            <li><i class="fas fa-users"></i> Group tours available for up to 20 people</li>
+                            <li><i class="fas fa-calendar"></i> Book at least 48 hours in advance</li>
+                            <li><i class="fas fa-headset"></i> Virtual assistance available</li>
+                        </ul>
+                    </div>
+
+                    <div class="info-card">
+                        <h3><i class="fas fa-question-circle"></i> Need Help?</h3>
+                        <p>Contact our admissions team:</p>
+                        <ul>
+                            <li><i class="fas fa-envelope"></i> tours@virtualtour.edu</li>
+                            <li><i class="fas fa-phone"></i> +1 (555) 123-4567</li>
+                            <li><i class="fas fa-clock"></i> Mon-Fri: 9AM - 5PM</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-content">
+                <div class="footer-section">
+                    <h3>Virtual Tour</h3>
+                    <p>Explore our world-class campus from anywhere in the world.</p>
+                </div>
+                <div class="footer-section">
+                    <h3>Quick Links</h3>
+                    <ul>
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="tours.html">Tours</a></li>
+                        <li><a href="blogs.html">Blog</a></li>
+                        <li><a href="appointment.html">Book Tour</a></li>
+                    </ul>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 Virtual Tour. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/config.js"></script>
+    <script src="js/api.js"></script>
+    <script src="js/appointment.js"></script>
+</body>
+</html>

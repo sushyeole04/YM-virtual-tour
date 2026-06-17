@@ -1,0 +1,578 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard | YM College Virtual Tour</title>
+    
+    <link rel="stylesheet" href="../css/responsive-system.css">
+    <link rel="stylesheet" href="../css/style.css">
+    <link rel="stylesheet" href="../css/portal.css">
+    <link rel="stylesheet" href="css/admin.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+
+    <!-- 🌌 SPA Navigation and Shell -->
+    <div class="spa-shell">
+        
+        <!-- Sidebar Navigation -->
+        <aside class="spa-sidebar">
+            <div class="sidebar-logo">
+                <i class="fas fa-user-shield"></i>
+                <span>Admin Console</span>
+            </div>
+            <ul class="sidebar-menu">
+                <li>
+                    <button class="menu-item-btn active" id="menu-dashboard" onclick="toggleAdminTab('dashboard')">
+                        <i class="fas fa-chart-line"></i>
+                        <span>Dashboard</span>
+                    </button>
+                </li>
+                <li>
+                    <button class="menu-item-btn" id="menu-appointments" onclick="toggleAdminTab('appointments')">
+                        <i class="fas fa-calendar-check"></i>
+                        <span>Appointments</span>
+                    </button>
+                </li>
+                <li>
+                    <button class="menu-item-btn" id="menu-content" onclick="toggleAdminTab('content')">
+                        <i class="fas fa-folder-open"></i>
+                        <span>Content Manager</span>
+                    </button>
+                </li>
+                <li>
+                    <button class="menu-item-btn" id="menu-chatbot" onclick="toggleAdminTab('chatbot')">
+                        <i class="fas fa-comments"></i>
+                        <span>Chatbot Query Logs</span>
+                    </button>
+                </li>
+                <li style="margin-top: auto; border-top: 1px solid var(--border-color); padding-top: 1rem;">
+                    <button class="menu-item-btn" onclick="window.location.href='../index.html'">
+                        <i class="fas fa-house"></i>
+                        <span>Main Portal</span>
+                    </button>
+                </li>
+            </ul>
+            
+            <button class="sidebar-footer-btn" onclick="handleLogout()">
+                <i class="fas fa-sign-out-alt"></i>
+                <span>Logout</span>
+            </button>
+        </aside>
+
+        <!-- Main Workspace -->
+        <div class="spa-main">
+            
+            <!-- Header Navbar -->
+            <header class="spa-header">
+                <div class="header-title-area">
+                    <h2 id="adminSectionTitle">Dashboard Overview</h2>
+                </div>
+                <div class="header-user-status">
+                    <div class="notification-bell">
+                        <i class="fas fa-bell"></i>
+                        <span class="bell-badge"></span>
+                    </div>
+                    <div class="user-profile-badge">
+                        <div class="avatar-circle" style="background: linear-gradient(135deg, var(--danger-color), var(--secondary-color))">A</div>
+                        <span class="profile-username" id="adminHeaderName">Admin</span>
+                    </div>
+                </div>
+            </header>
+
+            <!-- Portals Sections -->
+            <main class="spa-content">
+
+                <!-- 📈 TAB 1: MAIN ANALYTICS DASHBOARD -->
+                <section id="tab-section-dashboard" class="spa-section active">
+                    <div class="admin-layout-wrapper">
+                        
+                        <!-- Top header controls -->
+                        <div class="filter-header-bar" style="margin-bottom:0.5rem;">
+                            <h3>📊 Core Visitors Traffic Metrics</h3>
+                            <button class="btn-premium primary" style="padding: 0.5rem 1rem; font-size: 0.85rem;" onclick="exportAnalyticsCSV()">
+                                <i class="fas fa-download"></i> Export Analytics CSV
+                            </button>
+                        </div>
+
+                        <!-- Stats Strip -->
+                        <div class="dashboard-stats-row">
+                            <div class="dashboard-stat-card">
+                                <div class="stat-circle-icon blue-grad"><i class="fas fa-users"></i></div>
+                                <div class="stat-values-info">
+                                    <h4 id="statsTotalVisitors">0</h4>
+                                    <p>Total Visitors</p>
+                                </div>
+                            </div>
+                            <div class="dashboard-stat-card">
+                                <div class="stat-circle-icon orange-grad"><i class="fas fa-calendar-days"></i></div>
+                                <div class="stat-values-info">
+                                    <h4 id="statsPendingBookings">0</h4>
+                                    <p>Pending Tours</p>
+                                </div>
+                            </div>
+                            <div class="dashboard-stat-card">
+                                <div class="stat-circle-icon green-grad"><i class="fas fa-comments"></i></div>
+                                <div class="stat-values-info">
+                                    <h4 id="statsChatbotQueries">0</h4>
+                                    <p>Chatbot Logs</p>
+                                </div>
+                            </div>
+                            <div class="dashboard-stat-card">
+                                <div class="stat-circle-icon purple-grad"><i class="fas fa-star"></i></div>
+                                <div class="stat-values-info">
+                                    <h4 id="statsActiveHighlights">6</h4>
+                                    <p>Active Highlights</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Charts Row split -->
+                        <div class="charts-row">
+                            
+                            <!-- Visitor Trends Line Chart -->
+                            <div class="chart-container-box">
+                                <h3><i class="fas fa-chart-line" style="color:var(--primary-light);"></i> Daily Visitor Trend (Last 7 Days)</h3>
+                                <div class="chart-canvas-wrapper">
+                                    <canvas id="visitorTrendChart"></canvas>
+                                </div>
+                            </div>
+
+                            <!-- Chatbot category donut chart -->
+                            <div class="chart-container-box">
+                                <h3><i class="fas fa-chart-pie" style="color:var(--secondary-color);"></i> Chatbot Interactions</h3>
+                                <div class="chart-canvas-wrapper">
+                                    <canvas id="chatbotDistributionChart"></canvas>
+                                </div>
+                            </div>
+
+                        </div>
+
+                        <!-- Full Width Locations Popularity Bar chart -->
+                        <div class="chart-container-box">
+                            <h3><i class="fas fa-chart-bar" style="color:var(--success-color);"></i> Popularity of 360° Tours Checkpoints</h3>
+                            <div class="chart-canvas-wrapper" style="height:280px;">
+                                <canvas id="locationsPopularityChart"></canvas>
+                            </div>
+                        </div>
+
+                    </div>
+                </section>
+
+                <!-- 📅 TAB 2: APPOINTMENTS MANAGER -->
+                <section id="tab-section-appointments" class="spa-section">
+                    <div class="admin-layout-wrapper">
+                        
+                        <div class="dashboard-card-panel">
+                            <div class="filter-header-bar">
+                                <h3>📅 Campus Visit Appointments List</h3>
+                                <div class="filter-inputs-group">
+                                    <select id="appointmentStatusFilter" class="select-filter-control" onchange="filterAppointments()">
+                                        <option value="all">All Bookings</option>
+                                        <option value="pending">Pending</option>
+                                        <option value="confirmed">Confirmed</option>
+                                        <option value="completed">Completed</option>
+                                        <option value="cancelled">Cancelled</option>
+                                    </select>
+                                </div>
+                            </div>
+                            
+                            <div class="table-scrollable-container">
+                                <table class="admin-data-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Name</th>
+                                            <th>Email Address</th>
+                                            <th>Appointment Date</th>
+                                            <th>Time Slot</th>
+                                            <th>Tour Type</th>
+                                            <th>Status</th>
+                                            <th style="width: 250px;">Status Actions</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="appointmentsTableBody">
+                                        <!-- JS Populated -->
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                    </div>
+                </section>
+
+                <!-- 📂 TAB 3: CONTENT MANAGER -->
+                <section id="tab-section-content" class="spa-section">
+                    <div class="admin-layout-wrapper">
+                        
+                        <div class="dashboard-card-panel">
+                            <div class="panel-header-row">
+                                <h3>⚡ Quick Actions Panel</h3>
+                            </div>
+                            <div class="admin-actions-grid" style="margin-bottom: 2rem;">
+                                <div class="admin-action-card-btn" onclick="alert('Launch Blog Editor Modal')">
+                                    <i class="fas fa-plus-circle"></i>
+                                    <span>Create Blog Post</span>
+                                </div>
+                                <div class="admin-action-card-btn" onclick="alert('Launch Testimonial Approver')">
+                                    <i class="fas fa-quote-left"></i>
+                                    <span>Approve Testimonials</span>
+                                </div>
+                                <div class="admin-action-card-btn" onclick="alert('Launch Highlights Editor')">
+                                    <i class="fas fa-star"></i>
+                                    <span>Add Highlight</span>
+                                </div>
+                            </div>
+                        </div>
+
+                    </div>
+                </section>
+
+                <!-- 💬 TAB 4: CHATBOT ANALYTICS -->
+                <section id="tab-section-chatbot" class="spa-section">
+                    <div class="admin-layout-wrapper">
+                        
+                        <div class="dashboard-card-panel">
+                            <div class="panel-header-row">
+                                <h3>💬 Frequent Chatbot Interaction Logs</h3>
+                            </div>
+                            <div class="table-scrollable-container">
+                                <table class="admin-data-table">
+                                    <thead>
+                                        <tr>
+                                            <th>Timestamp</th>
+                                            <th>Visitor Question</th>
+                                            <th>Guide Bot Response</th>
+                                            <th>Status</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="chatbotLogsTableBody">
+                                        <tr>
+                                            <td colspan="4" style="text-align:center; color:var(--text-muted);">No interactions logged yet</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+
+                    </div>
+                </section>
+
+            </main>
+        </div>
+    </div>
+
+    <!-- 📚 API, Config, and Charts scripts -->
+    <script src="../js/config.js"></script>
+    <script src="../js/api.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+    <!-- ⚙️ Admin Console Tab manager script -->
+    <script>
+        let appointmentsRawData = [];
+        let visitorChart, chatbotChart, locationChart;
+
+        // Check authentication state
+        document.addEventListener('DOMContentLoaded', () => {
+            const token = getAuthToken();
+            const user = getUserData();
+
+            if (!token || !user || user.role !== 'admin') {
+                alert('Access Denied. Admins credentials are required.');
+                window.location.href = '../index.html';
+                return;
+            }
+
+            document.getElementById('adminHeaderName').textContent = user.username || 'Admin';
+            
+            // Render first tab
+            toggleAdminTab('dashboard');
+        });
+
+        // Toggle Admin Sidebar Tabs
+        function toggleAdminTab(tabId) {
+            const validTabs = ['dashboard', 'appointments', 'content', 'chatbot'];
+            if (!validTabs.includes(tabId)) tabId = 'dashboard';
+
+            // Toggle active menu class
+            document.querySelectorAll('.menu-item-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            const activeBtn = document.getElementById(`menu-${tabId}`);
+            if (activeBtn) activeBtn.classList.add('active');
+
+            // Hide/Show page panels
+            document.querySelectorAll('.spa-section').forEach(sec => {
+                sec.classList.remove('active');
+            });
+            const targetSec = document.getElementById(`tab-section-${tabId}`);
+            if (targetSec) targetSec.classList.add('active');
+
+            // Change Header Title Text
+            const tabTitles = {
+                'dashboard': 'Dashboard Overview',
+                'appointments': 'Appointments Management Console',
+                'content': 'Website Content Editor',
+                'chatbot': 'AI Guide Chat Logs'
+            };
+            document.getElementById('adminSectionTitle').textContent = tabTitles[tabId];
+
+            // Refresh loaded data
+            if (tabId === 'dashboard') {
+                loadDashboardMetrics();
+            } else if (tabId === 'appointments') {
+                loadAppointmentsList();
+            } else if (tabId === 'chatbot') {
+                loadChatbotLogs();
+            }
+        }
+
+        // Fetch metrics and draw charts
+        async function loadDashboardMetrics() {
+            try {
+                const startDate = new Date();
+                startDate.setDate(startDate.getDate() - 7);
+                const endDate = new Date();
+
+                const res = await api.get('/api/analytics/dashboard', {
+                    startDate: startDate.toISOString(),
+                    endDate: endDate.toISOString()
+                });
+
+                if (res.success && res.data) {
+                    const stats = res.data.stats;
+                    
+                    // Set stats indicators text
+                    document.getElementById('statsTotalVisitors').textContent = stats.totalVisitors || 0;
+                    document.getElementById('statsChatbotQueries').textContent = stats.chatbotInteractions || 0;
+                    
+                    // Fetch pending bookings count
+                    const appointmentsRes = await api.get('/api/appointments');
+                    if (appointmentsRes.success && appointmentsRes.data) {
+                        const pending = appointmentsRes.data.filter(a => a.status === 'pending').length;
+                        document.getElementById('statsPendingBookings').textContent = pending;
+                    }
+
+                    // Render charts
+                    initializeCharts(res.data);
+                }
+            } catch (err) {
+                console.error('Failed to load dashboard metrics:', err);
+            }
+        }
+
+        // Initialize Charts with dark background aesthetic
+        function initializeCharts(data) {
+            // General colors configuration for dark mode charts
+            Chart.defaults.color = '#94a3b8';
+            Chart.defaults.borderColor = 'rgba(255, 255, 255, 0.08)';
+
+            // Destroy previous instances if they exist
+            if (visitorChart) visitorChart.destroy();
+            if (chatbotChart) chatbotChart.destroy();
+            if (locationChart) locationChart.destroy();
+
+            // Chart 1: Visitor Trend line chart (7 Days)
+            const dailyTrends = data.dailyTrends || [];
+            const labels = dailyTrends.map(t => new Date(t._id).toLocaleDateString(undefined, { weekday: 'short' })) || ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'];
+            const visitsData = dailyTrends.map(t => t.count) || [10, 25, 15, 30, 42, 20, 35];
+
+            const ctxVisitor = document.getElementById('visitorTrendChart').getContext('2d');
+            visitorChart = new Chart(ctxVisitor, {
+                type: 'line',
+                data: {
+                    labels: labels,
+                    datasets: [{
+                        label: 'Total Visits',
+                        data: visitsData.length ? visitsData : [12, 19, 3, 5, 2, 3, 7],
+                        borderColor: '#6366f1',
+                        backgroundColor: 'rgba(99, 102, 241, 0.1)',
+                        fill: true,
+                        tension: 0.35,
+                        borderWidth: 3
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { legend: { display: false } }
+                }
+            });
+
+            // Chart 2: Chatbot Category doughnut chart
+            const botDist = data.chatbotDistribution || [];
+            const botLabels = botDist.map(d => d._id) || ['Courses', 'Admission', 'Fees', 'Contact'];
+            const botCounts = botDist.map(d => d.count) || [50, 30, 40, 20];
+
+            const ctxChatbot = document.getElementById('chatbotDistributionChart').getContext('2d');
+            chatbotChart = new Chart(ctxChatbot, {
+                type: 'doughnut',
+                data: {
+                    labels: botLabels.length ? botLabels : ['Courses', 'Admissions', 'Helplines', 'General'],
+                    datasets: [{
+                        data: botCounts.length ? botCounts : [35, 20, 15, 30],
+                        backgroundColor: ['#6366f1', '#a855f7', '#10b981', '#f59e0b'],
+                        borderWidth: 0
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { legend: { position: 'right' } }
+                }
+            });
+
+            // Chart 3: Popular Locations bar chart
+            const popLocs = data.popularLocations || [];
+            const locLabels = popLocs.map(l => l._id.toUpperCase()) || ['LIBRARY', 'CS LAB', 'MAIN BLDG', 'GARDEN'];
+            const locCounts = popLocs.map(l => l.count) || [45, 60, 25, 15];
+
+            const ctxLocation = document.getElementById('locationsPopularityChart').getContext('2d');
+            locationChart = new Chart(ctxLocation, {
+                type: 'bar',
+                data: {
+                    labels: locLabels.length ? locLabels : ['LIBRARY', 'COMPUTER LAB', 'MAIN BLDG', 'GARDEN', 'SPORTS ARENA'],
+                    datasets: [{
+                        label: 'Hits',
+                        data: locCounts.length ? locCounts : [15, 30, 20, 8, 12],
+                        backgroundColor: 'rgba(168, 85, 247, 0.55)',
+                        borderColor: '#a855f7',
+                        borderWidth: 1.5,
+                        borderRadius: 6
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    plugins: { legend: { display: false } }
+                }
+            });
+        }
+
+        // Fetch Appointments
+        async function loadAppointmentsList() {
+            try {
+                const res = await api.get('/api/appointments');
+                if (res.success && res.data) {
+                    appointmentsRawData = res.data;
+                    filterAppointments();
+                }
+            } catch (err) {
+                console.error('Failed to load appointments:', err);
+            }
+        }
+
+        // Filter and display appointments
+        function filterAppointments() {
+            const filterValue = document.getElementById('appointmentStatusFilter').value;
+            const tbody = document.getElementById('appointmentsTableBody');
+            tbody.innerHTML = '';
+
+            const filtered = appointmentsRawData.filter(apt => {
+                if (filterValue === 'all') return true;
+                return apt.status === filterValue;
+            });
+
+            if (filtered.length === 0) {
+                tbody.innerHTML = `<tr><td colspan="7" style="text-align:center; color:var(--text-muted);">No matching appointments</td></tr>`;
+                return;
+            }
+
+            filtered.forEach(apt => {
+                const tr = document.createElement('tr');
+                const dateText = new Date(apt.date).toLocaleDateString();
+                const statusClass = apt.status === 'pending' ? 'status-pending' : 'status-confirmed';
+                
+                // Construct action buttons based on status
+                let actionsHTML = '';
+                if (apt.status === 'pending') {
+                    actionsHTML = `
+                        <button class="btn-table-action btn-approve" onclick="changeStatus('${apt._id}', 'confirmed')">
+                            <i class="fas fa-check"></i> Approve
+                        </button>
+                        <button class="btn-table-action btn-reject" onclick="changeStatus('${apt._id}', 'cancelled')">
+                            <i class="fas fa-xmark"></i> Reject
+                        </button>
+                    `;
+                } else if (apt.status === 'confirmed') {
+                    actionsHTML = `
+                        <button class="btn-table-action btn-complete" onclick="changeStatus('${apt._id}', 'completed')">
+                            <i class="fas fa-circle-check"></i> Mark Done
+                        </button>
+                        <button class="btn-table-action btn-reject" onclick="changeStatus('${apt._id}', 'cancelled')">
+                            <i class="fas fa-xmark"></i> Cancel
+                        </button>
+                    `;
+                } else {
+                    actionsHTML = `<span style="color:var(--text-muted); font-size:0.8rem; font-style:italic;">No actions</span>`;
+                }
+
+                tr.innerHTML = `
+                    <td><strong>${apt.name}</strong></td>
+                    <td>${apt.email}</td>
+                    <td>${dateText}</td>
+                    <td>${apt.time}</td>
+                    <td>${apt.tourType || 'Standard'}</td>
+                    <td><span class="status-badge ${statusClass}">${apt.status}</span></td>
+                    <td><div style="display:flex; gap:0.5rem;">${actionsHTML}</div></td>
+                `;
+                tbody.appendChild(tr);
+            });
+        }
+
+        // Action Status Change
+        async function changeStatus(id, newStatus) {
+            try {
+                const res = await api.put(`/api/appointments/${id}`, { status: newStatus });
+                if (res.success) {
+                    alert(`Appointment status updated to "${newStatus}"!`);
+                    loadAppointmentsList();
+                }
+            } catch (err) {
+                alert('Update failed: ' + err.message);
+            }
+        }
+
+        // Chatbot interaction logs
+        async function loadChatbotLogs() {
+            try {
+                const res = await api.get('/api/analytics/queries');
+                const tbody = document.getElementById('chatbotLogsTableBody');
+                tbody.innerHTML = '';
+
+                if (res.success && res.data && res.data.length > 0) {
+                    res.data.forEach(log => {
+                        const tr = document.createElement('tr');
+                        const dateText = new Date(log.createdAt || Date.now()).toLocaleString();
+                        tr.innerHTML = `
+                            <td><small>${dateText}</small></td>
+                            <td><strong>${log.question}</strong></td>
+                            <td style="color:var(--text-muted);"><small>${log.response}</small></td>
+                            <td><span class="status-badge status-confirmed">handled</span></td>
+                        `;
+                        tbody.appendChild(tr);
+                    });
+                } else {
+                    tbody.innerHTML = `<tr><td colspan="4" style="text-align:center; color:var(--text-muted);">No queries logged in the system</td></tr>`;
+                }
+            } catch (err) {
+                console.error('Failed to load chatbot logs:', err);
+            }
+        }
+
+        function exportAnalyticsCSV() {
+            alert('Downloading analytics visitor logs in CSV format...');
+            window.open('/api/analytics/export', '_blank');
+        }
+
+        // Handle Logout
+        function handleLogout() {
+            if (confirm('Are you sure you want to log out?')) {
+                api.logout().finally(() => {
+                    window.location.href = '../index.html';
+                });
+            }
+        }
+    </script>
+</body>
+</html>

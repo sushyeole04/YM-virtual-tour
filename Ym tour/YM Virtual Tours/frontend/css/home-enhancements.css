@@ -1,0 +1,321 @@
+/* Home Page Enhancements for YM College */
+
+/* Apply Now Button in Navigation */
+.nav-menu .apply-btn {
+    background: linear-gradient(135deg, #f39c12, #e67e22);
+    color: white !important;
+    padding: 0.6rem 1.2rem !important;
+    border-radius: 25px;
+    font-weight: 600;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 15px rgba(243, 156, 18, 0.3);
+}
+
+.nav-menu .apply-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 20px rgba(243, 156, 18, 0.5);
+}
+
+.nav-menu .apply-btn i {
+    margin-right: 0.3rem;
+}
+
+/* Enhanced Hero Section */
+.hero {
+    background: linear-gradient(135deg, rgba(44, 90, 160, 0.9), rgba(74, 144, 226, 0.9)),
+                url('https://images.unsplash.com/photo-1562774053-701939374585?w=1920') center/cover;
+    min-height: 600px;
+}
+
+.btn-accent {
+    background: linear-gradient(135deg, #f39c12, #e67e22);
+    color: white;
+    border: none;
+}
+
+.btn-accent:hover {
+    background: linear-gradient(135deg, #e67e22, #d35400);
+    transform: translateY(-3px);
+    box-shadow: 0 8px 25px rgba(243, 156, 18, 0.4);
+}
+
+.btn i {
+    margin-right: 0.5rem;
+}
+
+/* Admission CTA Section */
+.admission-cta {
+    background: linear-gradient(135deg, #2c5aa0, #4a90e2);
+    padding: 4rem 0;
+    color: white;
+}
+
+.cta-content {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 3rem;
+    align-items: center;
+}
+
+.cta-text h2 {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+    line-height: 1.2;
+}
+
+.cta-text p {
+    font-size: 1.1rem;
+    margin-bottom: 1.5rem;
+    opacity: 0.95;
+}
+
+.cta-features {
+    list-style: none;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 1rem;
+}
+
+.cta-features li {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    font-size: 1rem;
+}
+
+.cta-features i {
+    color: #f39c12;
+    font-size: 1.2rem;
+}
+
+.cta-action {
+    text-align: center;
+}
+
+.btn-admission {
+    background: linear-gradient(135deg, #f39c12, #e67e22);
+    color: white;
+    padding: 2rem 3rem;
+    border-radius: 15px;
+    text-decoration: none;
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 0.5rem;
+    transition: all 0.3s ease;
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3);
+    border: 3px solid rgba(255, 255, 255, 0.3);
+}
+
+.btn-admission:hover {
+    transform: translateY(-5px) scale(1.05);
+    box-shadow: 0 15px 50px rgba(0, 0, 0, 0.4);
+    border-color: rgba(255, 255, 255, 0.6);
+}
+
+.btn-admission i {
+    font-size: 3rem;
+    margin-bottom: 0.5rem;
+}
+
+.btn-admission span {
+    font-size: 1.5rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+}
+
+.btn-admission small {
+    font-size: 0.9rem;
+    opacity: 0.9;
+    font-weight: 400;
+}
+
+.cta-note {
+    margin-top: 1.5rem;
+    font-size: 1rem;
+    opacity: 0.9;
+}
+
+.cta-note a {
+    color: #f39c12;
+    text-decoration: underline;
+    font-weight: 600;
+}
+
+.cta-note a:hover {
+    color: white;
+}
+
+/* Quick Explore Section */
+.quick-explore {
+    padding: 4rem 0;
+    background: linear-gradient(135deg, #ecf0f1, #ffffff);
+    text-align: center;
+}
+
+.section-subtitle {
+    font-size: 1.1rem;
+    color: var(--text-light);
+    margin-bottom: 2rem;
+}
+
+.explore-btn {
+    display: inline-block;
+    background: white;
+    padding: 3rem;
+    border-radius: 20px;
+    text-decoration: none;
+    color: var(--text-dark);
+    box-shadow: 0 10px 40px rgba(0, 0, 0, 0.1);
+    transition: all 0.3s ease;
+    max-width: 400px;
+    margin: 0 auto;
+}
+
+.explore-btn:hover {
+    transform: translateY(-10px);
+    box-shadow: 0 20px 60px rgba(0, 0, 0, 0.15);
+}
+
+.explore-icon {
+    width: 100px;
+    height: 100px;
+    background: linear-gradient(135deg, #2c5aa0, #4a90e2);
+    border-radius: 50%;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    margin: 0 auto 1.5rem;
+    transition: all 0.3s ease;
+}
+
+.explore-btn:hover .explore-icon {
+    transform: rotate(360deg) scale(1.1);
+}
+
+.explore-icon i {
+    font-size: 3rem;
+    color: white;
+}
+
+.explore-btn h3 {
+    font-size: 1.8rem;
+    margin-bottom: 0.5rem;
+    color: var(--primary-color);
+}
+
+.explore-btn p {
+    font-size: 1rem;
+    color: var(--text-light);
+}
+
+/* Responsive Design */
+@media (max-width: 768px) {
+    .cta-content {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+    }
+
+    .cta-text h2 {
+        font-size: 2rem;
+    }
+
+    .cta-features {
+        grid-template-columns: 1fr;
+    }
+
+    .btn-admission {
+        padding: 1.5rem 2rem;
+    }
+
+    .btn-admission i {
+        font-size: 2.5rem;
+    }
+
+    .btn-admission span {
+        font-size: 1.2rem;
+    }
+
+    .nav-menu .apply-btn {
+        display: none; /* Hide in mobile menu, show in hamburger */
+    }
+
+    .explore-btn {
+        padding: 2rem;
+    }
+
+    .explore-icon {
+        width: 80px;
+        height: 80px;
+    }
+
+    .explore-icon i {
+        font-size: 2.5rem;
+    }
+}
+
+/* Animation for entrance */
+@keyframes fadeInUp {
+    from {
+        opacity: 0;
+        transform: translateY(30px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.admission-cta,
+.quick-explore {
+    animation: fadeInUp 0.8s ease-out;
+}
+
+/* Glassmorphism Effects */
+.glass-card {
+    background: rgba(255, 255, 255, 0.1);
+    backdrop-filter: blur(10px);
+    border: 1px solid rgba(255, 255, 255, 0.2);
+    border-radius: 15px;
+    padding: 2rem;
+    box-shadow: 0 8px 32px rgba(0, 0, 0, 0.1);
+}
+
+/* Accessibility Improvements */
+.btn:focus,
+.explore-btn:focus,
+.btn-admission:focus {
+    outline: 3px solid #f39c12;
+    outline-offset: 3px;
+}
+
+/* Dark Mode Support (Auto-detection) */
+@media (prefers-color-scheme: dark) {
+    .quick-explore {
+        background: linear-gradient(135deg, #1a1a2e, #2c3e50);
+    }
+
+    .explore-btn {
+        background: rgba(255, 255, 255, 0.1);
+        color: white;
+        backdrop-filter: blur(10px);
+    }
+
+    .explore-btn h3 {
+        color: #4a90e2;
+    }
+
+    .explore-btn p {
+        color: rgba(255, 255, 255, 0.7);
+    }
+}
+
+/* Print Styles */
+@media print {
+    .admission-cta,
+    .quick-explore,
+    .navbar {
+        display: none;
+    }
+}

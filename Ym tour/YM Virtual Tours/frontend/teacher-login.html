@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teacher Login | YM College Virtual Tour</title>
+    <link rel="stylesheet" href="css/responsive-system.css">
+    <link rel="stylesheet" href="css/auth-pages.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Theme Toggle -->
+    <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+        <i class="fas fa-moon" id="themeIcon"></i>
+    </button>
+
+    <!-- Auth Container -->
+    <div class="auth-container">
+        <!-- Left Side - Branding -->
+        <div class="auth-branding animate-slide-left">
+            <div class="branding-content">
+                <div class="logo-section">
+                    <i class="fas fa-chalkboard-teacher"></i>
+                    <h1>Teacher Portal</h1>
+                </div>
+                <h2>Welcome Back, Educator!</h2>
+                <p>Login to access your teacher dashboard and manage student tours</p>
+                
+                <div class="features-list">
+                    <div class="feature-item">
+                        <i class="fas fa-users"></i>
+                        <span>Manage Students</span>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fas fa-chart-line"></i>
+                        <span>View Analytics</span>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fas fa-clipboard-list"></i>
+                        <span>Track Progress</span>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fas fa-bell"></i>
+                        <span>Notifications</span>
+                    </div>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <h3>200+</h3>
+                        <p>Teachers</p>
+                    </div>
+                    <div class="stat-item">
+                        <h3>5000+</h3>
+                        <p>Students</p>
+                    </div>
+                    <div class="stat-item">
+                        <h3>A++</h3>
+                        <p>NAAC Grade</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right Side - Login Form -->
+        <div class="auth-forms animate-slide-right">
+            <div class="auth-form-wrapper" id="teacherLoginForm">
+                <div class="form-header">
+                    <h2>Teacher Login</h2>
+                    <p>Login to access your teacher dashboard</p>
+                </div>
+
+                <div class="alert alert-info" style="margin-bottom: 1.5rem; padding: 1rem; background: #e3f2fd; border-left: 4px solid #2196f3; border-radius: 4px;">
+                    <i class="fas fa-info-circle"></i> <strong>Note:</strong> Your account must be approved by admin before you can login.
+                </div>
+
+                <form id="teacherLoginFormElement" class="auth-form">
+                    <div class="form-group">
+                        <label class="form-label">
+                            <i class="fas fa-envelope"></i> Email Address
+                        </label>
+                        <input 
+                            type="email" 
+                            class="form-control" 
+                            id="teacherEmail"
+                            placeholder="your.email@example.com"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">
+                            <i class="fas fa-lock"></i> Password
+                        </label>
+                        <div class="password-input-wrapper">
+                            <input 
+                                type="password" 
+                                class="form-control" 
+                                id="teacherPassword"
+                                placeholder="Enter your password"
+                                required
+                            >
+                            <button type="button" class="password-toggle" onclick="togglePassword('teacherPassword')">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="form-options">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="rememberMe">
+                            <span>Remember me</span>
+                        </label>
+                        <a href="#" class="link-primary">Forgot Password?</a>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary btn-mobile-full">
+                        <i class="fas fa-sign-in-alt"></i> Login
+                    </button>
+
+                    <div class="divider">
+                        <span>or continue with</span>
+                    </div>
+
+                    <div class="social-login">
+                        <button type="button" class="btn-social btn-google" onclick="socialLogin('google')">
+                            <i class="fab fa-google"></i>
+                            <span class="social-text">Google</span>
+                        </button>
+                        <button type="button" class="btn-social btn-github" onclick="socialLogin('github')">
+                            <i class="fab fa-github"></i>
+                            <span class="social-text">GitHub</span>
+                        </button>
+                        <button type="button" class="btn-social btn-facebook" onclick="socialLogin('facebook')">
+                            <i class="fab fa-facebook"></i>
+                            <span class="social-text">Facebook</span>
+                        </button>
+                    </div>
+
+                    <p class="form-footer">
+                        Don't have an account? 
+                        <a href="teacher-apply.html" class="link-primary">Apply as Teacher</a>
+                    </p>
+
+                    <p class="form-footer">
+                        <a href="auth.html" class="link-primary">
+                            <i class="fas fa-arrow-left"></i> Back to Role Selection
+                        </a>
+                    </p>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loadingOverlay" style="display: none;">
+        <div class="spinner"></div>
+        <p>Please wait...</p>
+    </div>
+
+    <script>
+        // Toggle password visibility
+        function togglePassword(inputId) {
+            const input = document.getElementById(inputId);
+            const button = input.nextElementSibling;
+            const icon = button.querySelector('i');
+            
+            if (input.type === 'password') {
+                input.type = 'text';
+                icon.classList.remove('fa-eye');
+                icon.classList.add('fa-eye-slash');
+            } else {
+                input.type = 'password';
+                icon.classList.remove('fa-eye-slash');
+                icon.classList.add('fa-eye');
+            }
+        }
+
+        // Handle teacher login
+        document.getElementById('teacherLoginFormElement').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const email = document.getElementById('teacherEmail').value;
+            const password = document.getElementById('teacherPassword').value;
+            
+            // Show loading
+            document.getElementById('loadingOverlay').style.display = 'flex';
+            
+            try {
+                const response = await fetch('/backend/login_teacher.php', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        email: email,
+                        password: password
+                    })
+                });
+                
+                const result = await response.json();
+                
+                // Hide loading
+                document.getElementById('loadingOverlay').style.display = 'none';
+                
+                if (result.success) {
+                    // Show success message
+                    alert('Login successful! Redirecting to dashboard...');
+                    // Redirect to teacher dashboard
+                    window.location.href = result.data.redirect;
+                } else {
+                    // Show error message
+                    alert(result.message);
+                }
+            } catch (error) {
+                document.getElementById('loadingOverlay').style.display = 'none';
+                console.error('Error:', error);
+                alert('Login failed. Error: ' + error.message + '\n\nPlease make sure:\n1. You are running a local server (XAMPP/WAMP)\n2. Database is configured in backend/db.php\n3. Database schema is imported\n4. Your account is approved by admin\n5. Access via http://localhost/ not file://');
+            }
+        });
+
+        // Social login placeholder
+        function socialLogin(provider) {
+            alert(`${provider.charAt(0).toUpperCase() + provider.slice(1)} login coming soon!`);
+        }
+
+        // Theme toggle
+        const themeToggle = document.getElementById('themeToggle');
+        const themeIcon = document.getElementById('themeIcon');
+        
+        themeToggle.addEventListener('click', function() {
+            document.body.classList.toggle('dark-theme');
+            
+            if (document.body.classList.contains('dark-theme')) {
+                themeIcon.classList.remove('fa-moon');
+                themeIcon.classList.add('fa-sun');
+            } else {
+                themeIcon.classList.remove('fa-sun');
+                themeIcon.classList.add('fa-moon');
+            }
+        });
+    </script>
+</body>
+</html>

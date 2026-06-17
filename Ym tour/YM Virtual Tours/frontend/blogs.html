@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Campus Blogs | YM College Virtual Tour</title>
+    <link rel="stylesheet" href="css/responsive-system.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/navbar.css">
+    <link rel="stylesheet" href="css/blogs-modern.css">
+    <link rel="stylesheet" href="css/index-modern-v2.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Theme System -->
+    <link rel="stylesheet" href="css/theme-modes.css">
+    <link rel="stylesheet" href="css/device-toggle.css">
+    <style>
+        .hero-box {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+        .hero-box .blog-content { padding: var(--space-xl); }
+        .hero-box .hero-title { margin-bottom: var(--space-sm); }
+        .hero-box .hero-subtitle { color: var(--text-secondary); margin: 0; }
+    </style>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <i class="fas fa-graduation-cap"></i>
+                <span class="college-name">YM College Virtual Tour</span>
+            </div>
+            
+            <div class="nav-content">
+                <ul class="nav-menu" id="navMenu">
+                    <li><a href="index.html"><i class="fas fa-home"></i> <span data-translate="nav.home">Home</span></a></li>
+                    <li><a href="about.html"><i class="fas fa-info-circle"></i> <span data-translate="nav.about">About Us</span></a></li>
+                    <li><a href="blogs.html" class="active"><i class="fas fa-blog"></i> <span data-translate="nav.blogs">Blogs</span></a></li>
+                    <li><a href="student.html"><i class="fas fa-users"></i> <span data-translate="nav.student">Student Voice</span></a></li>
+                    <li><a href="contact.html"><i class="fas fa-envelope"></i> <span data-translate="nav.contact">Contact Us</span></a></li>
+                    <li class="nav-cta"><a href="auth.html" class="btn btn-primary"><i class="fas fa-sign-in-alt"></i> <span data-translate="nav.login">Login</span></a></li>
+                </ul>
+            </div>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="blogs-hero">
+        <div class="hero-overlay"></div>
+        <div class="container">
+            <div class="hero-box">
+                <div class="blog-content">
+                    <div class="hero-content">
+                        <h1 class="hero-title"><i class="fas fa-blog"></i> Campus Blogs</h1>
+                        <p class="hero-subtitle">Discover stories, insights, and experiences from our vibrant campus community</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Campus Stories Section (First) -->
+    <section class="blogs-section campus-stories">
+        <div class="container">
+            <div class="section-header">
+                <div>
+                    <h2><i class="fas fa-book-open"></i> Campus Stories</h2>
+                    <p class="section-subtitle">Real experiences from our students and campus life</p>
+                </div>
+            </div>
+
+            <div class="blogs-grid" id="campusStoriesGrid">
+                <!-- Campus Story 1 -->
+                <div class="blog-card" data-story-id="1">
+                    <div class="blog-image">
+                        <i class="fas fa-graduation-cap"></i>
+                    </div>
+                    <div class="blog-content">
+                        <div class="blog-meta">
+                            <span><i class="fas fa-user"></i> Priya Sharma</span>
+                            <span><i class="fas fa-calendar"></i> Oct 25, 2024</span>
+                            <span><i class="fas fa-clock"></i> 5 min read</span>
+                        </div>
+                        <h3 class="blog-title">My Journey at YM College: From Freshman to Final Year</h3>
+                        <p class="blog-excerpt">
+                            Reflecting on three amazing years at YM College, from the nervous first day to becoming a confident computer science student ready to take on the world...
+                        </p>
+                        <div class="blog-tags">
+                            <span class="blog-tag">Campus Life</span>
+                            <span class="blog-tag">Student Story</span>
+                        </div>
+                        <button class="read-more-btn" onclick="openStory(1)">
+                            Read Full Story <i class="fas fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Campus Story 2 -->
+                <div class="blog-card" data-story-id="2">
+                    <div class="blog-image">
+                        <i class="fas fa-trophy"></i>
+                    </div>
+                    <div class="blog-content">
+                        <div class="blog-meta">
+                            <span><i class="fas fa-user"></i> Rahul Deshmukh</span>
+                            <span><i class="fas fa-calendar"></i> Oct 20, 2024</span>
+                            <span><i class="fas fa-clock"></i> 4 min read</span>
+                        </div>
+                        <h3 class="blog-title">Winning the Inter-College Tech Fest: A Team Effort</h3>
+                        <p class="blog-excerpt">
+                            How our team of five students collaborated, innovated, and emerged victorious at the state-level technology competition...
+                        </p>
+                        <div class="blog-tags">
+                            <span class="blog-tag">Events</span>
+                            <span class="blog-tag">Technology</span>
+                        </div>
+                        <button class="read-more-btn" onclick="openStory(2)">
+                            Read Full Story <i class="fas fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Campus Story 3 -->
+                <div class="blog-card" data-story-id="3">
+                    <div class="blog-image">
+                        <i class="fas fa-flask"></i>
+                    </div>
+                    <div class="blog-content">
+                        <div class="blog-meta">
+                            <span><i class="fas fa-user"></i> Sneha Patil</span>
+                            <span><i class="fas fa-calendar"></i> Oct 15, 2024</span>
+                            <span><i class="fas fa-clock"></i> 6 min read</span>
+                        </div>
+                        <h3 class="blog-title">Research Opportunities in Microbiology Department</h3>
+                        <p class="blog-excerpt">
+                            Exploring cutting-edge research facilities and mentorship programs that helped me publish my first research paper...
+                        </p>
+                        <div class="blog-tags">
+                            <span class="blog-tag">Academics</span>
+                            <span class="blog-tag">Research</span>
+                        </div>
+                        <button class="read-more-btn" onclick="openStory(3)">
+                            Read Full Story <i class="fas fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Campus Story 4 -->
+                <div class="blog-card" data-story-id="4">
+                    <div class="blog-image">
+                        <i class="fas fa-palette"></i>
+                    </div>
+                    <div class="blog-content">
+                        <div class="blog-meta">
+                            <span><i class="fas fa-user"></i> Anjali Mehta</span>
+                            <span><i class="fas fa-calendar"></i> Oct 10, 2024</span>
+                            <span><i class="fas fa-clock"></i> 5 min read</span>
+                        </div>
+                        <h3 class="blog-title">Cultural Fest 2024: A Celebration of Diversity</h3>
+                        <p class="blog-excerpt">
+                            Behind the scenes of organizing the biggest cultural event of the year, bringing together students from all departments...
+                        </p>
+                        <div class="blog-tags">
+                            <span class="blog-tag">Events</span>
+                            <span class="blog-tag">Arts & Culture</span>
+                        </div>
+                        <button class="read-more-btn" onclick="openStory(4)">
+                            Read Full Story <i class="fas fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Campus Story 5 -->
+                <div class="blog-card" data-story-id="5">
+                    <div class="blog-image">
+                        <i class="fas fa-basketball-ball"></i>
+                    </div>
+                    <div class="blog-content">
+                        <div class="blog-meta">
+                            <span><i class="fas fa-user"></i> Amit Kulkarni</span>
+                            <span><i class="fas fa-calendar"></i> Oct 5, 2024</span>
+                            <span><i class="fas fa-clock"></i> 4 min read</span>
+                        </div>
+                        <h3 class="blog-title">Balancing Sports and Academics: My Experience</h3>
+                        <p class="blog-excerpt">
+                            How I managed to excel in both basketball and physics, with support from faculty and the sports department...
+                        </p>
+                        <div class="blog-tags">
+                            <span class="blog-tag">Sports</span>
+                            <span class="blog-tag">Student Life</span>
+                        </div>
+                        <button class="read-more-btn" onclick="openStory(5)">
+                            Read Full Story <i class="fas fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Campus Story 6 -->
+                <div class="blog-card" data-story-id="6">
+                    <div class="blog-image">
+                        <i class="fas fa-briefcase"></i>
+                    </div>
+                    <div class="blog-content">
+                        <div class="blog-meta">
+                            <span><i class="fas fa-user"></i> Vikram Joshi</span>
+                            <span><i class="fas fa-calendar"></i> Sep 30, 2024</span>
+                            <span><i class="fas fa-clock"></i> 7 min read</span>
+                        </div>
+                        <h3 class="blog-title">From Campus to Corporate: My Placement Journey</h3>
+                        <p class="blog-excerpt">
+                            The complete story of my placement preparation, interview experiences, and finally landing my dream job at a top IT company...
+                        </p>
+                        <div class="blog-tags">
+                            <span class="blog-tag">Placement</span>
+                            <span class="blog-tag">Career</span>
+                        </div>
+                        <button class="read-more-btn" onclick="openStory(6)">
+                            Read Full Story <i class="fas fa-arrow-right"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Write Blog Section -->
+    <section class="write-blog-section">
+        <div class="container">
+            <div class="write-blog-card">
+                <div class="write-blog-content">
+                    <i class="fas fa-pen-fancy write-blog-icon"></i>
+                    <h2>Share Your Story</h2>
+                    <p>Have an amazing campus experience to share? Write your own blog and inspire others!</p>
+                    <button class="btn-write-blog" onclick="checkLoginAndWrite()">
+                        <i class="fas fa-edit"></i> Write a Blog
+                    </button>
+                    <p class="login-note"><i class="fas fa-info-circle"></i> Login required to write blogs</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- E-Cell Insights Section (Last) -->
+    <section class="blogs-section ecell-section">
+        <div class="container">
+            <div class="section-header">
+                <h2><i class="fas fa-lightbulb"></i> E-Cell Insights</h2>
+                <p style="text-align: center; color: var(--text-secondary); margin-top: 0.5rem;">
+                    Business Strategy, Growth, and Innovation from our Entrepreneurship Cell
+                </p>
+            </div>
+
+            <div class="blogs-grid">
+                <!-- Blog 1: Business Strategy and Growth -->
+                <div class="blog-card ecell-card">
+                    <div class="blog-image" style="background: linear-gradient(135deg, #667eea 0%, #764ba2 100%); display: flex; align-items: center; justify-content: center;">
+                        <i class="fas fa-chart-line" style="font-size: 3rem; color: white;"></i>
+                    </div>
+                    <div class="blog-content">
+                        <div class="blog-meta">
+                            <span><i class="fas fa-user"></i> Anish Dahal</span>
+                            <span><i class="fas fa-clock"></i> 8 min read</span>
+                        </div>
+                        <h3 class="blog-title">Business Strategy and Growth</h3>
+                        <p class="blog-excerpt">
+                            Explore comprehensive strategies for business growth and development. Learn how successful companies scale their operations and achieve sustainable growth in competitive markets.
+                        </p>
+                        <div class="blog-tags">
+                            <span class="tag">Business Strategy</span>
+                            <span class="tag">E-Cell</span>
+                        </div>
+                        <a href="https://medium.com/@anishdahal" target="_blank" class="btn-read-medium">
+                            <i class="fab fa-medium"></i> Read More on Medium
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Blog 2: Scaling Smart -->
+                <div class="blog-card ecell-card">
+                    <div class="blog-image" style="background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%); display: flex; align-items: center; justify-content: center;">
+                        <i class="fas fa-rocket" style="font-size: 3rem; color: white;"></i>
+                    </div>
+                    <div class="blog-content">
+                        <div class="blog-meta">
+                            <span><i class="fas fa-user"></i> Anish Dahal</span>
+                            <span><i class="fas fa-clock"></i> 6 min read</span>
+                        </div>
+                        <h3 class="blog-title">Scaling Smart: How Startups Grow</h3>
+                        <p class="blog-excerpt">
+                            Discover effective strategies for sustainable startup growth. Learn from real-world examples of companies that scaled successfully while maintaining their core values and mission.
+                        </p>
+                        <div class="blog-tags">
+                            <span class="tag">Startup Growth</span>
+                            <span class="tag">E-Cell</span>
+                        </div>
+                        <a href="https://medium.com/@anishdahal" target="_blank" class="btn-read-medium">
+                            <i class="fab fa-medium"></i> Read More on Medium
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Blog 3: Financial Strategies -->
+                <div class="blog-card ecell-card">
+                    <div class="blog-image" style="background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%); display: flex; align-items: center; justify-content: center;">
+                        <i class="fas fa-coins" style="font-size: 3rem; color: white;"></i>
+                    </div>
+                    <div class="blog-content">
+                        <div class="blog-meta">
+                            <span><i class="fas fa-user"></i> Anish Dahal</span>
+                            <span><i class="fas fa-clock"></i> 7 min read</span>
+                        </div>
+                        <h3 class="blog-title">Financial Strategies on Sustainable Growth</h3>
+                        <p class="blog-excerpt">
+                            Learn about financial planning and strategies that enable long-term sustainable growth. Understand how to manage resources effectively and make smart investment decisions.
+                        </p>
+                        <div class="blog-tags">
+                            <span class="tag">Finance</span>
+                            <span class="tag">E-Cell</span>
+                        </div>
+                        <a href="https://medium.com/@anishdahal" target="_blank" class="btn-read-medium">
+                            <i class="fab fa-medium"></i> Read More on Medium
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Blog 4: From Vision to Action -->
+                <div class="blog-card ecell-card">
+                    <div class="blog-image" style="background: linear-gradient(135deg, #43e97b 0%, #38f9d7 100%); display: flex; align-items: center; justify-content: center;">
+                        <i class="fas fa-bullseye" style="font-size: 3rem; color: white;"></i>
+                    </div>
+                    <div class="blog-content">
+                        <div class="blog-meta">
+                            <span><i class="fas fa-user"></i> Anish Dahal</span>
+                            <span><i class="fas fa-clock"></i> 6 min read</span>
+                        </div>
+                        <h3 class="blog-title">From Vision to Action: Making Strategy Work</h3>
+                        <p class="blog-excerpt">
+                            Transform your vision into actionable business strategies. Learn practical frameworks and methodologies to bridge the gap between strategic planning and execution.
+                        </p>
+                        <div class="blog-tags">
+                            <span class="tag">Strategy</span>
+                            <span class="tag">E-Cell</span>
+                        </div>
+                        <a href="https://medium.com/@anishdahal" target="_blank" class="btn-read-medium">
+                            <i class="fab fa-medium"></i> Read More on Medium
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Blog 5: Customer-Centric Growth -->
+                <div class="blog-card ecell-card">
+                    <div class="blog-image" style="background: linear-gradient(135deg, #fa709a 0%, #fee140 100%); display: flex; align-items: center; justify-content: center;">
+                        <i class="fas fa-users" style="font-size: 3rem; color: white;"></i>
+                    </div>
+                    <div class="blog-content">
+                        <div class="blog-meta">
+                            <span><i class="fas fa-user"></i> Anish Dahal</span>
+                            <span><i class="fas fa-clock"></i> 5 min read</span>
+                        </div>
+                        <h3 class="blog-title">The Strength of Customer-Centric Growth</h3>
+                        <p class="blog-excerpt">
+                            Discover how customer focus drives business success. Learn strategies to build customer-centric organizations that deliver exceptional value and achieve sustainable growth.
+                        </p>
+                        <div class="blog-tags">
+                            <span class="tag">Growth</span>
+                            <span class="tag">E-Cell</span>
+                        </div>
+                        <a href="https://medium.com/@anishdahal" target="_blank" class="btn-read-medium">
+                            <i class="fab fa-medium"></i> Read More on Medium
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Medium Follow Section -->
+            <div class="medium-follow-section">
+                <div class="medium-follow-card">
+                    <i class="fab fa-medium medium-icon"></i>
+                    <h3>Follow Us on Medium</h3>
+                    <p>Get more insights, articles, and entrepreneurship tips from our E-Cell team</p>
+                    <a href="https://medium.com/@anishdahal" target="_blank" class="btn-follow-medium">
+                        <i class="fab fa-medium"></i> Follow on Medium
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Story Modal -->
+    <div id="storyModal" class="story-modal">
+        <div class="story-modal-overlay" onclick="closeStory()"></div>
+        <div class="story-modal-content">
+            <button class="story-close-btn" onclick="closeStory()">
+                <i class="fas fa-times"></i>
+            </button>
+            <div class="story-modal-body" id="storyModalBody">
+                <!-- Story content will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Write Blog Modal -->
+    <div id="writeBlogModal" class="modal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3><i class="fas fa-edit"></i> Write Your Blog</h3>
+                <button class="close-modal" onclick="closeBlogModal()">
+                    <i class="fas fa-times"></i>
+                </button>
+            </div>
+            <div class="modal-body">
+                <form id="blogForm">
+                    <div class="form-group">
+                        <label for="blogTitle">Blog Title *</label>
+                        <input type="text" id="blogTitle" required placeholder="Enter an engaging title">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="blogAuthor">Author Name *</label>
+                        <input type="text" id="blogAuthor" required placeholder="Your name">
+                    </div>
+
+                    <div class="form-group">
+                        <label for="blogCategory">Category *</label>
+                        <select id="blogCategory" required>
+                            <option value="">Select a category</option>
+                            <option value="Campus Life">Campus Life</option>
+                            <option value="Academics">Academics</option>
+                            <option value="Events">Events</option>
+                            <option value="Student Stories">Student Stories</option>
+                            <option value="Technology">Technology</option>
+                            <option value="Sports">Sports</option>
+                            <option value="Arts & Culture">Arts & Culture</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="blogContent">Blog Content *</label>
+                        <textarea id="blogContent" required placeholder="Share your story..." maxlength="5000"></textarea>
+                        <div class="char-counter">
+                            <span id="charCount">0</span>/5000 characters
+                        </div>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="blogTags">Tags (comma separated) *</label>
+                        <input type="text" id="blogTags" required placeholder="e.g., campus, events, technology">
+                        <small style="color: var(--text-muted); font-size: 0.85rem;">Add relevant tags to help readers find your blog</small>
+                    </div>
+
+                    <!-- File Attachments Section -->
+                    <div class="form-group">
+                        <label><i class="fas fa-paperclip"></i> Attachments (Optional)</label>
+                        <p style="color: var(--text-muted); font-size: 0.9rem; margin-bottom: 1rem;">Upload images, PDFs, or videos to enhance your blog</p>
+                        
+                        <!-- Featured Image -->
+                        <div class="file-upload-section">
+                            <label for="blogFeaturedImage" class="file-upload-label">
+                                <i class="fas fa-image"></i>
+                                <span>Featured Image</span>
+                                <small>JPG, PNG, GIF (Max 5MB)</small>
+                            </label>
+                            <input type="file" id="blogFeaturedImage" accept="image/*" class="file-input" onchange="handleFileSelect(this, 'featuredImagePreview')">
+                            <div id="featuredImagePreview" class="file-preview"></div>
+                        </div>
+
+                        <!-- Additional Images -->
+                        <div class="file-upload-section">
+                            <label for="blogImages" class="file-upload-label">
+                                <i class="fas fa-images"></i>
+                                <span>Additional Images</span>
+                                <small>Multiple images allowed (Max 5MB each)</small>
+                            </label>
+                            <input type="file" id="blogImages" accept="image/*" multiple class="file-input" onchange="handleFileSelect(this, 'imagesPreview')">
+                            <div id="imagesPreview" class="file-preview"></div>
+                        </div>
+
+                        <!-- PDF Documents -->
+                        <div class="file-upload-section">
+                            <label for="blogPDF" class="file-upload-label">
+                                <i class="fas fa-file-pdf"></i>
+                                <span>PDF Documents</span>
+                                <small>Research papers, presentations (Max 10MB)</small>
+                            </label>
+                            <input type="file" id="blogPDF" accept=".pdf" multiple class="file-input" onchange="handleFileSelect(this, 'pdfPreview')">
+                            <div id="pdfPreview" class="file-preview"></div>
+                        </div>
+
+                        <!-- Videos -->
+                        <div class="file-upload-section">
+                            <label for="blogVideo" class="file-upload-label">
+                                <i class="fas fa-video"></i>
+                                <span>Video</span>
+                                <small>MP4, WebM (Max 50MB)</small>
+                            </label>
+                            <input type="file" id="blogVideo" accept="video/*" class="file-input" onchange="handleFileSelect(this, 'videoPreview')">
+                            <div id="videoPreview" class="file-preview"></div>
+                        </div>
+                    </div>
+
+                    <div class="form-actions">
+                        <button type="button" class="btn btn-secondary" onclick="closeBlogModal()">
+                            Cancel
+                        </button>
+                        <button type="submit" class="btn btn-primary" id="submitBlogBtn">
+                            <span class="btn-text">
+                                <i class="fas fa-paper-plane"></i> Publish Blog
+                            </span>
+                            <span class="btn-loader" style="display: none;">
+                                <i class="fas fa-spinner fa-spin"></i> Publishing...
+                            </span>
+                        </button>
+                    </div>
+                </form>
+
+                <!-- Success Message -->
+                <div id="blogSuccessMessage" class="alert alert-success" style="display: none; margin-top: 1rem;">
+                    <i class="fas fa-check-circle"></i>
+                    <div>
+                        <h4>Blog Published Successfully!</h4>
+                        <p>Your blog has been submitted and is pending approval.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modern Footer -->
+    <footer class="modern-footer">
+        <div class="footer-wave">
+            <svg viewBox="0 0 1200 120" preserveAspectRatio="none">
+                <path d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V0H0V27.35A600.21,600.21,0,0,0,321.39,56.44Z" fill="currentColor"></path>
+            </svg>
+        </div>
+        
+        <div class="container">
+            <!-- Main Footer Content -->
+            <div class="footer-main">
+                <!-- About Section -->
+                <div class="footer-col footer-about">
+                    <div class="footer-logo">
+                        <i class="fas fa-graduation-cap"></i>
+                        <h3>YM College</h3>
+                    </div>
+                    <p class="footer-description" data-translate="footer.description">
+                        Bharati Vidyapeeth Yashwantrao Mohite College - NAAC A++ Accredited. Empowering students with quality education and holistic development since 1964.
+                    </p>
+                    <div class="footer-stats">
+                        <div class="stat-item">
+                            <i class="fas fa-users"></i>
+                            <div>
+                                <strong>5000+</strong>
+                                <span data-translate="stats.students">Students</span>
+                            </div>
+                        </div>
+                        <div class="stat-item">
+                            <i class="fas fa-chalkboard-teacher"></i>
+                            <div>
+                                <strong>200+</strong>
+                                <span data-translate="stats.faculty">Faculty</span>
+                            </div>
+                        </div>
+                        <div class="stat-item">
+                            <i class="fas fa-award"></i>
+                            <div>
+                                <strong>A++</strong>
+                                <span data-translate="stats.naacGrade">NAAC Grade</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quick Links -->
+                <div class="footer-col">
+                    <h4><i class="fas fa-link"></i> <span data-translate="footer.quickLinks">Quick Links</span></h4>
+                    <ul class="footer-links">
+                        <li><a href="index.html"><i class="fas fa-chevron-right"></i> <span data-translate="nav.home">Home</span></a></li>
+                        <li><a href="about.html"><i class="fas fa-chevron-right"></i> <span data-translate="nav.about">About Us</span></a></li>
+                        <li><a href="virtual-tour-clean.html"><i class="fas fa-vr-cardboard"></i> <span data-translate="footer.virtualTour">Virtual Tour</span></a></li>
+                        <li><a href="virtual-tour-360.html"><i class="fas fa-globe"></i> 360° Tour Gallery</a></li>
+                        <li><a href="blogs.html"><i class="fas fa-chevron-right"></i> <span data-translate="nav.blogs">Blogs</span></a></li>
+                        <li><a href="student.html"><i class="fas fa-chevron-right"></i> <span data-translate="nav.student">Student Voice</span></a></li>
+                        <li><a href="contact.html"><i class="fas fa-chevron-right"></i> <span data-translate="nav.contact">Contact Us</span></a></li>
+                        <li><a href="http://49.248.145.37:98/" target="_blank"><i class="fas fa-chevron-right"></i> <span data-translate="footer.applyNow">Apply Now</span></a></li>
+                    </ul>
+                </div>
+
+                <!-- Academics -->
+                <div class="footer-col">
+                    <h4><i class="fas fa-graduation-cap"></i> <span data-translate="footer.academics">Academics</span></h4>
+                    <ul class="footer-links">
+                        <li><a href="dept-computer-science.html"><i class="fas fa-chevron-right"></i> Computer Science</a></li>
+                        <li><a href="dept-physics.html"><i class="fas fa-chevron-right"></i> Physics</a></li>
+                        <li><a href="dept-chemistry.html"><i class="fas fa-chevron-right"></i> Chemistry</a></li>
+                        <li><a href="dept-microbiology.html"><i class="fas fa-chevron-right"></i> Microbiology</a></li>
+                        <li><a href="dept-commerce.html"><i class="fas fa-chevron-right"></i> Commerce</a></li>
+                        <li><a href="dept-arts.html"><i class="fas fa-chevron-right"></i> Arts</a></li>
+                    </ul>
+                </div>
+
+                <!-- Contact Info -->
+                <div class="footer-col">
+                    <h4><i class="fas fa-address-book"></i> <span data-translate="footer.contactUs">Contact Us</span></h4>
+                    <ul class="footer-contact">
+                        <li>
+                            <i class="fas fa-map-marker-alt"></i>
+                            <div>
+                                <strong data-translate="footer.address">Address</strong>
+                                <p data-translate="footer.addressText">Erandwane, Pune, Maharashtra - 411038</p>
+                            </div>
+                        </li>
+                        <li>
+                            <i class="fas fa-phone"></i>
+                            <div>
+                                <strong data-translate="footer.phone">Phone</strong>
+                                <p>+91 20 1234 5678</p>
+                            </div>
+                        </li>
+                        <li>
+                            <i class="fas fa-envelope"></i>
+                            <div>
+                                <strong data-translate="footer.email">Email</strong>
+                                <p>info@ymcollege.edu.in</p>
+                            </div>
+                        </li>
+                        <li>
+                            <i class="fas fa-clock"></i>
+                            <div>
+                                <strong data-translate="footer.officeHours">Office Hours</strong>
+                                <p data-translate="footer.officeHoursText">Mon - Sat: 9:00 AM - 5:00 PM</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Social Media Section -->
+            <div class="footer-social-section">
+                <h4><i class="fas fa-share-alt"></i> <span data-translate="footer.connectWithUs">Connect With Us</span></h4>
+                <p class="social-description" data-translate="footer.socialDescription">Stay connected and follow us on social media for the latest updates</p>
+                <div class="social-links">
+                    <a href="#" class="social-link facebook" aria-label="Facebook" title="Follow us on Facebook">
+                        <i class="fab fa-facebook-f"></i>
+                    </a>
+                    <a href="#" class="social-link twitter" aria-label="Twitter" title="Follow us on Twitter">
+                        <i class="fab fa-twitter"></i>
+                    </a>
+                    <a href="#" class="social-link instagram" aria-label="Instagram" title="Follow us on Instagram">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+                    <a href="#" class="social-link linkedin" aria-label="LinkedIn" title="Connect on LinkedIn">
+                        <i class="fab fa-linkedin-in"></i>
+                    </a>
+                    <a href="#" class="social-link youtube" aria-label="YouTube" title="Subscribe on YouTube">
+                        <i class="fab fa-youtube"></i>
+                    </a>
+                    <a href="https://medium.com/@anishdahal" target="_blank" class="social-link medium" aria-label="Medium" title="Read on Medium">
+                        <i class="fab fa-medium"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Newsletter Section -->
+            <div class="footer-newsletter">
+                <div class="newsletter-content">
+                    <div class="newsletter-text">
+                        <i class="fas fa-envelope-open-text"></i>
+                        <div>
+                            <h4 data-translate="footer.newsletter">Subscribe to Our Newsletter</h4>
+                            <p data-translate="footer.newsletterDesc">Get the latest updates, news, and events delivered to your inbox</p>
+                        </div>
+                    </div>
+                    <form class="newsletter-form" id="newsletterForm">
+                        <input type="email" data-translate="footer.emailPlaceholder" placeholder="Enter your email address" required>
+                        <button type="submit">
+                            <i class="fas fa-paper-plane"></i> <span data-translate="footer.subscribe">Subscribe</span>
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Footer Bottom -->
+            <div class="footer-bottom">
+                <div class="footer-bottom-content">
+                    <div class="footer-copyright">
+                        <p>&copy; 2025 <strong>YM College Virtual Tour</strong> | All Rights Reserved</p>
+                    </div>
+                    <div class="footer-credit">
+                        <p>Designed & Developed by <strong>Passa Group</strong></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Back to Top Button -->
+        <button class="back-to-top" id="backToTop" aria-label="Back to top">
+            <i class="fas fa-arrow-up"></i>
+        </button>
+    </footer>
+
+</body>
+</html>

@@ -1,0 +1,1027 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="YMC Virtual Tour SPA - Yashwantrao Mohite College, Pune. Explore our campus through immersive 360° virtual tours, chat with AI guide SrIsh, and access dashboards.">
+    <title>YMC Virtual Tour | Single Page Campus Portal</title>
+    
+    <link rel="stylesheet" href="css/responsive-system.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/portal.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#6366f1">
+</head>
+<body>
+
+    <!-- 🌌 SPA Navigation and Shell -->
+    <div class="spa-shell">
+        
+        <!-- Sidebar Navigation -->
+        <aside class="spa-sidebar">
+            <div class="sidebar-logo">
+                <i class="fas fa-graduation-cap"></i>
+                <span>YM College SPA</span>
+            </div>
+            <ul class="sidebar-menu">
+                <li>
+                    <button class="menu-item-btn active" id="menu-home" onclick="switchSection('home')">
+                        <i class="fas fa-home"></i>
+                        <span>Home</span>
+                    </button>
+                </li>
+                <li>
+                    <button class="menu-item-btn" id="menu-tour" onclick="switchSection('tour')">
+                        <i class="fas fa-vr-cardboard"></i>
+                        <span>360° Tour</span>
+                    </button>
+                </li>
+                <li>
+                    <button class="menu-item-btn" id="menu-student" onclick="switchSection('student')">
+                        <i class="fas fa-user-graduate"></i>
+                        <span>Student Portal</span>
+                    </button>
+                </li>
+                <li>
+                    <button class="menu-item-btn" id="menu-admin" onclick="switchSection('admin')">
+                        <i class="fas fa-user-tie"></i>
+                        <span>Admin Portal</span>
+                    </button>
+                </li>
+            </ul>
+            
+            <!-- Global Logout Button -->
+            <button id="globalLogoutBtn" class="sidebar-footer-btn" style="display: none;" onclick="handleGlobalLogout()">
+                <i class="fas fa-sign-out-alt"></i>
+                <span>Logout</span>
+            </button>
+        </aside>
+
+        <!-- Main Workspace -->
+        <div class="spa-main">
+            
+            <!-- Header Navbar -->
+            <header class="spa-header">
+                <div class="header-title-area">
+                    <h2 id="currentSectionTitle">Welcome to YM College</h2>
+                </div>
+                <div class="header-user-status">
+                    <div class="notification-bell">
+                        <i class="fas fa-bell"></i>
+                        <span class="bell-badge"></span>
+                    </div>
+                    <!-- User Profile Dropdown Badge -->
+                    <div class="user-profile-badge" id="userHeaderProfile" style="display: none;">
+                        <div class="avatar-circle" id="userAvatarLetter">U</div>
+                        <span class="profile-username" id="userHeaderName">User</span>
+                    </div>
+                </div>
+            </header>
+
+            <!-- SPA Section Panels -->
+            <main class="spa-content">
+
+                <!-- 🏠 SECTION 1: HOME PAGE -->
+                <section id="section-home" class="spa-section active">
+                    <div class="home-hero">
+                        <div class="hero-text-block">
+                            <span class="hero-badge">Bharati Vidyapeeth | NAAC A++ Accredited</span>
+                            <h1>Experience YM College in Immersive 360°</h1>
+                            <p>Explore our state-of-the-art campus, libraries, and laboratories online. Connect with our AI chatbot guide SrIsh, or log into the student portal to track your progress.</p>
+                            <div class="hero-ctas">
+                                <button class="btn-premium primary" onclick="switchSection('tour')">
+                                    <i class="fas fa-vr-cardboard"></i> Start 360° Tour
+                                </button>
+                                <button class="btn-premium secondary" onclick="switchSection('student')">
+                                    <i class="fas fa-user-graduate"></i> Student Portal
+                                </button>
+                            </div>
+                        </div>
+                        <div class="hero-graphics-block">
+                            <div class="cosmic-circle"></div>
+                            <div class="floating-card">
+                                <div class="floating-card-icon">
+                                    <i class="fas fa-trophy"></i>
+                                </div>
+                                <h4 style="margin-bottom: 0.25rem;">A++ Grade College</h4>
+                                <p style="font-size: 0.8rem; color: var(--text-muted);">Empowering education since 1978</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="section-headline">
+                        <h2>Why Choose YM College?</h2>
+                        <p>Our virtual tour offers several advanced functionalities for student onboarding.</p>
+                    </div>
+
+                    <div class="features-grid">
+                        <div class="feature-glass-card">
+                            <div class="feature-icon"><i class="fas fa-panorama"></i></div>
+                            <h3>360° Virtual Tours</h3>
+                            <p>Experience campus facilities including the library, sports ground, computer labs, and office rooms.</p>
+                        </div>
+                        <div class="feature-glass-card">
+                            <div class="feature-icon"><i class="fas fa-robot"></i></div>
+                            <h3>AI Chatbot Guide - SrIsh</h3>
+                            <p>Ask questions about admissions, fees, courses, or locate specific classrooms inside the tour window.</p>
+                        </div>
+                        <div class="feature-glass-card">
+                            <div class="feature-icon"><i class="fas fa-bookmark"></i></div>
+                            <h3>Student Dashboards</h3>
+                            <p>Track your visited areas, bookmark locations, check off completion lists, and collect exploration awards.</p>
+                        </div>
+                    </div>
+
+                    <!-- Programs and Highlights Overview -->
+                    <div class="section-headline">
+                        <h2>Explore Campus Academics</h2>
+                        <p>Explore a selection of our core college degree paths.</p>
+                    </div>
+                    <div class="programs-block">
+                        <div class="college-highlight-banner">
+                            <span class="hero-badge" style="width: fit-content; margin-bottom: 0.5rem;">Campus View</span>
+                            <h3 style="font-size: 1.5rem; margin-bottom: 0.5rem;">Integrated Learning</h3>
+                            <p style="font-size: 0.9rem; color: var(--text-muted);">Fostering academic excellence through theoretical depth and technological advancement.</p>
+                        </div>
+                        <div class="program-card-wrapper">
+                            <div class="mini-program-card">
+                                <div class="program-tag-icon"><i class="fas fa-laptop-code"></i></div>
+                                <div>
+                                    <h4 style="font-size: 0.95rem; font-weight: 700;">Computer Science Dept</h4>
+                                    <p style="font-size: 0.8rem; color: var(--text-muted);">B.Sc. and M.Sc. in Computer Science with high-spec labs.</p>
+                                </div>
+                            </div>
+                            <div class="mini-program-card">
+                                <div class="program-tag-icon"><i class="fas fa-atom"></i></div>
+                                <div>
+                                    <h4 style="font-size: 0.95rem; font-weight: 700;">Physics & Chemistry</h4>
+                                    <p style="font-size: 0.8rem; color: var(--text-muted);">State of the art laboratories for science and research programs.</p>
+                                </div>
+                            </div>
+                            <div class="mini-program-card">
+                                <div class="program-tag-icon"><i class="fas fa-chart-line"></i></div>
+                                <div>
+                                    <h4 style="font-size: 0.95rem; font-weight: 700;">Commerce & Arts</h4>
+                                    <p style="font-size: 0.8rem; color: var(--text-muted);">Comprehensive B.Com and B.A. programs for business and humanities.</p>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 🎥 SECTION 2: 360 VIRTUAL TOUR -->
+                <section id="section-tour" class="spa-section">
+                    <div class="tour-layout-container">
+                        
+                        <!-- Left locations side panel -->
+                        <aside class="tour-side-panel">
+                            <h3>📍 Campus Sites</h3>
+                            <div class="tour-location-list" id="tourLocationList">
+                                <!-- JS Populated -->
+                            </div>
+                        </aside>
+
+                        <!-- Center/Right Virtual Tour Iframe Frame -->
+                        <div class="tour-frame-box">
+                            <iframe id="spaTourIframe" src="" allowfullscreen></iframe>
+                            
+                            <!-- Location Details Overlay -->
+                            <div class="tour-desc-overlay">
+                                <h4 id="overlayLocName">Library</h4>
+                                <p id="overlayLocDesc">Immersive view of our collection</p>
+                            </div>
+
+                            <!-- Floating Widgets Actions list -->
+                            <div class="floating-widgets-group">
+                                <button class="floating-chat-btn floating-action-circle chat-purple" id="openChatbot" onclick="toggleModal('chatbot')">
+                                    <i class="fas fa-robot"></i>
+                                    <span class="floating-action-label">Ask SrIsh Guide</span>
+                                </button>
+                                <button class="floating-find-btn floating-action-circle locator-green" id="openStudentNav" onclick="toggleModal('locator')">
+                                    <i class="fas fa-location-dot"></i>
+                                    <span class="floating-action-label">Find Class / Lab</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 👥 SECTION 3: STUDENT PORTAL (LOGIN & DASHBOARD) -->
+                <section id="section-student" class="spa-section">
+                    
+                    <!-- Logged Out Flow Card -->
+                    <div class="auth-container-card" id="studentAuthCard">
+                        <div class="auth-header">
+                            <i class="fas fa-user-graduate"></i>
+                            <h3>Student Portal</h3>
+                            <p>Register or log in to track your exploration badges</p>
+                        </div>
+                        <div class="auth-tabs-toggle">
+                            <button class="auth-tab-btn active" id="btn-student-login-tab" onclick="toggleAuthTab('student', 'login')">Login</button>
+                            <button class="auth-tab-btn" id="btn-student-register-tab" onclick="toggleAuthTab('student', 'register')">Register</button>
+                        </div>
+
+                        <!-- Login Form -->
+                        <div class="auth-form-panel active" id="studentLoginFormPanel">
+                            <div class="form-group-block">
+                                <label>Email Address</label>
+                                <input type="email" id="studentLoginEmail" class="form-control-input" placeholder="student@ymcollege.edu" required>
+                            </div>
+                            <div class="form-group-block">
+                                <label>Password</label>
+                                <input type="password" id="studentLoginPassword" class="form-control-input" placeholder="••••••••" required>
+                            </div>
+                            <button class="btn-auth-submit" onclick="submitStudentLogin()">Sign In</button>
+                            <div class="oauth-options-separator"><span>OR CONTINUE WITH</span></div>
+                            <div class="oauth-buttons-box">
+                                <button class="oauth-btn"><i class="fab fa-google"></i> Google</button>
+                                <button class="oauth-btn"><i class="fab fa-github"></i> GitHub</button>
+                            </div>
+                        </div>
+
+                        <!-- Register Form -->
+                        <div class="auth-form-panel" id="studentRegisterFormPanel">
+                            <div class="form-group-block">
+                                <label>Full Name</label>
+                                <input type="text" id="studentRegisterName" class="form-control-input" placeholder="Anish Dahal" required>
+                            </div>
+                            <div class="form-group-block">
+                                <label>Email Address</label>
+                                <input type="email" id="studentRegisterEmail" class="form-control-input" placeholder="student@ymcollege.edu" required>
+                            </div>
+                            <div class="form-group-block">
+                                <label>Password</label>
+                                <input type="password" id="studentRegisterPassword" class="form-control-input" placeholder="••••••••" required>
+                            </div>
+                            <button class="btn-auth-submit" onclick="submitStudentRegister()">Sign Up</button>
+                        </div>
+                    </div>
+
+                    <!-- Logged In Dashboard Frame -->
+                    <div class="dashboard-grid" id="studentDashboardFrame" style="display: none;">
+                        <div class="home-hero" style="padding: 2.5rem; margin-bottom: 0.5rem;">
+                            <div class="hero-text-block">
+                                <h1>Welcome back, <span id="studentWelcomeName">Explorer</span>! 👋</h1>
+                                <p>You are logged into your YM College Student portal. Explore the campus to unlock achievements.</p>
+                            </div>
+                        </div>
+
+                        <!-- Stats cards -->
+                        <div class="dashboard-stats-row">
+                            <div class="dashboard-stat-card">
+                                <div class="stat-circle-icon blue-grad"><i class="fas fa-map-location-dot"></i></div>
+                                <div class="stat-values-info">
+                                    <h4 id="studentCompletedTours">3 / 10</h4>
+                                    <p>Tours Visited</p>
+                                </div>
+                            </div>
+                            <div class="dashboard-stat-card">
+                                <div class="stat-circle-icon orange-grad"><i class="fas fa-bookmark"></i></div>
+                                <div class="stat-values-info">
+                                    <h4 id="studentBookmarksCount">0</h4>
+                                    <p>Bookmarks</p>
+                                </div>
+                            </div>
+                            <div class="dashboard-stat-card">
+                                <div class="stat-circle-icon green-grad"><i class="fas fa-hourglass-half"></i></div>
+                                <div class="stat-values-info">
+                                    <h4>45m</h4>
+                                    <p>Time Active</p>
+                                </div>
+                            </div>
+                            <div class="dashboard-stat-card">
+                                <div class="stat-circle-icon purple-grad"><i class="fas fa-trophy"></i></div>
+                                <div class="stat-values-info">
+                                    <h4>Explorer</h4>
+                                    <p>Current Badge</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Content Grid: Progress and Activity -->
+                        <div class="dashboard-content-panels">
+                            <div class="dashboard-card-panel">
+                                <div class="panel-header-row">
+                                    <h3>📍 Detailed Tour Completion</h3>
+                                </div>
+                                <div class="progress-container-item">
+                                    <div class="progress-info-row"><span>Library Tour</span><span>100%</span></div>
+                                    <div class="progress-track-bg"><div class="progress-track-fill" style="width: 100%;"></div></div>
+                                </div>
+                                <div class="progress-container-item">
+                                    <div class="progress-info-row"><span>Computer Lab</span><span>60%</span></div>
+                                    <div class="progress-track-bg"><div class="progress-track-fill" style="width: 60%;"></div></div>
+                                </div>
+                                <div class="progress-container-item">
+                                    <div class="progress-info-row"><span>Main Building</span><span>0%</span></div>
+                                    <div class="progress-track-bg"><div class="progress-track-fill" style="width: 0%;"></div></div>
+                                </div>
+                            </div>
+
+                            <div class="dashboard-card-panel">
+                                <div class="panel-header-row">
+                                    <h3>🔔 Recent Activity</h3>
+                                </div>
+                                <div class="activity-history-list">
+                                    <div class="activity-history-item">
+                                        <div class="activity-indicator-icon"><i class="fas fa-user-check"></i></div>
+                                        <div class="activity-details-info">
+                                            <h5>Student Registered Account</h5>
+                                            <p>Just now</p>
+                                        </div>
+                                    </div>
+                                    <div class="activity-history-item">
+                                        <div class="activity-indicator-icon"><i class="fas fa-book"></i></div>
+                                        <div class="activity-details-info">
+                                            <h5>Visited Library Tour 360°</h5>
+                                            <p>10 mins ago</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- 📊 SECTION 4: ADMIN PORTAL (LOGIN & DASHBOARD) -->
+                <section id="section-admin" class="spa-section">
+                    
+                    <!-- Logged Out Flow Card -->
+                    <div class="auth-container-card" id="adminAuthCard">
+                        <div class="auth-header">
+                            <i class="fas fa-user-tie"></i>
+                            <h3>Admin Console</h3>
+                            <p>Verify administrative access credentials</p>
+                        </div>
+                        <div class="auth-form-panel active">
+                            <div class="form-group-block">
+                                <label>Admin Email</label>
+                                <input type="email" id="adminLoginEmail" class="form-control-input" placeholder="admin@ymcollege.edu.in" required>
+                            </div>
+                            <div class="form-group-block">
+                                <label>Password</label>
+                                <input type="password" id="adminLoginPassword" class="form-control-input" placeholder="••••••••" required>
+                            </div>
+                            <button class="btn-auth-submit" onclick="submitAdminLogin()">Verify Admin</button>
+                        </div>
+                    </div>
+
+                    <!-- Logged In Admin Dashboard -->
+                    <div class="dashboard-grid" id="adminDashboardFrame" style="display: none;">
+                        <div class="panel-header-row">
+                            <h3 style="font-size: 1.4rem;">Analytics Dashboard</h3>
+                            <button class="btn-premium primary" style="padding: 0.5rem 1rem; font-size: 0.85rem;" onclick="exportAnalyticsCSV()">
+                                <i class="fas fa-download"></i> Export Logs
+                            </button>
+                        </div>
+
+                        <!-- Stats indicators row -->
+                        <div class="dashboard-stats-row">
+                            <div class="dashboard-stat-card">
+                                <div class="stat-circle-icon blue-grad"><i class="fas fa-users"></i></div>
+                                <div class="stat-values-info">
+                                    <h4 id="adminTotalVisitors">124</h4>
+                                    <p>Total Visitors</p>
+                                </div>
+                            </div>
+                            <div class="dashboard-stat-card">
+                                <div class="stat-circle-icon orange-grad"><i class="fas fa-calendar-days"></i></div>
+                                <div class="stat-values-info">
+                                    <h4 id="adminPendingAppointments">3</h4>
+                                    <p>Pending Appointments</p>
+                                </div>
+                            </div>
+                            <div class="dashboard-stat-card">
+                                <div class="stat-circle-icon green-grad"><i class="fas fa-comments"></i></div>
+                                <div class="stat-values-info">
+                                    <h4 id="adminChatbotQueries">342</h4>
+                                    <p>Chatbot Queries</p>
+                                </div>
+                            </div>
+                            <div class="dashboard-stat-card">
+                                <div class="stat-circle-icon purple-grad"><i class="fas fa-star"></i></div>
+                                <div class="stat-values-info">
+                                    <h4 id="adminPublishedBlogs">8</h4>
+                                    <p>Active Blogs</p>
+                                </div>
+                            </div>
+                        </div>
+
+                        <!-- Table layout and actions -->
+                        <div class="dashboard-content-panels">
+                            <div class="dashboard-card-panel full-width">
+                                <div class="panel-header-row">
+                                    <h3>📅 Recent Campus Appointments</h3>
+                                </div>
+                                <div class="table-scrollable-container">
+                                    <table class="admin-data-table">
+                                        <thead>
+                                            <tr>
+                                                <th>Visitor</th>
+                                                <th>Email</th>
+                                                <th>Date</th>
+                                                <th>Time</th>
+                                                <th>Tour Type</th>
+                                                <th>Status</th>
+                                            </tr>
+                                        </thead>
+                                        <tbody id="adminAppointmentsTableBody">
+                                            <tr>
+                                                <td colspan="6" style="text-align: center; color: var(--text-muted);">No appointments loaded</td>
+                                            </tr>
+                                        </tbody>
+                                    </table>
+                                </div>
+                            </div>
+
+                            <div class="dashboard-card-panel full-width">
+                                <div class="panel-header-row">
+                                    <h3>⚡ Quick Content Controls</h3>
+                                </div>
+                                <div class="admin-actions-grid">
+                                    <div class="admin-action-card-btn" onclick="alert('Creating new blog post...')">
+                                        <i class="fas fa-plus-circle"></i>
+                                        <span>Add Blog Post</span>
+                                    </div>
+                                    <div class="admin-action-card-btn" onclick="alert('Adding testimonial...')">
+                                        <i class="fas fa-quote-left"></i>
+                                        <span>Add Testimonial</span>
+                                    </div>
+                                    <div class="admin-action-card-btn" onclick="alert('Adding campus highlight...')">
+                                        <i class="fas fa-star"></i>
+                                        <span>Add Highlight</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+            </main>
+        </div>
+    </div>
+
+    <!-- 🤖 GLOBAL OVERLAY 1: AI Chatbot Modal (Ask SrIsh) -->
+    <div class="spa-modal-backdrop" id="chatbotModal" onclick="closeOverlayOnBackdrop(event, 'chatbot')">
+        <div class="spa-modal-box">
+            <div class="modal-title-header purple-grad">
+                <h3><i class="fas fa-robot" style="color: var(--secondary-color);"></i> Ask SrIsh - AI Guide</h3>
+                <button class="close-modal-btn" onclick="toggleModal('chatbot')"><i class="fas fa-times"></i></button>
+            </div>
+            
+            <div class="chat-messages" id="chatbotMsgBody">
+                <div class="chat-bubble bot">
+                    Hello! I'm SrIsh 🤖, your virtual campus assistant. Ask me anything about admissions, courses, fees, or classroom directories.
+                </div>
+            </div>
+
+            <div class="chat-input-bar">
+                <div style="width: 100%; display: flex; flex-direction: column; gap: 0.5rem;">
+                    <div class="chat-chips-container">
+                        <button class="chip-btn" onclick="sendQuickChat('Courses Offered')">📚 Courses</button>
+                        <button class="chip-btn" onclick="sendQuickChat('Admission Process')">🎓 Admission</button>
+                        <button class="chip-btn" onclick="sendQuickChat('Fee Structure')">💰 Fees</button>
+                        <button class="chip-btn" onclick="sendQuickChat('Contact Info')">📞 Contact</button>
+                    </div>
+                    <div style="display: flex; gap: 0.5rem; width: 100%;">
+                        <input type="text" id="chatbotTextVal" class="chat-text-input" placeholder="Type a question..." onkeypress="handleChatKey(event)">
+                        <button class="chat-action-btn send-purple" onclick="submitUserChat()"><i class="fas fa-paper-plane"></i></button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 📍 GLOBAL OVERLAY 2: Search Locator Modal (Find Class/Lab) -->
+    <div class="spa-modal-backdrop" id="studentNavModal" onclick="closeOverlayOnBackdrop(event, 'locator')">
+        <div class="spa-modal-box">
+            <div class="modal-title-header green-grad">
+                <h3><i class="fas fa-location-dot" style="color: var(--success-color);"></i> Find Class / Laboratory</h3>
+                <button class="close-modal-btn" onclick="toggleModal('locator')"><i class="fas fa-times"></i></button>
+            </div>
+            
+            <div class="locator-search-bar">
+                <input type="text" id="locatorQueryInput" placeholder="Search classrooms or laboratories (e.g. CS Lab, MB-201)..." oninput="filterLocatorResults()">
+            </div>
+
+            <div class="locator-tab-toggles">
+                <button class="locator-tab-btn active" id="tab-locator-locations" onclick="toggleLocatorTab('locations')">Locations</button>
+                <button class="locator-tab-btn" id="tab-locator-classrooms" onclick="toggleLocatorTab('classrooms')">Classrooms</button>
+            </div>
+
+            <div class="locator-results-list" id="locatorResultsWrapper">
+                <!-- JS Populated -->
+            </div>
+        </div>
+    </div>
+
+    <!-- 📚 API and Config scripts -->
+    <script src="js/config.js"></script>
+    <script src="js/api.js"></script>
+
+    <!-- 🎮 Global Controller Logic -->
+    <script>
+        // Immersive locations configuration
+        const campusLocations = [
+            { id: 'library', name: 'Library', icon: 'fa-book', desc: 'Comprehensive study and reading environment.' },
+            { id: 'cs lab1', name: 'CS Laboratory', icon: 'fa-laptop-code', desc: 'Technologically equipped programming lab.' },
+            { id: 'main building', name: 'Main Campus Building', icon: 'fa-building', desc: 'Administrative and academic main center.' },
+            { id: 'garden', name: 'Campus Garden', icon: 'fa-tree', desc: 'Calm green area for student relaxation.' },
+            { id: 'ground', name: 'Athletic Ground', icon: 'fa-running', desc: 'Sports arena and physical training field.' },
+            { id: 'cafe', name: 'College Cafeteria', icon: 'fa-utensils', desc: 'Clean, healthy catering services.' },
+            { id: 'admin office', name: 'Administration Office', icon: 'fa-user-tie', desc: 'Official student administration inquiries.' },
+            { id: 'hod', name: 'HOD Office', icon: 'fa-user-graduate', desc: 'Department office guidance and counselors.' },
+            { id: 'student parking', name: 'Student Parking', icon: 'fa-parking', desc: 'Parking spots reserved for student vehicles.' },
+            { id: 'staff parking', name: 'Staff Parking', icon: 'fa-car', desc: 'Dedicated faculty parking lot.' }
+        ];
+
+        // Sample classrooms data
+        const classroomItems = [
+            { name: 'MB-201', location: 'main building', floor: 'Second Floor', type: 'Classroom' },
+            { name: 'MB-301', location: 'main building', floor: 'Third Floor', type: 'Classroom' },
+            { name: 'CS Laboratory 1', location: 'cs lab1', floor: 'First Floor', type: 'Laboratory' },
+            { name: 'Library Reading Room', location: 'library', floor: 'Ground Floor', type: 'Study Area' },
+            { name: 'Admin Office Desk', location: 'admin office', floor: 'Ground Floor', type: 'Office' },
+            { name: 'HOD Guidance Room', location: 'hod', floor: 'First Floor', type: 'Office' },
+            { name: 'Cafeteria Seating', location: 'cafe', floor: 'Ground Floor', type: 'Dining Hall' }
+        ];
+
+        let activeLocatorTab = 'locations';
+
+        // Initialize App
+        document.addEventListener('DOMContentLoaded', () => {
+            initializeLocationsMenu();
+            checkAuthStatus();
+            
+            // Restore active section or default to Home
+            const savedSection = sessionStorage.getItem('activeSPASection') || 'home';
+            switchSection(savedSection);
+        });
+
+        // Initialize Tour Location Buttons in sidebar list
+        function initializeLocationsMenu() {
+            const listContainer = document.getElementById('tourLocationList');
+            listContainer.innerHTML = '';
+            
+            campusLocations.forEach((loc, index) => {
+                const button = document.createElement('button');
+                button.className = `tour-loc-item-btn${index === 0 ? ' active' : ''}`;
+                button.id = `tour-loc-btn-${loc.id}`;
+                button.innerHTML = `<i class="fas ${loc.icon}"></i><span>${loc.name}</span>`;
+                button.onclick = () => loadTourLocation(loc.id);
+                listContainer.appendChild(button);
+            });
+        }
+
+        // SPA Navigation switchSection
+        function switchSection(sectionId) {
+            // Validate sectionId
+            const validSections = ['home', 'tour', 'student', 'admin'];
+            if (!validSections.includes(sectionId)) sectionId = 'home';
+
+            // Toggle active menu class
+            document.querySelectorAll('.menu-item-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            const activeMenuBtn = document.getElementById(`menu-${sectionId}`);
+            if (activeMenuBtn) activeMenuBtn.classList.add('active');
+
+            // Hide all panels, show target
+            document.querySelectorAll('.spa-section').forEach(sec => {
+                sec.classList.remove('active');
+            });
+            const targetSection = document.getElementById(`section-${sectionId}`);
+            if (targetSection) targetSection.classList.add('active');
+
+            // Set page title
+            const titles = {
+                'home': 'YM College Virtual Portal',
+                'tour': '360° Panoramic Campus Tour',
+                'student': 'Student Dashboard Hub',
+                'admin': 'Admin System Panel'
+            };
+            document.getElementById('currentSectionTitle').textContent = titles[sectionId];
+            
+            // Save tab state
+            sessionStorage.setItem('activeSPASection', sectionId);
+
+            // Lazy load virtual tour if entering Tour page
+            if (sectionId === 'tour') {
+                const iframe = document.getElementById('spaTourIframe');
+                if (!iframe.src || iframe.src === 'about:blank' || iframe.src === window.location.href) {
+                    loadTourLocation('library');
+                }
+            }
+
+            // Sync forms or dashboards on portal tabs
+            if (sectionId === 'student') {
+                const user = getUserData();
+                const token = getAuthToken();
+                if (token && user && user.role === 'user') {
+                    window.location.href = 'student-dashboard.html';
+                    return;
+                }
+                renderPortals();
+            } else if (sectionId === 'admin') {
+                const user = getUserData();
+                const token = getAuthToken();
+                if (token && user && user.role === 'admin') {
+                    window.location.href = 'admin/dashboard.html';
+                    return;
+                }
+                renderPortals();
+            }
+        }
+
+        // Load virtual tour iframe location
+        function loadTourLocation(locationId) {
+            const loc = campusLocations.find(l => l.id === locationId) || campusLocations[0];
+            
+            // Update selected buttons
+            document.querySelectorAll('.tour-loc-item-btn').forEach(btn => {
+                btn.classList.remove('active');
+            });
+            const activeBtn = document.getElementById(`tour-loc-btn-${loc.id}`);
+            if (activeBtn) activeBtn.classList.add('active');
+
+            // Update details overlay
+            document.getElementById('overlayLocName').textContent = loc.name;
+            document.getElementById('overlayLocDesc').textContent = loc.desc;
+
+            // Load iframe
+            const iframe = document.getElementById('spaTourIframe');
+            const targetUrl = `/marzipano/${loc.id}/app-files/index.html`;
+            if (iframe.src !== window.location.origin + targetUrl) {
+                iframe.src = targetUrl;
+            }
+
+            // Send analytical tracking request in background if logged in
+            if (isAuthenticated()) {
+                api.post('/api/analytics/track', {
+                    eventType: 'location_visit',
+                    details: { locationId: loc.id, page: 'spa_tour' }
+                }).catch(err => console.log('Analytics error:', err));
+            }
+        }
+
+        // Overlay modals toggles
+        function toggleModal(modalId) {
+            const actualId = modalId === 'chatbot' ? 'chatbotModal' : (modalId === 'locator' ? 'studentNavModal' : modalId);
+            const modal = document.getElementById(actualId);
+            if (modal) {
+                modal.classList.toggle('active');
+                if ((modalId === 'locator' || actualId === 'studentNavModal') && modal.classList.contains('active')) {
+                    filterLocatorResults();
+                }
+            }
+        }
+
+        function closeOverlayOnBackdrop(e, modalId) {
+            const modalBox = e.currentTarget.querySelector('.spa-modal-box');
+            if (e.target === e.currentTarget) {
+                toggleModal(modalId);
+            }
+        }
+
+        /* 🤖 AI Chatbot Logic */
+        const localChatbotAnswers = {
+            courses: "📚 **Academic Courses:**\n\n• **B.Sc. Computer Science**\n• **B.Sc. Physics/Chemistry**\n• **B.Com. Commerce**\n• **B.A. Arts**\n• **M.Sc. Computer Science**",
+            admission: "🎓 **Admissions:**\n\nAdmissions are merit-based. You can submit applications online directly through: http://49.248.145.37:98/",
+            fees: "💰 **Estimated Fees:**\n\n• **UG Science/CS:** ₹25,000 - ₹35,000 / year\n• **UG Arts/Comm:** ₹18,000 - ₹25,000 / year\n• **PG Programs:** ₹30,000 - ₹45,000 / year",
+            contact: "📞 **Contact Details:**\n\n• **Phone:** +91 20 1234 5678\n• **Email:** info@ymcollege.edu.in\n• **Address:** Erandwane, Pune, Maharashtra - 411038"
+        };
+
+        function sendQuickChat(query) {
+            addUserChatMessage(query);
+            respondChatbot(query);
+        }
+
+        function handleChatKey(e) {
+            if (e.key === 'Enter') {
+                submitUserChat();
+            }
+        }
+
+        function submitUserChat() {
+            const input = document.getElementById('chatbotTextVal');
+            const query = input.value.trim();
+            if (!query) return;
+
+            addUserChatMessage(query);
+            input.value = '';
+            respondChatbot(query);
+        }
+
+        function addUserChatMessage(msg) {
+            const container = document.getElementById('chatbotMsgBody');
+            const bubble = document.createElement('div');
+            bubble.className = 'chat-bubble user';
+            bubble.textContent = msg;
+            container.appendChild(bubble);
+            container.scrollTop = container.scrollHeight;
+        }
+
+        async function respondChatbot(query) {
+            const container = document.getElementById('chatbotMsgBody');
+            
+            // Add typing bubble placeholder
+            const typingBubble = document.createElement('div');
+            typingBubble.className = 'chat-bubble bot';
+            typingBubble.innerHTML = '<span style="opacity: 0.5;">SrIsh is typing...</span>';
+            container.appendChild(typingBubble);
+            container.scrollTop = container.scrollHeight;
+
+            let answer = "I'm happy to help. Let me know if you would like info regarding: \n\n• Courses & Programs\n• Admission Details\n• Fee Structure\n• Contact Details";
+            const lowerQuery = query.toLowerCase();
+
+            // Match local fallback responses
+            if (lowerQuery.includes('course') || lowerQuery.includes('program') || lowerQuery.includes('study')) {
+                answer = localChatbotAnswers.courses;
+            } else if (lowerQuery.includes('admission') || lowerQuery.includes('apply')) {
+                answer = localChatbotAnswers.admission;
+            } else if (lowerQuery.includes('fee') || lowerQuery.includes('cost')) {
+                answer = localChatbotAnswers.fees;
+            } else if (lowerQuery.includes('contact') || lowerQuery.includes('email') || lowerQuery.includes('phone')) {
+                answer = localChatbotAnswers.contact;
+            }
+
+            // Mock chatbot API logging in background if logged in
+            if (isAuthenticated()) {
+                api.post('/api/analytics/chatbot', { question: query, response: answer }).catch(err => console.log(err));
+            }
+
+            setTimeout(() => {
+                typingBubble.remove();
+                const reply = document.createElement('div');
+                reply.className = 'chat-bubble bot';
+                reply.innerHTML = answer.replace(/\n/g, '<br>');
+                container.appendChild(reply);
+                container.scrollTop = container.scrollHeight;
+            }, 750);
+        }
+
+        /* 📍 Locator Search Logic */
+        function toggleLocatorTab(tabType) {
+            activeLocatorTab = tabType;
+            document.getElementById('tab-locator-locations').classList.toggle('active', tabType === 'locations');
+            document.getElementById('tab-locator-classrooms').classList.toggle('active', tabType === 'classrooms');
+            filterLocatorResults();
+        }
+
+        function filterLocatorResults() {
+            const query = document.getElementById('locatorQueryInput').value.toLowerCase();
+            const wrapper = document.getElementById('locatorResultsWrapper');
+            wrapper.innerHTML = '';
+
+            if (activeLocatorTab === 'locations') {
+                const matches = campusLocations.filter(loc => loc.name.toLowerCase().includes(query) || loc.desc.toLowerCase().includes(query));
+                if (!matches.length) {
+                    wrapper.innerHTML = '<div style="text-align:center; padding:2rem; color:var(--text-muted);">No matching locations</div>';
+                    return;
+                }
+                matches.forEach(loc => {
+                    const div = document.createElement('div');
+                    div.className = 'locator-result-item';
+                    div.innerHTML = `<i class="fas ${loc.icon}"></i>
+                                     <div class="locator-result-info">
+                                         <h4>${loc.name}</h4>
+                                         <p>${loc.desc}</p>
+                                     </div>`;
+                    div.onclick = () => {
+                        loadTourLocation(loc.id);
+                        toggleModal('locator');
+                    };
+                    wrapper.appendChild(div);
+                });
+            } else {
+                const matches = classroomItems.filter(room => room.name.toLowerCase().includes(query) || room.floor.toLowerCase().includes(query));
+                if (!matches.length) {
+                    wrapper.innerHTML = '<div style="text-align:center; padding:2rem; color:var(--text-muted);">No classrooms found</div>';
+                    return;
+                }
+                matches.forEach(room => {
+                    const div = document.createElement('div');
+                    div.className = 'locator-result-item';
+                    div.innerHTML = `<i class="fas fa-door-open"></i>
+                                     <div class="locator-result-info">
+                                         <h4>${room.name}</h4>
+                                         <p>${room.type} • ${room.floor} (${room.location})</p>
+                                     </div>`;
+                    div.onclick = () => {
+                        loadTourLocation(room.location);
+                        toggleModal('locator');
+                    };
+                    wrapper.appendChild(div);
+                });
+            }
+        }
+
+        /* 👤 STUDENT PORTAL CONTROLS */
+        function toggleAuthTab(portal, mode) {
+            const isStudent = portal === 'student';
+            if (isStudent) {
+                document.getElementById('btn-student-login-tab').classList.toggle('active', mode === 'login');
+                document.getElementById('btn-student-register-tab').classList.toggle('active', mode === 'register');
+                document.getElementById('studentLoginFormPanel').classList.toggle('active', mode === 'login');
+                document.getElementById('studentRegisterFormPanel').classList.toggle('active', mode === 'register');
+            }
+        }
+
+        async function submitStudentLogin() {
+            const email = document.getElementById('studentLoginEmail').value.trim();
+            const password = document.getElementById('studentLoginPassword').value;
+
+            if (!email || !password) {
+                alert('Please enter your credentials');
+                return;
+            }
+
+            try {
+                const res = await api.login({ email, password });
+                if (res.success) {
+                    alert('Login successful! Welcome to the Student Portal.');
+                    window.location.href = 'student-dashboard.html';
+                }
+            } catch (err) {
+                alert('Login failed: ' + err.message);
+            }
+        }
+
+        async function submitStudentRegister() {
+            const name = document.getElementById('studentRegisterName').value.trim();
+            const email = document.getElementById('studentRegisterEmail').value.trim();
+            const password = document.getElementById('studentRegisterPassword').value;
+
+            if (!name || !email || !password) {
+                alert('Please fill out all registration fields');
+                return;
+            }
+
+            try {
+                const res = await api.register({ username: name, email, password, role: 'user' });
+                if (res.success) {
+                    alert('Account registered successfully! Welcome.');
+                    window.location.href = 'student-dashboard.html';
+                }
+            } catch (err) {
+                alert('Registration failed: ' + err.message);
+            }
+        }
+
+        /* 📊 ADMIN PORTAL CONTROLS */
+        async function submitAdminLogin() {
+            const email = document.getElementById('adminLoginEmail').value.trim();
+            const password = document.getElementById('adminLoginPassword').value;
+
+            if (!email || !password) {
+                alert('Please enter admin credentials');
+                return;
+            }
+
+            try {
+                const res = await api.login({ email, password });
+                if (res.success) {
+                    if (res.data.user.role !== 'admin') {
+                        alert('Unauthorized. This portal is restricted to admins only.');
+                        api.logout();
+                        return;
+                    }
+                    alert('Welcome Admin!');
+                    window.location.href = 'admin/dashboard.html';
+                }
+            } catch (err) {
+                alert('Admin verification failed: ' + err.message);
+            }
+        }
+
+        // Global check authentication status
+        function checkAuthStatus() {
+            const user = getUserData();
+            const token = getAuthToken();
+
+            if (token && user) {
+                document.getElementById('globalLogoutBtn').style.display = 'flex';
+                document.getElementById('userHeaderProfile').style.display = 'flex';
+                document.getElementById('userHeaderName').textContent = user.username || 'User';
+                document.getElementById('userAvatarLetter').textContent = (user.username || 'U').charAt(0).toUpperCase();
+            } else {
+                document.getElementById('globalLogoutBtn').style.display = 'none';
+                document.getElementById('userHeaderProfile').style.display = 'none';
+            }
+        }
+
+        function handleGlobalLogout() {
+            if (confirm('Are you sure you want to log out?')) {
+                api.logout()
+                    .catch(err => console.log('Logout API error:', err))
+                    .finally(() => {
+                        checkAuthStatus();
+                        switchSection('home');
+                        // Reset inputs
+                        document.getElementById('studentLoginEmail').value = '';
+                        document.getElementById('studentLoginPassword').value = '';
+                        document.getElementById('adminLoginEmail').value = '';
+                        document.getElementById('adminLoginPassword').value = '';
+                    });
+            }
+        }
+
+        // Synchronize Dashboards display elements based on auth
+        function renderPortals() {
+            const user = getUserData();
+            const token = getAuthToken();
+
+            // 1. Student Portal display
+            const isStudentLoggedIn = token && user && user.role === 'user';
+            document.getElementById('studentAuthCard').style.display = isStudentLoggedIn ? 'none' : 'block';
+            document.getElementById('studentDashboardFrame').style.display = isStudentLoggedIn ? 'flex' : 'none';
+            
+            if (isStudentLoggedIn) {
+                document.getElementById('studentWelcomeName').textContent = user.username;
+                loadStudentStats();
+            }
+
+            // 2. Admin Portal display
+            const isAdminLoggedIn = token && user && user.role === 'admin';
+            document.getElementById('adminAuthCard').style.display = isAdminLoggedIn ? 'none' : 'block';
+            document.getElementById('adminDashboardFrame').style.display = isAdminLoggedIn ? 'flex' : 'none';
+
+            if (isAdminLoggedIn) {
+                loadAdminDashboardData();
+            }
+        }
+
+        /* 📊 Student Stats Loader */
+        async function loadStudentStats() {
+            try {
+                // Fetch progress from API
+                const res = await api.get('/api/analytics/progress');
+                if (res.success && res.data) {
+                    const visitedCount = res.data.visitedLocations ? res.data.visitedLocations.length : 1;
+                    document.getElementById('studentCompletedTours').textContent = `${visitedCount} / 10`;
+                    document.getElementById('studentBookmarksCount').textContent = res.data.bookmarks ? res.data.bookmarks.length : 0;
+                }
+            } catch (err) {
+                console.log('Failed to fetch student progress, showing default:', err.message);
+            }
+        }
+
+        /* 📈 Admin Dashboard Stats Loader */
+        async function loadAdminDashboardData() {
+            try {
+                // Mock dates for stats
+                const startDate = new Date();
+                startDate.setDate(startDate.getDate() - 30);
+                const endDate = new Date();
+
+                const dashboardRes = await api.get('/api/analytics/dashboard', {
+                    startDate: startDate.toISOString(),
+                    endDate: endDate.toISOString()
+                });
+
+                if (dashboardRes.success && dashboardRes.data) {
+                    const stats = dashboardRes.data.stats;
+                    document.getElementById('adminTotalVisitors').textContent = stats.totalVisitors || 0;
+                    document.getElementById('adminChatbotQueries').textContent = stats.chatbotInteractions || 0;
+                }
+
+                // Load Appointments list
+                const appointmentsRes = await api.get('/api/appointments');
+                const tbody = document.getElementById('adminAppointmentsTableBody');
+                tbody.innerHTML = '';
+
+                if (appointmentsRes.success && appointmentsRes.data && appointmentsRes.data.length > 0) {
+                    // Update stats indicator
+                    const pending = appointmentsRes.data.filter(a => a.status === 'pending').length;
+                    document.getElementById('adminPendingAppointments').textContent = pending;
+
+                    appointmentsRes.data.forEach(apt => {
+                        const tr = document.createElement('tr');
+                        const formattedDate = new Date(apt.date).toLocaleDateString();
+                        const statusClass = apt.status === 'pending' ? 'status-pending' : 'status-confirmed';
+                        
+                        tr.innerHTML = `<td><strong>${apt.name}</strong></td>
+                                        <td>${apt.email}</td>
+                                        <td>${formattedDate}</td>
+                                        <td>${apt.time}</td>
+                                        <td>${apt.tourType || 'Standard'}</td>
+                                        <td><span class="status-badge ${statusClass}">${apt.status}</span></td>`;
+                        tbody.appendChild(tr);
+                    });
+                } else {
+                    tbody.innerHTML = '<tr><td colspan="6" style="text-align: center; color: var(--text-muted);">No appointments found in the system.</td></tr>';
+                }
+            } catch (err) {
+                console.log('Failed to load admin stats:', err);
+                document.getElementById('adminAppointmentsTableBody').innerHTML = `<tr><td colspan="6" style="text-align: center; color: #fca5a5;">Error fetching dashboard details: ${err.message}</td></tr>`;
+            }
+        }
+
+        function exportAnalyticsCSV() {
+            alert('Exporting system visitors logs as CSV format file...');
+            window.open('/api/analytics/export', '_blank');
+        }
+    </script>
+</body>
+</html>

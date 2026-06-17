@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="E-Cell Insights - Business Strategy, Growth, and Innovation from YM College Entrepreneurship Cell">
+    <title>E-Cell Insights | YM College</title>
+    <link rel="stylesheet" href="css/responsive-system.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .blogs-hero {
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            color: var(--text-inverse);
+            padding: var(--space-3xl) 0 var(--space-2xl);
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .blogs-hero::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.2);
+        }
+
+        .blogs-hero .container {
+            position: relative;
+            z-index: 1;
+        }
+
+        .blogs-hero h1 {
+            font-size: var(--font-size-4xl);
+            margin-bottom: var(--space-md);
+            font-weight: 700;
+        }
+
+        .blogs-hero p {
+            font-size: var(--font-size-xl);
+            opacity: 0.95;
+            margin-bottom: var(--space-lg);
+        }
+
+        .ecell-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: var(--space-sm);
+            background: rgba(255, 255, 255, 0.2);
+            padding: var(--space-sm) var(--space-lg);
+            border-radius: var(--border-radius-lg);
+            backdrop-filter: blur(10px);
+            margin-bottom: var(--space-lg);
+            font-weight: 600;
+        }
+
+        .blogs-section {
+            padding: var(--space-3xl) 0;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: var(--space-3xl);
+        }
+
+        .section-header h2 {
+            font-size: var(--font-size-3xl);
+            color: var(--text-primary);
+            margin-bottom: var(--space-md);
+        }
+
+        .section-header p {
+            font-size: var(--font-size-lg);
+            color: var(--text-secondary);
+        }
+
+        .blogs-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(350px, 1fr));
+            gap: var(--space-2xl);
+        }
+
+        .blog-card {
+            background: var(--bg-primary);
+            border-radius: var(--border-radius-lg);
+            overflow: hidden;
+            box-shadow: var(--shadow-md);
+            transition: all var(--transition-base);
+            border: 1px solid var(--border-color);
+        }
+
+        .blog-card:hover {
+            transform: translateY(-8px);
+            box-shadow: var(--shadow-xl);
+        }
+
+        .blog-image {
+            width: 100%;
+            height: 220px;
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-inverse);
+            font-size: 3rem;
+        }
+
+        .blog-content {
+            padding: var(--space-xl);
+        }
+
+        .blog-meta {
+            display: flex;
+            align-items: center;
+            gap: var(--space-lg);
+            margin-bottom: var(--space-md);
+            font-size: var(--font-size-sm);
+            color: var(--text-secondary);
+        }
+
+        .blog-meta span {
+            display: flex;
+            align-items: center;
+            gap: var(--space-xs);
+        }
+
+        .blog-tag {
+            display: inline-block;
+            background: var(--bg-tertiary);
+            color: var(--primary-color);
+            padding: var(--space-xs) var(--space-md);
+            border-radius: var(--border-radius-md);
+            font-size: var(--font-size-xs);
+            font-weight: 600;
+            margin-bottom: var(--space-md);
+        }
+
+        .blog-title {
+            font-size: var(--font-size-xl);
+            color: var(--text-primary);
+            margin-bottom: var(--space-md);
+            line-height: 1.4;
+            font-weight: 700;
+        }
+
+        .blog-excerpt {
+            color: var(--text-secondary);
+            line-height: 1.6;
+            margin-bottom: var(--space-lg);
+        }
+
+        .blog-footer {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-top: var(--space-md);
+            border-top: 1px solid var(--border-color);
+        }
+
+        .blog-author {
+            display: flex;
+            align-items: center;
+            gap: var(--space-sm);
+            font-size: var(--font-size-sm);
+            color: var(--text-secondary);
+        }
+
+        .blog-author i {
+            color: var(--primary-color);
+        }
+
+        .read-more-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: var(--space-sm);
+            color: var(--primary-color);
+            text-decoration: none;
+            font-weight: 600;
+            transition: gap var(--transition-base);
+        }
+
+        .read-more-btn:hover {
+            gap: var(--space-md);
+        }
+
+        @media (max-width: 768px) {
+            .blogs-hero h1 {
+                font-size: var(--font-size-2xl);
+            }
+
+            .blogs-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Language Switcher -->
+    <div class="language-switcher">
+        <button class="lang-btn active" data-lang="en">EN</button>
+        <button class="lang-btn" data-lang="hi">हिं</button>
+        <button class="lang-btn" data-lang="mr">मर</button>
+    </div>
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <i class="fas fa-graduation-cap"></i>
+                <div class="brand-text">
+                    <span class="college-name">YM College</span>
+                    <span class="tagline">Bharati Vidyapeeth</span>
+                </div>
+            </div>
+            <ul class="nav-menu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="about.html">About Us</a></li>
+                <li><a href="virtual-tour.html">360° Tour</a></li>
+                <li><a href="tours.html">Programs</a></li>
+                <li><a href="blogs-ecell.html" class="active">E-Cell Insights</a></li>
+                <li><a href="student.html">Student Voice</a></li>
+                <li><a href="auth.html"><i class="fas fa-sign-in-alt"></i> Login</a></li>
+            </ul>
+            <div class="hamburger">
+                <span></span>
+                <span></span>
+                <span></span>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="blogs-hero">
+        <div class="container">
+            <div class="ecell-badge">
+                <i class="fas fa-lightbulb"></i>
+                <span>E-Cell YM College</span>
+            </div>
+            <h1><i class="fas fa-blog"></i> Insights from E-Cell</h1>
+            <p>Business Strategy, Growth, and Innovation</p>
+            <p style="font-size: var(--font-size-base); opacity: 0.9;">
+                In collaboration with IIT Bombay & NEC Challenge
+            </p>
+        </div>
+    </section>
+
+    <!-- Blogs Section -->
+    <section class="blogs-section">
+        <div class="container">
+            <div class="section-header">
+                <h2>Featured Articles</h2>
+                <p>Explore our collection of insights on business strategy, growth, and entrepreneurship</p>
+            </div>
+
+            <div class="blogs-grid">
+                <!-- Blog 1: Business Strategy and Growth -->
+                <div class="blog-card animate-scale">
+                    <div class="blog-image">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <div class="blog-content">
+                        <span class="blog-tag">Business Strategy</span>
+                        <h3 class="blog-title">Business Strategy and Growth</h3>
+                        <div class="blog-meta">
+                            <span><i class="fas fa-clock"></i> 8 min read</span>
+                            <span><i class="fas fa-calendar"></i> Published on Medium</span>
+                        </div>
+                        <p class="blog-excerpt">
+                            Explore comprehensive strategies for business growth and development. Learn how successful companies scale their operations and achieve sustainable growth in competitive markets.
+                        </p>
+                        <div class="blog-footer">
+                            <div class="blog-author">
+                                <i class="fas fa-user-circle"></i>
+                                <span>Anish Dahal</span>
+                            </div>
+                            <a href="https://medium.com/@anishdahal" target="_blank" class="read-more-btn">
+                                Read on Medium <i class="fas fa-arrow-right"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Blog 2: Scaling Smart -->
+                <div class="blog-card animate-scale">
+                    <div class="blog-image">
+                        <i class="fas fa-rocket"></i>
+                    </div>
+                    <div class="blog-content">
+                        <span class="blog-tag">Startup Growth</span>
+                        <h3 class="blog-title">Scaling Smart: How Startups Grow</h3>
+                        <div class="blog-meta">
+                            <span><i class="fas fa-clock"></i> 6 min read</span>
+                            <span><i class="fas fa-calendar"></i> Published on Medium</span>
+                        </div>
+                        <p class="blog-excerpt">
+                            Discover effective strategies for sustainable startup growth. Learn from real-world examples of companies that scaled successfully while maintaining their core values and mission.
+                        </p>
+                        <div class="blog-footer">
+                            <div class="blog-author">
+                                <i class="fas fa-user-circle"></i>
+                                <span>Anish Dahal</span>
+                            </div>
+                            <a href="https://medium.com/@anishdahal" target="_blank" class="read-more-btn">
+                                Read on Medium <i class="fas fa-arrow-right"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Blog 3: Financial Strategies -->
+                <div class="blog-card animate-scale">
+                    <div class="blog-image">
+                        <i class="fas fa-coins"></i>
+                    </div>
+                    <div class="blog-content">
+                        <span class="blog-tag">Finance</span>
+                        <h3 class="blog-title">Financial Strategies on Sustainable Growth</h3>
+                        <div class="blog-meta">
+                            <span><i class="fas fa-clock"></i> 7 min read</span>
+                            <span><i class="fas fa-calendar"></i> Published on Medium</span>
+                        </div>
+                        <p class="blog-excerpt">
+                            Learn about financial planning and strategies that enable long-term sustainable growth. Understand how to manage resources effectively and make smart investment decisions.
+                        </p>
+                        <div class="blog-footer">
+                            <div class="blog-author">
+                                <i class="fas fa-user-circle"></i>
+                                <span>Anish Dahal</span>
+                            </div>
+                            <a href="https://medium.com/@anishdahal" target="_blank" class="read-more-btn">
+                                Read on Medium <i class="fas fa-arrow-right"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Blog 4: From Vision to Action -->
+                <div class="blog-card animate-scale">
+                    <div class="blog-image">
+                        <i class="fas fa-bullseye"></i>
+                    </div>
+                    <div class="blog-content">
+                        <span class="blog-tag">Strategy</span>
+                        <h3 class="blog-title">From Vision to Action: Making Strategy Work</h3>
+                        <div class="blog-meta">
+                            <span><i class="fas fa-clock"></i> 6 min read</span>
+                            <span><i class="fas fa-calendar"></i> Published on Medium</span>
+                        </div>
+                        <p class="blog-excerpt">
+                            Transform your vision into actionable business strategies. Learn practical frameworks and methodologies to bridge the gap between strategic planning and execution.
+                        </p>
+                        <div class="blog-footer">
+                            <div class="blog-author">
+                                <i class="fas fa-user-circle"></i>
+                                <span>Anish Dahal</span>
+                            </div>
+                            <a href="https://medium.com/@anishdahal" target="_blank" class="read-more-btn">
+                                Read on Medium <i class="fas fa-arrow-right"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Blog 5: Customer-Centric Growth -->
+                <div class="blog-card animate-scale">
+                    <div class="blog-image">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <div class="blog-content">
+                        <span class="blog-tag">Growth</span>
+                        <h3 class="blog-title">The Strength of Customer-Centric Growth</h3>
+                        <div class="blog-meta">
+                            <span><i class="fas fa-clock"></i> 5 min read</span>
+                            <span><i class="fas fa-calendar"></i> Published on Medium</span>
+                        </div>
+                        <p class="blog-excerpt">
+                            Discover how customer focus drives business success. Learn strategies to build customer-centric organizations that deliver exceptional value and achieve sustainable growth.
+                        </p>
+                        <div class="blog-footer">
+                            <div class="blog-author">
+                                <i class="fas fa-user-circle"></i>
+                                <span>Anish Dahal</span>
+                            </div>
+                            <a href="https://medium.com/@anishdahal" target="_blank" class="read-more-btn">
+                                Read on Medium <i class="fas fa-arrow-right"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- CTA Section -->
+            <div class="text-center" style="margin-top: var(--space-3xl);">
+                <h3 style="margin-bottom: var(--space-lg); color: var(--text-primary);">
+                    Want to contribute to E-Cell?
+                </h3>
+                <p style="margin-bottom: var(--space-xl); color: var(--text-secondary);">
+                    Join our entrepreneurship cell and share your insights with the community
+                </p>
+                <a href="https://medium.com/@anishdahal" target="_blank" class="btn btn-primary btn-lg">
+                    <i class="fab fa-medium"></i> Follow on Medium
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="row">
+                <div class="col-12 col-md-4">
+                    <h4>About E-Cell</h4>
+                    <p>YM College Entrepreneurship Cell - Fostering innovation and entrepreneurship in collaboration with IIT Bombay & NEC Challenge</p>
+                </div>
+                <div class="col-12 col-md-4">
+                    <h4>Quick Links</h4>
+                    <ul class="footer-links">
+                        <li><a href="index.html">Home</a></li>
+                        <li><a href="about.html">About Us</a></li>
+                        <li><a href="virtual-tour.html">360° Tour</a></li>
+                        <li><a href="blogs-ecell.html">E-Cell Insights</a></li>
+                    </ul>
+                </div>
+                <div class="col-12 col-md-4">
+                    <h4>Follow Us</h4>
+                    <div class="social-links">
+                        <a href="https://medium.com/@anishdahal" target="_blank"><i class="fab fa-medium"></i></a>
+                        <a href="#"><i class="fab fa-facebook"></i></a>
+                        <a href="#"><i class="fab fa-twitter"></i></a>
+                        <a href="#"><i class="fab fa-linkedin"></i></a>
+                    </div>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>&copy; 2024 YM College E-Cell. Developed by Passa Group as part of Field Project.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- AI Chatbot (SrIsh) -->
+    <button class="chatbot-toggle" id="chatbotToggle">
+        <i class="fas fa-robot"></i>
+    </button>
+
+    <div class="chatbot-modal" id="chatbotModal">
+        <div class="chatbot-header">
+            <h4><i class="fas fa-robot"></i> SrIsh - AI Assistant</h4>
+            <button class="chatbot-close" id="chatbotClose">
+                <i class="fas fa-times"></i>
+            </button>
+        </div>
+        <div class="chatbot-body" id="chatbotBody">
+            <div class="chatbot-message bot-message">
+                <p>Hello! I'm SrIsh. Would you like to know more about our E-Cell initiatives?</p>
+            </div>
+        </div>
+        <div class="chatbot-footer">
+            <input type="text" id="chatbotInput" placeholder="Ask me anything..." class="form-control">
+            <button id="chatbotSend" class="btn btn-primary">
+                <i class="fas fa-paper-plane"></i>
+            </button>
+            <button id="chatbotVoice" class="btn btn-secondary">
+                <i class="fas fa-microphone"></i>
+            </button>
+        </div>
+    </div>
+
+    <script src="js/config.js"></script>
+    <script src="js/i18n.js"></script>
+    <script src="js/auth-enhanced.js"></script>
+    <script src="js/chatbot.js"></script>
+</body>
+</html>

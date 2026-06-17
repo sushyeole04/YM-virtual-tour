@@ -1,0 +1,515 @@
+/**
+ * Device Toggle Styles
+ * YM College Virtual Tour
+ */
+
+/* Device Toggle - Single Button with Dropdown */
+.device-toggle-container {
+    position: fixed;
+    top: 50%;
+    right: 20px;
+    transform: translateY(-50%);
+    z-index: 10000 !important;
+}
+
+/* Keep device toggle visible in mobile mode */
+body.mobile-mode .device-toggle-container {
+    position: fixed !important;
+    z-index: 10000 !important;
+    right: 20px !important;
+    top: 50% !important;
+    transform: translateY(-50%) !important;
+}
+
+.device-menu-btn {
+    width: 40px;
+    height: 40px;
+    border-radius: 50%;
+    border: 2px solid #e0e0e0;
+    background: white;
+    color: #667eea;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: all 0.3s;
+    font-size: 1.1rem;
+    box-shadow: 0 3px 15px rgba(0,0,0,0.15);
+}
+
+.device-menu-btn:hover {
+    background: #f5f7fa;
+    transform: scale(1.05);
+}
+
+/* Device Dropdown Menu */
+.device-dropdown {
+    position: absolute;
+    top: 0;
+    right: 50px;
+    background: white;
+    border-radius: 12px;
+    box-shadow: 0 5px 25px rgba(0,0,0,0.2);
+    padding: 0.5rem;
+    min-width: 150px;
+    opacity: 0;
+    visibility: hidden;
+    transform: translateX(10px);
+    transition: all 0.3s;
+    z-index: 10001;
+}
+
+.device-dropdown.show {
+    opacity: 1;
+    visibility: visible;
+    transform: translateX(0);
+}
+
+/* Keep dropdown visible in mobile mode */
+body.mobile-mode .device-dropdown {
+    position: absolute !important;
+    z-index: 10001 !important;
+}
+
+.device-option {
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    padding: 0.8rem 1rem;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.3s;
+    color: #333;
+    font-size: 0.9rem;
+}
+
+.device-option:hover {
+    background: #f5f7fa;
+}
+
+.device-option.active {
+    background: linear-gradient(135deg, #667eea, #764ba2);
+    color: white;
+}
+
+.device-option i {
+    font-size: 1.1rem;
+    width: 20px;
+}
+
+.device-option span {
+    flex: 1;
+}
+
+/* Dark theme for device toggle */
+body.dark-theme .device-menu-btn {
+    background: #2d2d2d;
+    border-color: #555;
+    color: #667eea;
+}
+
+body.dark-theme .device-dropdown {
+    background: #2d2d2d;
+    border: 1px solid #404040;
+}
+
+body.dark-theme .device-option {
+    color: #e0e0e0;
+}
+
+body.dark-theme .device-option:hover {
+    background: #404040;
+}
+
+/* Device Notification */
+.device-notification {
+    position: fixed;
+    top: 20px;
+    left: 50%;
+    transform: translateX(-50%) translateY(-100px);
+    background: white;
+    padding: 1rem 1.5rem;
+    border-radius: 8px;
+    box-shadow: 0 5px 20px rgba(0,0,0,0.2);
+    display: flex;
+    align-items: center;
+    gap: 0.8rem;
+    z-index: 10001;
+    transition: transform 0.3s ease;
+}
+
+.device-notification.show {
+    transform: translateX(-50%) translateY(0);
+}
+
+.device-notification i {
+    color: #667eea;
+    font-size: 1.3rem;
+}
+
+.device-notification span {
+    color: #333;
+    font-weight: 600;
+}
+
+/* Mobile Mode Styles */
+body.mobile-mode {
+    background: #2c3e50;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+}
+
+/* Mobile Phone Frame */
+body.mobile-mode::before {
+    content: '';
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 424px;
+    height: 662px;
+    border: 10px solid #1a1a1a;
+    border-radius: 30px;
+    pointer-events: none;
+    z-index: 9999;
+    box-shadow: 0 20px 60px rgba(0,0,0,0.5), inset 0 0 10px rgba(0,0,0,0.3);
+}
+
+/* Mobile Container with Scaling - Acts as containing block for chatbot */
+body.mobile-mode .mobile-container {
+    position: fixed !important;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0.3);
+    transform-origin: center center;
+    width: 1920px;
+    height: 2140px;
+    background: white;
+    overflow-y: auto;
+    overflow-x: hidden;
+    z-index: 9998;
+    border-radius: 20px;
+}
+
+/* Wrapper for all content */
+body.mobile-mode > *:not(.device-toggle-btn):not(.device-notification):not(.mobile-container) {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%) scale(0.3);
+    transform-origin: center center;
+    width: 1920px;
+    overflow: hidden;
+}
+
+/* Desktop Mode Styles */
+body.desktop-mode {
+    background: #ffffff;
+}
+
+body.desktop-mode .mobile-container {
+    max-width: 100%;
+    box-shadow: none;
+}
+
+/* Mobile container scrolling */
+body.mobile-mode .mobile-container {
+    overflow-y: auto;
+    overflow-x: hidden;
+}
+
+/* Hide scrollbar but keep functionality */
+body.mobile-mode .mobile-container::-webkit-scrollbar {
+    width: 8px;
+}
+
+body.mobile-mode .mobile-container::-webkit-scrollbar-track {
+    background: #f1f1f1;
+}
+
+body.mobile-mode .mobile-container::-webkit-scrollbar-thumb {
+    background: #888;
+    border-radius: 4px;
+}
+
+body.mobile-mode .mobile-container::-webkit-scrollbar-thumb:hover {
+    background: #555;
+}
+
+/* Fix navbar container in mobile mode */
+body.mobile-mode .mobile-container .navbar {
+    width: 100% !important;
+    padding: 0.5rem 0 !important;
+}
+
+body.mobile-mode .mobile-container .navbar .container {
+    width: 100% !important;
+    max-width: 100% !important;
+    padding: 0 0.8rem !important;
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    justify-content: center !important;
+    align-items: center !important;
+    gap: 0.3rem !important;
+    position: relative !important;
+}
+
+/* Hamburger - LEFT */
+body.mobile-mode .mobile-container .mobile-menu-toggle {
+    order: 1 !important;
+    position: absolute !important;
+    left: 0.5rem !important;
+}
+
+/* Navbar brand - CENTER LEFT */
+body.mobile-mode .mobile-container .nav-brand {
+    font-size: 0.75rem !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+    max-width: 150px !important;
+    order: 2 !important;
+    flex-shrink: 0 !important;
+    margin-right: 0.3rem !important;
+}
+
+body.mobile-mode .mobile-container .nav-brand i {
+    font-size: 0.9rem !important;
+}
+
+body.mobile-mode .mobile-container .college-name {
+    font-size: 0.7rem !important;
+    display: inline-block !important;
+    max-width: 120px !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+}
+
+/* Search bar - RIGHT next to brand, compact */
+body.mobile-mode .mobile-container .navbar-search {
+    order: 3 !important;
+    max-width: 140px !important;
+    margin: 0 !important;
+    flex: 1 !important;
+}
+
+body.mobile-mode .mobile-container .search-box-nav {
+    padding: 0.3rem 0.5rem !important;
+    font-size: 0.75rem !important;
+}
+
+body.mobile-mode .mobile-container .search-input-nav {
+    font-size: 0.75rem !important;
+    padding: 0.2rem !important;
+    width: 100% !important;
+}
+
+body.mobile-mode .mobile-container .search-icon {
+    font-size: 0.8rem !important;
+}
+
+/* Hide nav menu items */
+body.mobile-mode .mobile-container .nav-content {
+    display: none !important;
+}
+
+/* Hamburger menu styling */
+body.mobile-mode .mobile-container .mobile-menu-toggle {
+    display: flex !important;
+    cursor: pointer !important;
+    z-index: 1001 !important;
+    width: 35px !important;
+    height: 35px !important;
+    flex-shrink: 0 !important;
+    align-items: center !important;
+    justify-content: center !important;
+    background: transparent !important;
+    border: none !important;
+    font-size: 1.2rem !important;
+}
+
+/* When hamburger is clicked - show menu */
+body.mobile-mode .mobile-container .nav-content.active {
+    display: flex !important;
+    flex-direction: column !important;
+    position: absolute !important;
+    top: 100% !important;
+    left: 0 !important;
+    right: 0 !important;
+    width: 100% !important;
+    background: white !important;
+    padding: 1rem !important;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.2) !important;
+    z-index: 1000 !important;
+}
+
+/* Make sure title fits */
+body.mobile-mode .mobile-container h1,
+body.mobile-mode .mobile-container h2,
+body.mobile-mode .mobile-container .title {
+    font-size: 1.5rem !important;
+    word-wrap: break-word !important;
+}
+
+/* Fix chatbot position in mobile mode - INSIDE black frame */
+body.mobile-mode .mobile-container .chatbot,
+body.mobile-mode .mobile-container .chat-widget,
+body.mobile-mode .mobile-container #chatbot,
+body.mobile-mode .mobile-container [class*="chat"]:not(.device-toggle-btn),
+body.mobile-mode .mobile-container .floating-chat,
+body.mobile-mode .mobile-container .chatbot-toggle {
+    position: fixed !important;
+    right: calc(50% - 182px) !important;
+    bottom: calc(50% - 301px) !important;
+    max-width: 18px !important;
+    width: 18px !important;
+    height: 18px !important;
+    z-index: 10000 !important;
+    transform: none !important;
+}
+
+/* Chatbot button - bottom-right inside black frame */
+body.mobile-mode .mobile-container .chatbot-button,
+body.mobile-mode .mobile-container .chat-button,
+body.mobile-mode .mobile-container #chatbot-button,
+body.mobile-mode .mobile-container .chatbot-toggle {
+    position: fixed !important;
+    right: calc(50% - 182px) !important;
+    bottom: calc(50% - 301px) !important;
+    width: 18px !important;
+    height: 18px !important;
+    z-index: 10000 !important;
+    border-radius: 50% !important;
+    transform: none !important;
+}
+
+/* Chatbot window when open */
+body.mobile-mode .mobile-container .chatbot-container,
+body.mobile-mode .mobile-container .chat-container,
+body.mobile-mode .mobile-container .chatbot-window {
+    position: fixed !important;
+    max-width: 90px !important;
+    width: 90px !important;
+    max-height: 120px !important;
+    right: calc(50% - 182px) !important;
+    bottom: calc(50% - 280px) !important;
+    z-index: 10000 !important;
+    transform: none !important;
+}
+
+/* Hide toggle on very small screens */
+@media (max-width: 480px) {
+    .device-toggle-btn {
+        bottom: 10px;
+        right: 10px;
+        padding: 0.8rem;
+    }
+
+    .mode-btn {
+        padding: 0.6rem 0.8rem;
+    }
+
+    .mode-btn span {
+        font-size: 0.75rem;
+    }
+
+    .mode-btn i {
+        font-size: 1.2rem;
+    }
+}
+
+/* Minimize button */
+.toggle-minimize {
+    position: absolute;
+    top: 5px;
+    right: 5px;
+    background: none;
+    border: none;
+    color: #999;
+    cursor: pointer;
+    font-size: 0.9rem;
+    padding: 0.3rem;
+}
+
+.toggle-minimize:hover {
+    color: #667eea;
+}
+
+/* Minimized state */
+.device-toggle-btn.minimized {
+    width: 60px;
+    height: 60px;
+    border-radius: 50%;
+    padding: 0;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.device-toggle-btn.minimized .toggle-container,
+.device-toggle-btn.minimized .toggle-info {
+    display: none;
+}
+
+.device-toggle-btn.minimized::before {
+    content: '\f3cd';
+    font-family: 'Font Awesome 6 Free';
+    font-weight: 900;
+    font-size: 1.5rem;
+    color: #667eea;
+}
+
+/* Keyboard shortcut hint */
+.keyboard-hint {
+    position: fixed;
+    bottom: 100px;
+    right: 20px;
+    background: rgba(0,0,0,0.8);
+    color: white;
+    padding: 0.5rem 1rem;
+    border-radius: 6px;
+    font-size: 0.85rem;
+    z-index: 9998;
+    opacity: 0;
+    transition: opacity 0.3s;
+}
+
+.keyboard-hint.show {
+    opacity: 1;
+}
+
+.keyboard-hint kbd {
+    background: #333;
+    padding: 0.2rem 0.5rem;
+    border-radius: 4px;
+    font-family: monospace;
+    margin: 0 0.2rem;
+}
+
+/* Animation */
+@keyframes slideIn {
+    from {
+        transform: translateX(200px);
+        opacity: 0;
+    }
+    to {
+        transform: translateX(0);
+        opacity: 1;
+    }
+}
+
+.device-toggle-btn {
+    animation: slideIn 0.5s ease;
+}
+
+/* Print styles */
+@media print {
+    .device-toggle-btn,
+    .device-notification,
+    .keyboard-hint {
+        display: none !important;
+    }
+}

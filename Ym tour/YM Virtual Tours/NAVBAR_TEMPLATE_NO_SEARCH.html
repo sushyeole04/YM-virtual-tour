@@ -1,0 +1,137 @@
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <i class="fas fa-graduation-cap"></i>
+                <span class="college-name">YM College Virtual Tour</span>
+            </div>
+            
+            <!-- Mobile Menu Toggle -->
+            <button class="mobile-menu-toggle" id="mobileMenuToggle" aria-label="Toggle menu" aria-expanded="false">
+                <i class="fas fa-bars"></i>
+            </button>
+            
+            <div class="nav-content">
+                <ul class="nav-menu" id="navMenu">
+                    <li><a href="index.html"><i class="fas fa-home"></i> <span>Home</span></a></li>
+                    <li><a href="about.html"><i class="fas fa-info-circle"></i> <span>About Us</span></a></li>
+                    <li class="dropdown">
+                        <a href="#" class="dropdown-toggle" id="programsToggle"><i class="fas fa-graduation-cap"></i> <span>Programs</span> <i class="fas fa-chevron-down"></i></a>
+                    </li>
+                    <li><a href="blogs.html"><i class="fas fa-blog"></i> <span>Blogs</span></a></li>
+                    <li><a href="student.html"><i class="fas fa-users"></i> <span>Student Voice</span></a></li>
+                    <li class="nav-cta"><a href="auth.html" class="btn btn-primary"><i class="fas fa-sign-in-alt"></i> <span>Login</span></a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Programs Modal -->
+    <div class="programs-modal" id="programsModal">
+        <div class="modal-overlay" id="modalOverlay"></div>
+        <div class="modal-content">
+            <button class="modal-close" id="modalClose">
+                <i class="fas fa-times"></i>
+            </button>
+            <h2 class="modal-title">Our Programs</h2>
+            <p class="modal-subtitle">Explore our diverse range of academic programs</p>
+            
+            <div class="programs-grid">
+                <!-- Computer Science -->
+                <div class="program-card" data-dept="computer-science">
+                    <div class="program-icon">
+                        <i class="fas fa-laptop-code"></i>
+                    </div>
+                    <h3>Computer Science</h3>
+                    <p>B.Sc. in Computer Science</p>
+                    <div class="program-stats">
+                        <span><i class="fas fa-users"></i> 120 Students</span>
+                        <span><i class="fas fa-chalkboard-teacher"></i> 8 Faculty</span>
+                    </div>
+                    <button class="btn-view-details" onclick="viewDepartment('computer-science')">
+                        View Details <i class="fas fa-arrow-right"></i>
+                    </button>
+                </div>
+
+                <!-- Physics -->
+                <div class="program-card" data-dept="physics">
+                    <div class="program-icon">
+                        <i class="fas fa-atom"></i>
+                    </div>
+                    <h3>Physics</h3>
+                    <p>B.Sc. in Physics</p>
+                    <div class="program-stats">
+                        <span><i class="fas fa-users"></i> 85 Students</span>
+                        <span><i class="fas fa-chalkboard-teacher"></i> 6 Faculty</span>
+                    </div>
+                    <button class="btn-view-details" onclick="viewDepartment('physics')">
+                        View Details <i class="fas fa-arrow-right"></i>
+                    </button>
+                </div>
+
+                <!-- Chemistry -->
+                <div class="program-card" data-dept="chemistry">
+                    <div class="program-icon">
+                        <i class="fas fa-flask"></i>
+                    </div>
+                    <h3>Chemistry</h3>
+                    <p>B.Sc. in Chemistry</p>
+                    <div class="program-stats">
+                        <span><i class="fas fa-users"></i> 95 Students</span>
+                        <span><i class="fas fa-chalkboard-teacher"></i> 7 Faculty</span>
+                    </div>
+                    <button class="btn-view-details" onclick="viewDepartment('chemistry')">
+                        View Details <i class="fas fa-arrow-right"></i>
+                    </button>
+                </div>
+
+                <!-- Microbiology -->
+                <div class="program-card" data-dept="microbiology">
+                    <div class="program-icon">
+                        <i class="fas fa-microscope"></i>
+                    </div>
+                    <h3>Microbiology</h3>
+                    <p>B.Sc. in Microbiology</p>
+                    <div class="program-stats">
+                        <span><i class="fas fa-users"></i> 70 Students</span>
+                        <span><i class="fas fa-chalkboard-teacher"></i> 5 Faculty</span>
+                    </div>
+                    <button class="btn-view-details" onclick="viewDepartment('microbiology')">
+                        View Details <i class="fas fa-arrow-right"></i>
+                    </button>
+                </div>
+
+                <!-- Arts -->
+                <div class="program-card" data-dept="arts">
+                    <div class="program-icon">
+                        <i class="fas fa-palette"></i>
+                    </div>
+                    <h3>Arts</h3>
+                    <p>B.A. in Arts & Humanities</p>
+                    <div class="program-stats">
+                        <span><i class="fas fa-users"></i> 150 Students</span>
+                        <span><i class="fas fa-chalkboard-teacher"></i> 10 Faculty</span>
+                    </div>
+                    <button class="btn-view-details" onclick="viewDepartment('arts')">
+                        View Details <i class="fas fa-arrow-right"></i>
+                    </button>
+                </div>
+
+                <!-- Commerce -->
+                <div class="program-card" data-dept="commerce">
+                    <div class="program-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3>Commerce</h3>
+                    <p>B.Com. in Commerce</p>
+                    <div class="program-stats">
+                        <span><i class="fas fa-users"></i> 200 Students</span>
+                        <span><i class="fas fa-chalkboard-teacher"></i> 12 Faculty</span>
+                    </div>
+                    <button class="btn-view-details" onclick="viewDepartment('commerce')">
+                        View Details <i class="fas fa-arrow-right"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>

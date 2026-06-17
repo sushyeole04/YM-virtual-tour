@@ -1,0 +1,1695 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Discover YM College - NAAC A++ Accredited, established 1978. Students from 29 states & 32 countries. Excellence in education, sports, NSS, and innovation. Bharati Vidyapeeth (Deemed University), Pune.">
+    <meta name="keywords" content="YM College, Yashwantrao Mohite College, NAAC A++, Bharati Vidyapeeth, Pune College, International Students, NSS Awards, Sports Excellence, Innovation">
+    <title>About YM College | NAAC A++ | 29 States & 32 Countries | Pune</title>
+    <link rel="stylesheet" href="css/responsive-system.css">
+    <link rel="stylesheet" href="css/style.css">
+    <link rel="stylesheet" href="css/navbar.css">
+    <link rel="stylesheet" href="css/about.css">
+    <link rel="stylesheet" href="css/index-modern-v2.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+    <!-- Theme System -->
+    <link rel="stylesheet" href="css/theme-modes.css">
+    <link rel="stylesheet" href="css/device-toggle.css">
+    
+    <!-- Custom Styles for New Sections -->
+    <style>
+        /* Smooth Scroll Behavior */
+        html {
+            scroll-behavior: smooth;
+        }
+        
+        /* Quick Navigation Bar */
+        .quick-nav-bar {
+            background: white;
+            border-bottom: 2px solid var(--border-color);
+            position: sticky;
+            top: 70px;
+            z-index: 99;
+            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        }
+        
+        .quick-nav-items {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 0.5rem;
+            padding: 0.8rem 0;
+            flex-wrap: wrap;
+        }
+        
+        .quick-nav-link {
+            padding: 0.6rem 1.2rem;
+            border-radius: 25px;
+            background: var(--bg-secondary);
+            color: var(--text-primary);
+            text-decoration: none;
+            font-size: 0.9rem;
+            font-weight: 600;
+            transition: all 0.3s ease;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .quick-nav-link:hover {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            transform: translateY(-2px);
+            box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+        }
+        
+        .quick-nav-link i {
+            font-size: 0.85rem;
+        }
+        
+        @media (max-width: 768px) {
+            .quick-nav-bar {
+                top: 60px;
+            }
+            
+            .quick-nav-items {
+                gap: 0.3rem;
+                padding: 0.5rem 0;
+            }
+            
+            .quick-nav-link {
+                padding: 0.5rem 0.8rem;
+                font-size: 0.8rem;
+            }
+            
+            .quick-nav-link span {
+                display: none;
+            }
+            
+            .quick-nav-link i {
+                font-size: 1rem;
+            }
+        }
+        
+        /* Modern Section Headers */
+        .section-header-modern {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+        
+        .section-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 0.5rem 1.5rem;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            margin-bottom: 1rem;
+            animation: fadeInDown 0.6s ease-out;
+        }
+        
+        .section-title-modern {
+            font-size: 2.5rem;
+            font-weight: 800;
+            color: var(--text-primary);
+            margin-bottom: 1rem;
+            animation: fadeInUp 0.8s ease-out;
+        }
+        
+        .highlight-text {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        
+        .section-subtitle {
+            font-size: 1.2rem;
+            color: var(--text-secondary);
+            animation: fadeInUp 1s ease-out;
+        }
+        
+        /* Integration Section */
+        .integration-section {
+            padding: 6rem 0;
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .integration-section::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            right: -20%;
+            width: 500px;
+            height: 500px;
+            background: radial-gradient(circle, rgba(102, 126, 234, 0.1) 0%, transparent 70%);
+            border-radius: 50%;
+            animation: float 8s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            50% { transform: translate(-30px, -30px) rotate(180deg); }
+        }
+        
+        .integration-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(450px, 1fr));
+            gap: 3rem;
+            margin-top: 3rem;
+        }
+        
+        .integration-card {
+            background: white;
+            border-radius: 16px;
+            padding: 2rem;
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.1);
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s ease;
+        }
+        
+        .card-animate {
+            animation: slideInUp 0.8s ease-out forwards;
+            opacity: 0;
+        }
+        
+        @keyframes slideInUp {
+            from {
+                opacity: 0;
+                transform: translateY(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        .integration-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 30px 80px rgba(102, 126, 234, 0.2);
+        }
+        
+        .card-icon-wrapper {
+            position: relative;
+            margin-bottom: 2rem;
+        }
+        
+        .icon-circle {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            color: white;
+            position: relative;
+            z-index: 2;
+            animation: continuousBounce 3s ease-in-out infinite;
+        }
+        
+        @keyframes continuousBounce {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            25% { transform: translateY(-10px) rotate(-5deg); }
+            50% { transform: translateY(-15px) rotate(0deg); }
+            75% { transform: translateY(-10px) rotate(5deg); }
+        }
+        
+        .national-color {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        }
+        
+        .international-color {
+            background: linear-gradient(135deg, #4facfe 0%, #00f2fe 100%);
+        }
+        
+        .icon-pulse {
+            position: absolute;
+            width: 90px;
+            height: 90px;
+            border-radius: 50%;
+            background: inherit;
+            opacity: 0.3;
+            top: -10px;
+            left: -10px;
+            animation: pulse 2s ease-out infinite;
+        }
+        
+        @keyframes pulse {
+            0% {
+                transform: scale(1);
+                opacity: 0.5;
+            }
+            100% {
+                transform: scale(1.3);
+                opacity: 0;
+            }
+        }
+        
+        .number-display {
+            font-size: 3.5rem;
+            font-weight: 800;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            margin-bottom: 0.8rem;
+            animation: numberPulse 2s ease-in-out infinite;
+        }
+        
+        @keyframes numberPulse {
+            0%, 100% {
+                transform: scale(1);
+                opacity: 1;
+            }
+            50% {
+                transform: scale(1.1);
+                opacity: 0.8;
+            }
+        }
+        
+        .card-label {
+            font-size: 1.1rem;
+            font-weight: 700;
+            color: var(--text-primary);
+            margin-bottom: 0.8rem;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+        }
+        
+        .card-description {
+            color: var(--text-secondary);
+            line-height: 1.7;
+            font-size: 0.95rem;
+        }
+        
+        .card-decoration {
+            position: absolute;
+            bottom: -30px;
+            right: -30px;
+            font-size: 10rem;
+            color: rgba(102, 126, 234, 0.05);
+            transform: rotate(-15deg);
+        }
+        
+        /* Activities Section */
+        .activities-section {
+            padding: 6rem 0;
+            background: white;
+        }
+        
+        .activities-showcase {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+        
+        .activity-card {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            border-radius: 16px;
+            padding: 1.8rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+            transition: all 0.4s ease;
+            animation: fadeInScale 0.8s ease-out forwards;
+            opacity: 0;
+        }
+        
+        @keyframes fadeInScale {
+            from {
+                opacity: 0;
+                transform: scale(0.9);
+            }
+            to {
+                opacity: 1;
+                transform: scale(1);
+            }
+        }
+        
+        .activity-card:hover {
+            transform: translateY(-10px) scale(1.02);
+            box-shadow: 0 20px 40px rgba(102, 126, 234, 0.2);
+        }
+        
+        .activity-icon {
+            width: 65px;
+            height: 65px;
+            margin: 0 auto 1.2rem;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            color: white;
+            animation: iconFloat 3s ease-in-out infinite;
+        }
+        
+        @keyframes iconFloat {
+            0%, 100% { transform: translateY(0) scale(1); }
+            50% { transform: translateY(-8px) scale(1.05); }
+        }
+        
+        .activity-card:hover .activity-icon {
+            animation: iconSpin 0.6s ease-in-out;
+        }
+        
+        @keyframes iconSpin {
+            from { transform: rotateY(0deg); }
+            to { transform: rotateY(360deg); }
+        }
+        
+        .activity-card h4 {
+            font-size: 1.3rem;
+            color: var(--text-primary);
+            margin-bottom: 1rem;
+            font-weight: 700;
+            min-height: 60px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        
+        .activity-card p {
+            color: var(--text-secondary);
+            line-height: 1.6;
+            margin-bottom: 1.5rem;
+            font-size: 0.95rem;
+            min-height: 80px;
+        }
+        
+        .activity-badge {
+            display: inline-block;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 0.4rem 1rem;
+            border-radius: 20px;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+        
+        /* Awards Section */
+        .awards-section {
+            padding: 6rem 0;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .awards-section::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320"><path fill="rgba(255,255,255,0.05)" d="M0,96L48,112C96,128,192,160,288,160C384,160,480,128,576,122.7C672,117,768,139,864,138.7C960,139,1056,117,1152,106.7C1248,96,1344,96,1392,96L1440,96L1440,320L1392,320C1344,320,1248,320,1152,320C1056,320,960,320,864,320C768,320,672,320,576,320C480,320,384,320,288,320C192,320,96,320,48,320L0,320Z"></path></svg>') no-repeat bottom;
+            background-size: cover;
+        }
+        
+        .awards-section .section-header-modern * {
+            color: white;
+        }
+        
+        .awards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(500px, 1fr));
+            gap: 3rem;
+            margin-top: 3rem;
+        }
+        
+        .award-category {
+            background: white;
+            border-radius: 20px;
+            padding: 2.5rem;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+            animation: slideInLeft 0.8s ease-out;
+        }
+        
+        @keyframes slideInLeft {
+            from {
+                opacity: 0;
+                transform: translateX(-50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
+        
+        .category-header {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            margin-bottom: 2rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 2px solid var(--border-color);
+        }
+        
+        .category-icon {
+            width: 70px;
+            height: 70px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 2rem;
+            color: white;
+            animation: categoryIconSpin 4s linear infinite;
+        }
+        
+        @keyframes categoryIconSpin {
+            0%, 100% { transform: rotate(0deg) scale(1); }
+            25% { transform: rotate(90deg) scale(1.05); }
+            50% { transform: rotate(180deg) scale(1); }
+            75% { transform: rotate(270deg) scale(1.05); }
+        }
+        
+        .nss-color {
+            background: linear-gradient(135deg, #f093fb 0%, #f5576c 100%);
+        }
+        
+        .sports-color {
+            background: linear-gradient(135deg, #fa709a 0%, #fee140 100%);
+        }
+        
+        .category-header h3 {
+            font-size: 1.8rem;
+            color: var(--text-primary);
+            font-weight: 700;
+        }
+        
+        .awards-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+        
+        .award-item {
+            display: flex;
+            align-items: center;
+            gap: 1.5rem;
+            padding: 1.5rem;
+            background: var(--bg-secondary);
+            border-radius: 15px;
+            transition: all 0.3s ease;
+        }
+        
+        .award-item:hover {
+            transform: translateX(10px);
+            box-shadow: 0 10px 30px rgba(102, 126, 234, 0.15);
+        }
+        
+        .highlight-award {
+            background: linear-gradient(135deg, #fff5e6 0%, #ffe6cc 100%);
+            border: 2px solid #f39c12;
+        }
+        
+        .award-icon {
+            width: 50px;
+            height: 50px;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+            flex-shrink: 0;
+        }
+        
+        .award-details {
+            flex: 1;
+        }
+        
+        .award-details h4 {
+            font-size: 1.1rem;
+            color: var(--text-primary);
+            margin-bottom: 0.3rem;
+            font-weight: 600;
+        }
+        
+        .award-details p {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+        
+        .award-count {
+            font-size: 2rem;
+            font-weight: 800;
+            color: var(--primary-color);
+            background: white;
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            animation: countGlow 2s ease-in-out infinite;
+        }
+        
+        @keyframes countGlow {
+            0%, 100% {
+                box-shadow: 0 4px 15px rgba(102, 126, 234, 0.3);
+                transform: scale(1);
+            }
+            50% {
+                box-shadow: 0 8px 30px rgba(102, 126, 234, 0.6);
+                transform: scale(1.05);
+            }
+        }
+        
+        .award-badge-special {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-weight: 600;
+            font-size: 0.9rem;
+        }
+        
+        /* Facilities Section */
+        .facilities-section {
+            padding: 6rem 0;
+            background: white;
+        }
+        
+        .facilities-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+        
+        .facility-card {
+            background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+            border-radius: 16px;
+            padding: 1.5rem;
+            text-align: center;
+            transition: all 0.4s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .facility-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, #667eea 0%, #764ba2 100%);
+            transform: scaleX(0);
+            transition: transform 0.4s ease;
+        }
+        
+        .facility-card:hover::before {
+            transform: scaleX(1);
+        }
+        
+        .facility-card:hover {
+            transform: translateY(-10px);
+            box-shadow: 0 20px 40px rgba(102, 126, 234, 0.2);
+            background: white;
+        }
+        
+        .facility-icon-wrapper {
+            width: 65px;
+            height: 65px;
+            margin: 0 auto 1.2rem;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border-radius: 16px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.8rem;
+            color: white;
+            animation: facilityPulse 2.5s ease-in-out infinite;
+        }
+        
+        @keyframes facilityPulse {
+            0%, 100% { 
+                transform: scale(1) rotate(0deg);
+                box-shadow: 0 0 0 0 rgba(102, 126, 234, 0.4);
+            }
+            50% { 
+                transform: scale(1.08) rotate(5deg);
+                box-shadow: 0 0 20px 10px rgba(102, 126, 234, 0);
+            }
+        }
+        
+        .facility-card:hover .facility-icon-wrapper {
+            animation: facilityRotate 0.6s ease-in-out;
+            border-radius: 50%;
+        }
+        
+        @keyframes facilityRotate {
+            from { transform: rotateY(0deg); }
+            to { transform: rotateY(360deg); }
+        }
+        
+        .facility-card h4 {
+            font-size: 1.1rem;
+            color: var(--text-primary);
+            margin-bottom: 0.8rem;
+            font-weight: 700;
+            min-height: 50px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: center;
+        }
+        
+        .facility-card p {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            line-height: 1.6;
+            min-height: 60px;
+        }
+        
+        /* Animations */
+        @keyframes fadeInDown {
+            from {
+                opacity: 0;
+                transform: translateY(-30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        @keyframes fadeInUp {
+            from {
+                opacity: 0;
+                transform: translateY(30px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+        
+        /* Video Thumbnail Styling */
+        .video-thumbnail-link {
+            position: relative;
+            display: block;
+            border-radius: 12px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.2);
+            transition: all 0.3s ease;
+        }
+        
+        .video-thumbnail-link:hover {
+            transform: scale(1.02);
+            box-shadow: 0 15px 40px rgba(0, 0, 0, 0.3);
+        }
+        
+        .video-thumbnail {
+            width: 100%;
+            height: auto;
+            display: block;
+            transition: all 0.3s ease;
+        }
+        
+        .video-thumbnail-link:hover .video-thumbnail {
+            filter: brightness(0.8);
+        }
+        
+        .play-button-overlay {
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 80px;
+            height: 80px;
+            background: rgba(255, 0, 0, 0.9);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            color: white;
+            transition: all 0.3s ease;
+            animation: playButtonPulse 2s ease-in-out infinite;
+        }
+        
+        @keyframes playButtonPulse {
+            0%, 100% {
+                transform: translate(-50%, -50%) scale(1);
+                box-shadow: 0 0 0 0 rgba(255, 0, 0, 0.7);
+            }
+            50% {
+                transform: translate(-50%, -50%) scale(1.1);
+                box-shadow: 0 0 0 15px rgba(255, 0, 0, 0);
+            }
+        }
+        
+        .video-thumbnail-link:hover .play-button-overlay {
+            background: rgba(255, 0, 0, 1);
+            transform: translate(-50%, -50%) scale(1.15);
+        }
+        
+        .video-caption {
+            text-align: center;
+            margin-top: 1rem;
+            color: var(--text-secondary);
+            font-size: 0.95rem;
+            font-style: italic;
+        }
+        
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .section-title-modern {
+                font-size: 2rem;
+            }
+            
+            .play-button-overlay {
+                width: 60px;
+                height: 60px;
+                font-size: 2rem;
+            }
+            
+            .integration-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .awards-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .facilities-grid {
+                grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            }
+            
+            .card-content h3 {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!--
+    ========================================
+    ABOUT US PAGE - YM COLLEGE VIRTUAL TOUR
+    ========================================
+    
+    Page Structure:
+    1. Navigation & Header
+    2. Quick Stats (Established, NAAC Grade, Departments, Students)
+    3. College Overview (About, History, Video)
+    4. Vision & Mission
+    5. National & International Integration (29 States, 32 Countries)
+    6. Academic Departments (6 Departments)
+    7. Innovation & Entrepreneurship (IIC, E-Cell)
+    8. Principal's Message
+    9. Call-to-Action (Apply Now, Virtual Tour)
+    10. Student Activities & Welfare (Yashobharati, Sanskriti, GK Test, Seminars)
+    11. Awards & Achievements (NSS, Sports Excellence)
+    12. World-Class Facilities (8 Facilities)
+    13. Footer
+    
+    Design Features:
+    - Modern gradient backgrounds
+    - Constant animations (pulse, bounce, float, glow)
+    - Uniform card sizes
+    - Professional color scheme
+    - Fully responsive
+    ========================================
+    -->
+
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="container">
+            <div class="nav-brand">
+                <i class="fas fa-graduation-cap"></i>
+                <span class="college-name">YM College Virtual Tour</span>
+            </div>
+            
+            <div class="nav-content">
+                <ul class="nav-menu" id="navMenu">
+                    <li><a href="index.html"><i class="fas fa-home"></i> <span data-translate="nav.home">Home</span></a></li>
+                    <li><a href="about.html" class="active"><i class="fas fa-info-circle"></i> <span data-translate="nav.about">About Us</span></a></li>
+                    <li><a href="blogs.html"><i class="fas fa-blog"></i> <span data-translate="nav.blogs">Blogs</span></a></li>
+                    <li><a href="student.html"><i class="fas fa-users"></i> <span data-translate="nav.student">Student Voice</span></a></li>
+                    <li><a href="contact.html"><i class="fas fa-envelope"></i> <span data-translate="nav.contact">Contact Us</span></a></li>
+                    <li class="nav-cta"><a href="auth.html" class="btn btn-primary"><i class="fas fa-sign-in-alt"></i> <span data-translate="nav.login">Login</span></a></li>
+                </ul>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <div class="header-overlay"></div>
+        <div class="container">
+            <div class="header-content animate-fade-in">
+                <div class="naac-badge">
+                    <i class="fas fa-award"></i>
+                    <span>NAAC A++ Accredited 2024</span>
+                </div>
+                <h1>About Yashwantrao Mohite College</h1>
+                <p>Bharati Vidyapeeth (Deemed to be University)</p>
+                <div class="breadcrumb">
+                    <a href="index.html"><i class="fas fa-home"></i> Home</a>
+                    <span>/</span>
+                    <span>About Us</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Quick Navigation -->
+    <div class="quick-nav-bar">
+        <div class="container">
+            <div class="quick-nav-items">
+                <a href="#overview" class="quick-nav-link"><i class="fas fa-info-circle"></i> Overview</a>
+                <a href="#integration" class="quick-nav-link"><i class="fas fa-globe"></i> Global Reach</a>
+                <a href="#departments" class="quick-nav-link"><i class="fas fa-graduation-cap"></i> Departments</a>
+                <a href="#achievements" class="quick-nav-link"><i class="fas fa-trophy"></i> Awards</a>
+                <a href="#facilities" class="quick-nav-link"><i class="fas fa-building"></i> Facilities</a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Quick Stats -->
+    <section class="quick-stats">
+        <div class="container">
+            <div class="stats-grid">
+                <div class="stat-card card animate-scale">
+                    <div class="stat-icon">
+                        <i class="fas fa-calendar-alt"></i>
+                    </div>
+                    <h3>1978</h3>
+                    <p>Established</p>
+                </div>
+                <div class="stat-card card animate-scale">
+                    <div class="stat-icon">
+                        <i class="fas fa-trophy"></i>
+                    </div>
+                    <h3>A++</h3>
+                    <p>NAAC Grade</p>
+                </div>
+                <div class="stat-card card animate-scale">
+                    <div class="stat-icon">
+                        <i class="fas fa-book-open"></i>
+                    </div>
+                    <h3>6</h3>
+                    <p>Departments</p>
+                </div>
+                <div class="stat-card card animate-scale">
+                    <div class="stat-icon">
+                        <i class="fas fa-users"></i>
+                    </div>
+                    <h3>1000+</h3>
+                    <p>Students</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- College Overview -->
+    <section class="college-overview" id="overview">
+        <div class="container">
+            <div class="row align-center">
+                <div class="col-12 col-lg-6">
+                    <div class="overview-content animate-slide-left">
+                        <h2 class="section-title">About Our Institution</h2>
+                        <div class="college-badge">
+                            <i class="fas fa-university"></i>
+                            <span>Established 1978</span>
+                        </div>
+                        <p class="lead">
+                            <strong>Bharati Vidyapeeth (Deemed to be University), Yashwantrao Mohite College of Arts, Science & Commerce</strong> is a prestigious constituent unit located in Kothrud, Pune, Maharashtra.
+                        </p>
+                        <p>
+                            Since its establishment in 1978, YM College has been committed to providing quality education and fostering an environment of academic excellence, innovation, and holistic student development.
+                        </p>
+                        <p>
+                            Our college is proud to be accredited with <strong>NAAC A++</strong> grade in 2024, reflecting our dedication to maintaining the highest standards in education, research, and infrastructure.
+                        </p>
+                        
+                        <div class="info-box">
+                            <h4><i class="fas fa-map-marker-alt"></i> Location</h4>
+                            <p>Kothrud, Pune, Maharashtra, India</p>
+                        </div>
+                        
+                        <div class="info-box">
+                            <h4><i class="fas fa-university"></i> Affiliation</h4>
+                            <p>Bharati Vidyapeeth (Deemed to be University)</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12 col-lg-6">
+                    <div class="overview-media animate-slide-right">
+                        <div class="video-container">
+                            <a href="https://www.youtube.com/watch?v=xfKHnE3_lcU" target="_blank" class="video-thumbnail-link">
+                                <img 
+                                    src="https://img.youtube.com/vi/xfKHnE3_lcU/maxresdefault.jpg" 
+                                    alt="YM College Campus Tour Video"
+                                    class="video-thumbnail"
+                                    onerror="this.src='https://img.youtube.com/vi/xfKHnE3_lcU/hqdefault.jpg'"
+                                >
+                                <div class="play-button-overlay">
+                                    <i class="fab fa-youtube"></i>
+                                </div>
+                            </a>
+                            <p class="video-caption">Campus Overview 360° Video - Click to Watch</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Vision & Mission -->
+    <section class="vision-mission">
+        <div class="container">
+            <div class="row">
+                <div class="col-12 col-md-6">
+                    <div class="vm-card card animate-slide-left">
+                        <div class="vm-icon">
+                            <i class="fas fa-eye"></i>
+                        </div>
+                        <h3>Our Vision</h3>
+                        <p>
+                            "To be recognized globally for academic excellence, innovation, and holistic student development. We aspire to create leaders who contribute meaningfully to society through knowledge, ethics, and innovation."
+                        </p>
+                    </div>
+                </div>
+                <div class="col-12 col-md-6">
+                    <div class="vm-card card animate-slide-right">
+                        <div class="vm-icon">
+                            <i class="fas fa-bullseye"></i>
+                        </div>
+                        <h3>Our Mission</h3>
+                        <p>
+                            "To nurture intellectual curiosity, ethical values, and leadership through quality education and research. We are committed to providing a learning environment that encourages critical thinking, creativity, and social responsibility."
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- National & International Integration Section -->
+    <section class="integration-section" id="integration">
+        <div class="container">
+            <div class="section-header-modern">
+                <span class="section-badge">Global Reach</span>
+                <h2 class="section-title-modern">
+                    <span class="highlight-text">National & International</span> Integration
+                </h2>
+                <p class="section-subtitle">Celebrating diversity and fostering global connections</p>
+            </div>
+
+            <div class="integration-grid">
+                <!-- National Integration Card -->
+                <div class="integration-card card-animate">
+                    <div class="card-icon-wrapper">
+                        <div class="icon-circle national-color">
+                            <i class="fas fa-flag"></i>
+                        </div>
+                        <div class="icon-pulse"></div>
+                    </div>
+                    <div class="card-content">
+                        <div class="number-display">29</div>
+                        <p class="card-label">States Represented</p>
+                        <p class="card-description">Students from <strong>29 states across India</strong> come together, creating a vibrant tapestry of cultures, languages, and traditions that enrich our campus life</p>
+                    </div>
+                    <div class="card-decoration">
+                        <i class="fas fa-map-marked-alt"></i>
+                    </div>
+                </div>
+
+                <!-- International Status Card -->
+                <div class="integration-card card-animate" style="animation-delay: 0.2s;">
+                    <div class="card-icon-wrapper">
+                        <div class="icon-circle international-color">
+                            <i class="fas fa-globe-asia"></i>
+                        </div>
+                        <div class="icon-pulse"></div>
+                    </div>
+                    <div class="card-content">
+                        <div class="number-display">32</div>
+                        <p class="card-label">Countries Represented</p>
+                        <p class="card-description">Students from <strong>32 countries worldwide</strong> bring diverse perspectives and global insights, enriching our academic and cultural environment</p>
+                    </div>
+                    <div class="card-decoration">
+                        <i class="fas fa-globe"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Departments -->
+    <section class="departments" id="departments">
+        <div class="container">
+            <h2 class="section-title text-center">Our Departments</h2>
+            <p class="section-subtitle text-center">Explore diverse academic programs</p>
+            
+            <div class="departments-grid">
+                <div class="dept-card card">
+                    <div class="dept-icon">
+                        <i class="fas fa-laptop-code"></i>
+                    </div>
+                    <h3>Computer Science</h3>
+                    <p>Focus on AI, ML, and Software Development with modern lab facilities and industry collaborations.</p>
+                    <ul class="dept-features">
+                        <li><i class="fas fa-check"></i> AI & Machine Learning</li>
+                        <li><i class="fas fa-check"></i> Software Development</li>
+                        <li><i class="fas fa-check"></i> Data Science</li>
+                    </ul>
+                    <a href="virtual-tour.html" class="btn btn-primary btn-sm">
+                        <i class="fas fa-vr-cardboard"></i> Virtual Tour
+                    </a>
+                </div>
+
+                <div class="dept-card card">
+                    <div class="dept-icon">
+                        <i class="fas fa-palette"></i>
+                    </div>
+                    <h3>Arts</h3>
+                    <p>Comprehensive programs in Languages, History, and Social Sciences with experienced faculty.</p>
+                    <ul class="dept-features">
+                        <li><i class="fas fa-check"></i> Languages</li>
+                        <li><i class="fas fa-check"></i> History</li>
+                        <li><i class="fas fa-check"></i> Social Sciences</li>
+                    </ul>
+                    <a href="virtual-tour.html" class="btn btn-primary btn-sm">
+                        <i class="fas fa-vr-cardboard"></i> Virtual Tour
+                    </a>
+                </div>
+
+                <div class="dept-card card">
+                    <div class="dept-icon">
+                        <i class="fas fa-atom"></i>
+                    </div>
+                    <h3>Physics</h3>
+                    <p>State-of-the-art lab infrastructure for experiments and research in various physics domains.</p>
+                    <ul class="dept-features">
+                        <li><i class="fas fa-check"></i> Optics Lab</li>
+                        <li><i class="fas fa-check"></i> Electronics Lab</li>
+                        <li><i class="fas fa-check"></i> Research Projects</li>
+                    </ul>
+                    <a href="virtual-tour.html" class="btn btn-primary btn-sm">
+                        <i class="fas fa-vr-cardboard"></i> Virtual Tour
+                    </a>
+                </div>
+
+                <div class="dept-card card">
+                    <div class="dept-icon">
+                        <i class="fas fa-microscope"></i>
+                    </div>
+                    <h3>Microbiology</h3>
+                    <p>Modern lab setup with ongoing research in microbiology and biotechnology applications.</p>
+                    <ul class="dept-features">
+                        <li><i class="fas fa-check"></i> Modern Lab Setup</li>
+                        <li><i class="fas fa-check"></i> Research Projects</li>
+                        <li><i class="fas fa-check"></i> Industry Exposure</li>
+                    </ul>
+                    <a href="virtual-tour.html" class="btn btn-primary btn-sm">
+                        <i class="fas fa-vr-cardboard"></i> Virtual Tour
+                    </a>
+                </div>
+
+                <div class="dept-card card">
+                    <div class="dept-icon">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h3>Commerce</h3>
+                    <p>Programs in Finance, Business, and Entrepreneurship with E-Cell and startup incubation.</p>
+                    <ul class="dept-features">
+                        <li><i class="fas fa-check"></i> Finance & Accounting</li>
+                        <li><i class="fas fa-check"></i> Business Management</li>
+                        <li><i class="fas fa-check"></i> Entrepreneurship</li>
+                    </ul>
+                    <a href="virtual-tour.html" class="btn btn-primary btn-sm">
+                        <i class="fas fa-vr-cardboard"></i> Virtual Tour
+                    </a>
+                </div>
+
+                <div class="dept-card card">
+                    <div class="dept-icon">
+                        <i class="fas fa-flask"></i>
+                    </div>
+                    <h3>Chemistry</h3>
+                    <p>Comprehensive chemistry lab with facilities for organic, inorganic, and physical chemistry.</p>
+                    <ul class="dept-features">
+                        <li><i class="fas fa-check"></i> Organic Chemistry</li>
+                        <li><i class="fas fa-check"></i> Inorganic Chemistry</li>
+                        <li><i class="fas fa-check"></i> Physical Chemistry</li>
+                    </ul>
+                    <a href="virtual-tour.html" class="btn btn-primary btn-sm">
+                        <i class="fas fa-vr-cardboard"></i> Virtual Tour
+                    </a>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Innovation & Entrepreneurship Section -->
+    <section class="innovation-section">
+        <div class="container">
+            <h2 class="section-title text-center">💡 Innovation & Entrepreneurship Initiatives</h2>
+            <p class="section-subtitle text-center">Fostering startup culture and innovation at YM College</p>
+            
+            <div class="innovation-grid">
+                <!-- IIC Section -->
+                <div class="innovation-card card animate-scale">
+                    <div class="innovation-header">
+                        <div class="innovation-icon iic-icon">
+                            <i class="fas fa-lightbulb"></i>
+                        </div>
+                        <h3>📘 Institution's Innovation Council (IIC)</h3>
+                    </div>
+                    <div class="innovation-content">
+                        <p class="innovation-description">
+                            Our IIC promotes startup culture and ideation among students, fostering an ecosystem of innovation and entrepreneurship.
+                        </p>
+                        <ul class="innovation-features">
+                            <li><i class="fas fa-check-circle"></i> <strong>Promotes startup culture & ideation</strong></li>
+                            <li><i class="fas fa-check-circle"></i> <strong>Conducts hackathons, workshops, and mentoring sessions</strong></li>
+                            <li><i class="fas fa-check-circle"></i> <strong>Provides support for research and innovation projects</strong></li>
+                            <li><i class="fas fa-check-circle"></i> <strong>Connects students to mentors and industry experts</strong></li>
+                        </ul>
+                        <div class="innovation-stats">
+                            <div class="stat-item">
+                                <strong>50+</strong>
+                                <span>Workshops</span>
+                            </div>
+                            <div class="stat-item">
+                                <strong>20+</strong>
+                                <span>Hackathons</span>
+                            </div>
+                            <div class="stat-item">
+                                <strong>100+</strong>
+                                <span>Projects</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- E-Cell Section -->
+                <div class="innovation-card card animate-scale">
+                    <div class="innovation-header">
+                        <div class="innovation-icon ecell-icon">
+                            <i class="fas fa-rocket"></i>
+                        </div>
+                        <h3>💼 E-Cell (Entrepreneurship Cell)</h3>
+                    </div>
+                    <div class="innovation-content">
+                        <p class="innovation-description">
+                            Our Entrepreneurship Cell encourages entrepreneurship and creative problem-solving, collaborating with industry and local incubators.
+                        </p>
+                        <ul class="innovation-features">
+                            <li><i class="fas fa-check-circle"></i> <strong>Encourages entrepreneurship and creative problem solving</strong></li>
+                            <li><i class="fas fa-check-circle"></i> <strong>Conducts E-summits, pitch events, and startup showcases</strong></li>
+                            <li><i class="fas fa-check-circle"></i> <strong>Collaborates with industry and local incubators</strong></li>
+                            <li><i class="fas fa-check-circle"></i> <strong>Publishes startup-related blogs on Medium</strong></li>
+                        </ul>
+                        <div class="innovation-stats">
+                            <div class="stat-item">
+                                <strong>IIT Bombay</strong>
+                                <span>Collaboration</span>
+                            </div>
+                            <div class="stat-item">
+                                <strong>NEC</strong>
+                                <span>Challenge</span>
+                            </div>
+                            <div class="stat-item">
+                                <strong>15+</strong>
+                                <span>Startups</span>
+                            </div>
+                        </div>
+                        <a href="blogs.html" class="btn btn-primary btn-sm">
+                            <i class="fas fa-blog"></i> Read E-Cell Blogs
+                        </a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Collaboration Highlights -->
+            <div class="collaboration-highlight">
+                <div class="highlight-content">
+                    <i class="fas fa-handshake"></i>
+                    <div>
+                        <h4>Industry Collaboration</h4>
+                        <p>Our E-Cell actively collaborates with <strong>IIT Bombay</strong> and participates in the <strong>National Entrepreneurship Challenge (NEC)</strong>, providing students with real-world exposure and mentorship opportunities.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Principal's Message -->
+    <section class="principal-message">
+        <div class="container">
+            <h2 class="section-title text-center">Message from the Principal</h2>
+            <div class="row align-center">
+                <div class="col-12 col-md-4">
+                    <div class="principal-photo">
+                        <img src="images/principal-placeholder.jpg" alt="Principal" onerror="this.src='https://via.placeholder.com/300x400?text=Principal'">
+                        <div class="principal-info">
+                            <h3>Prof.Dr.P.S.Gaikwad</h3>
+                            <p>Principal</p>
+                            <p>YM College, Pune</p>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-12 col-md-8">
+                    <div class="message-content card">
+                        <blockquote>
+                            <p>
+                                "Welcome to Yashwantrao Mohite College! We are committed to providing quality education and fostering an environment of innovation, research, and holistic development. Our NAAC A++ accreditation reflects our dedication to excellence in all aspects of education."
+                            </p>
+                            <p>
+                                "At YM College, we believe in nurturing not just academic excellence but also the overall personality development of our students. Our experienced faculty, modern infrastructure, and industry collaborations ensure that our students are well-prepared for the challenges of tomorrow."
+                            </p>
+                            <p>
+                                "I invite you to explore our campus through our virtual tour and experience the vibrant learning environment we offer. Join us in our journey towards academic excellence and holistic development."
+                            </p>
+                        </blockquote>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CTA Section -->
+    <section class="cta-section">
+        <div class="container text-center">
+            <h2>Ready to Join YM College?</h2>
+            <p>Start your journey towards academic excellence today</p>
+            <div class="cta-buttons">
+                <a href="http://49.248.145.37:98/" target="_blank" class="btn btn-accent btn-lg">
+                    <i class="fas fa-graduation-cap"></i> Apply for Admission
+                </a>
+                <a href="virtual-tour.html" class="btn btn-outline btn-lg">
+                    <i class="fas fa-vr-cardboard"></i> Take Virtual Tour
+                </a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Student Activities & Welfare Section -->
+    <section class="activities-section">
+        <div class="container">
+            <div class="section-header-modern">
+                <span class="section-badge">Student Life</span>
+                <h2 class="section-title-modern">
+                    Activities & <span class="highlight-text">Student Welfare</span>
+                </h2>
+                <p class="section-subtitle">Empowering students through diverse opportunities and support</p>
+            </div>
+
+            <div class="activities-showcase">
+                <div class="activity-card modern-card">
+                    <div class="activity-icon">
+                        <i class="fas fa-book-reader"></i>
+                    </div>
+                    <h4>Yashobharati</h4>
+                    <p>Annual publication showcasing student creativity and academic excellence</p>
+                    <div class="activity-badge">Annual</div>
+                </div>
+
+                <div class="activity-card modern-card" style="animation-delay: 0.1s;">
+                    <div class="activity-icon">
+                        <i class="fas fa-theater-masks"></i>
+                    </div>
+                    <h4>Sanskriti Festival</h4>
+                    <p>Cultural extravaganza celebrating arts, music, and traditional performances</p>
+                    <div class="activity-badge">Cultural</div>
+                </div>
+
+                <div class="activity-card modern-card" style="animation-delay: 0.2s;">
+                    <div class="activity-icon">
+                        <i class="fas fa-brain"></i>
+                    </div>
+                    <h4>National GK Test</h4>
+                    <p>Competitive platform to enhance general knowledge and awareness</p>
+                    <div class="activity-badge">National</div>
+                </div>
+
+                <div class="activity-card modern-card" style="animation-delay: 0.3s;">
+                    <div class="activity-icon">
+                        <i class="fas fa-chalkboard-teacher"></i>
+                    </div>
+                    <h4>Seminars & Workshops</h4>
+                    <p>Regular national-level academic events and skill development programs</p>
+                    <div class="activity-badge">Regular</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Awards & Achievements Section -->
+    <section class="awards-section" id="achievements">
+        <div class="container">
+            <div class="section-header-modern">
+                <span class="section-badge">Excellence</span>
+                <h2 class="section-title-modern">
+                    Awards & <span class="highlight-text">Achievements</span>
+                </h2>
+                <p class="section-subtitle">Recognizing outstanding contributions and excellence</p>
+            </div>
+
+            <div class="awards-grid">
+                <!-- NSS Awards -->
+                <div class="award-category">
+                    <div class="category-header">
+                        <div class="category-icon nss-color">
+                            <i class="fas fa-hands-helping"></i>
+                        </div>
+                        <h3>NSS Excellence</h3>
+                    </div>
+                    <div class="awards-list">
+                        <div class="award-item">
+                            <div class="award-icon">
+                                <i class="fas fa-trophy"></i>
+                            </div>
+                            <div class="award-details">
+                                <h4>Best NSS Unit Award</h4>
+                                <p>Government of Maharashtra</p>
+                            </div>
+                            <div class="award-count">1x</div>
+                        </div>
+                        <div class="award-item">
+                            <div class="award-icon">
+                                <i class="fas fa-medal"></i>
+                            </div>
+                            <div class="award-details">
+                                <h4>Best NSS Programme Officer</h4>
+                                <p>Government of Maharashtra</p>
+                            </div>
+                            <div class="award-count">2x</div>
+                        </div>
+                        <div class="award-item">
+                            <div class="award-icon">
+                                <i class="fas fa-star"></i>
+                            </div>
+                            <div class="award-details">
+                                <h4>Best NSS Volunteer Award</h4>
+                                <p>Government of Maharashtra</p>
+                            </div>
+                            <div class="award-count">7</div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Sports Awards -->
+                <div class="award-category">
+                    <div class="category-header">
+                        <div class="category-icon sports-color">
+                            <i class="fas fa-running"></i>
+                        </div>
+                        <h3>Sports Excellence</h3>
+                    </div>
+                    <div class="awards-list">
+                        <div class="award-item highlight-award">
+                            <div class="award-icon">
+                                <i class="fas fa-crown"></i>
+                            </div>
+                            <div class="award-details">
+                                <h4>Shiv Chhatrapati Sports Award</h4>
+                                <p>Highest state honour in sports</p>
+                            </div>
+                            <div class="award-count">16</div>
+                        </div>
+                        <div class="award-item">
+                            <div class="award-icon">
+                                <i class="fas fa-flag-checkered"></i>
+                            </div>
+                            <div class="award-details">
+                                <h4>National Team Contributions</h4>
+                                <p>Students representing India</p>
+                            </div>
+                            <div class="award-badge-special">Multiple</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Facilities Section -->
+    <section class="facilities-section" id="facilities">
+        <div class="container">
+            <div class="section-header-modern">
+                <span class="section-badge">Infrastructure</span>
+                <h2 class="section-title-modern">
+                    World-Class <span class="highlight-text">Facilities</span>
+                </h2>
+                <p class="section-subtitle">State-of-the-art amenities for holistic development</p>
+            </div>
+
+            <div class="facilities-grid">
+                <div class="facility-card">
+                    <div class="facility-icon-wrapper">
+                        <i class="fas fa-flask"></i>
+                    </div>
+                    <h4>State-of-Art Laboratories</h4>
+                    <p>Modern equipment for hands-on learning</p>
+                </div>
+
+                <div class="facility-card">
+                    <div class="facility-icon-wrapper">
+                        <i class="fas fa-book"></i>
+                    </div>
+                    <h4>Excellent Library</h4>
+                    <p>Vast collection of books and digital resources</p>
+                </div>
+
+                <div class="facility-card">
+                    <div class="facility-icon-wrapper">
+                        <i class="fas fa-heartbeat"></i>
+                    </div>
+                    <h4>Health Care Centre</h4>
+                    <p>24/7 medical support for students</p>
+                </div>
+
+                <div class="facility-card">
+                    <div class="facility-icon-wrapper">
+                        <i class="fas fa-chalkboard"></i>
+                    </div>
+                    <h4>Seminar Hall</h4>
+                    <p>Modern auditorium for events and lectures</p>
+                </div>
+
+                <div class="facility-card">
+                    <div class="facility-icon-wrapper">
+                        <i class="fas fa-chart-line"></i>
+                    </div>
+                    <h4>Commerce Laboratory</h4>
+                    <p>Practical training in business and finance</p>
+                </div>
+
+                <div class="facility-card">
+                    <div class="facility-icon-wrapper">
+                        <i class="fas fa-basketball-ball"></i>
+                    </div>
+                    <h4>Indoor & Outdoor Sports</h4>
+                    <p>Comprehensive sports facilities</p>
+                </div>
+
+                <div class="facility-card">
+                    <div class="facility-icon-wrapper">
+                        <i class="fas fa-dumbbell"></i>
+                    </div>
+                    <h4>Gymnasium</h4>
+                    <p>Modern fitness center with equipment</p>
+                </div>
+
+                <div class="facility-card">
+                    <div class="facility-icon-wrapper">
+                        <i class="fas fa-bed"></i>
+                    </div>
+                    <h4>Hostel Facilities</h4>
+                    <p>Separate accommodations for boys and girls</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Modern Footer -->
+    <footer class="modern-footer">
+        <div class="footer-wave">
+            <svg viewBox="0 0 1200 120" preserveAspectRatio="none">
+                <path d="M321.39,56.44c58-10.79,114.16-30.13,172-41.86,82.39-16.72,168.19-17.73,250.45-.39C823.78,31,906.67,72,985.66,92.83c70.05,18.48,146.53,26.09,214.34,3V0H0V27.35A600.21,600.21,0,0,0,321.39,56.44Z" fill="currentColor"></path>
+            </svg>
+        </div>
+        
+        <div class="container">
+            <!-- Main Footer Content -->
+            <div class="footer-main">
+                <!-- About Section -->
+                <div class="footer-col footer-about">
+                    <div class="footer-logo">
+                        <i class="fas fa-graduation-cap"></i>
+                        <h3>YM College</h3>
+                    </div>
+                    <p class="footer-description" data-translate="footer.description">
+                        Bharati Vidyapeeth Yashwantrao Mohite College - NAAC A++ Accredited. Empowering students with quality education and holistic development since 1964.
+                    </p>
+                    <div class="footer-stats">
+                        <div class="stat-item">
+                            <i class="fas fa-users"></i>
+                            <div>
+                                <strong>5000+</strong>
+                                <span data-translate="stats.students">Students</span>
+                            </div>
+                        </div>
+                        <div class="stat-item">
+                            <i class="fas fa-chalkboard-teacher"></i>
+                            <div>
+                                <strong>200+</strong>
+                                <span data-translate="stats.faculty">Faculty</span>
+                            </div>
+                        </div>
+                        <div class="stat-item">
+                            <i class="fas fa-award"></i>
+                            <div>
+                                <strong>A++</strong>
+                                <span data-translate="stats.naacGrade">NAAC Grade</span>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Quick Links -->
+                <div class="footer-col">
+                    <h4><i class="fas fa-link"></i> <span data-translate="footer.quickLinks">Quick Links</span></h4>
+                    <ul class="footer-links">
+                        <li><a href="index.html"><i class="fas fa-chevron-right"></i> <span data-translate="nav.home">Home</span></a></li>
+                        <li><a href="about.html"><i class="fas fa-chevron-right"></i> <span data-translate="nav.about">About Us</span></a></li>
+                        <li><a href="virtual-tour-clean.html"><i class="fas fa-vr-cardboard"></i> <span data-translate="footer.virtualTour">Virtual Tour</span></a></li>
+                        <li><a href="virtual-tour-360.html"><i class="fas fa-globe"></i> 360° Tour Gallery</a></li>
+                        <li><a href="blogs.html"><i class="fas fa-chevron-right"></i> <span data-translate="nav.blogs">Blogs</span></a></li>
+                        <li><a href="student.html"><i class="fas fa-chevron-right"></i> <span data-translate="nav.student">Student Voice</span></a></li>
+                        <li><a href="contact.html"><i class="fas fa-chevron-right"></i> <span data-translate="nav.contact">Contact Us</span></a></li>
+                        <li><a href="http://49.248.145.37:98/" target="_blank"><i class="fas fa-chevron-right"></i> <span data-translate="footer.applyNow">Apply Now</span></a></li>
+                    </ul>
+                </div>
+
+                <!-- Academics -->
+                <div class="footer-col">
+                    <h4><i class="fas fa-graduation-cap"></i> <span data-translate="footer.academics">Academics</span></h4>
+                    <ul class="footer-links">
+                        <li><a href="dept-computer-science.html"><i class="fas fa-chevron-right"></i> Computer Science</a></li>
+                        <li><a href="dept-physics.html"><i class="fas fa-chevron-right"></i> Physics</a></li>
+                        <li><a href="dept-chemistry.html"><i class="fas fa-chevron-right"></i> Chemistry</a></li>
+                        <li><a href="dept-microbiology.html"><i class="fas fa-chevron-right"></i> Microbiology</a></li>
+                        <li><a href="dept-commerce.html"><i class="fas fa-chevron-right"></i> Commerce</a></li>
+                        <li><a href="dept-arts.html"><i class="fas fa-chevron-right"></i> Arts</a></li>
+                    </ul>
+                </div>
+
+                <!-- Contact Info -->
+                <div class="footer-col">
+                    <h4><i class="fas fa-address-book"></i> <span data-translate="footer.contactUs">Contact Us</span></h4>
+                    <ul class="footer-contact">
+                        <li>
+                            <i class="fas fa-map-marker-alt"></i>
+                            <div>
+                                <strong data-translate="footer.address">Address</strong>
+                                <p data-translate="footer.addressText">Erandwane, Pune, Maharashtra - 411038</p>
+                            </div>
+                        </li>
+                        <li>
+                            <i class="fas fa-phone"></i>
+                            <div>
+                                <strong data-translate="footer.phone">Phone</strong>
+                                <p>+91 20 1234 5678</p>
+                            </div>
+                        </li>
+                        <li>
+                            <i class="fas fa-envelope"></i>
+                            <div>
+                                <strong data-translate="footer.email">Email</strong>
+                                <p>info@ymcollege.edu.in</p>
+                            </div>
+                        </li>
+                        <li>
+                            <i class="fas fa-clock"></i>
+                            <div>
+                                <strong data-translate="footer.officeHours">Office Hours</strong>
+                                <p data-translate="footer.officeHoursText">Mon - Sat: 9:00 AM - 5:00 PM</p>
+                            </div>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <!-- Social Media Section -->
+            <div class="footer-social-section">
+                <h4><i class="fas fa-share-alt"></i> <span data-translate="footer.connectWithUs">Connect With Us</span></h4>
+                <p class="social-description" data-translate="footer.socialDescription">Stay connected and follow us on social media for the latest updates</p>
+                <div class="social-links">
+                    <a href="#" class="social-link facebook" aria-label="Facebook" title="Follow us on Facebook">
+                        <i class="fab fa-facebook-f"></i>
+                    </a>
+                    <a href="#" class="social-link twitter" aria-label="Twitter" title="Follow us on Twitter">
+                        <i class="fab fa-twitter"></i>
+                    </a>
+                    <a href="#" class="social-link instagram" aria-label="Instagram" title="Follow us on Instagram">
+                        <i class="fab fa-instagram"></i>
+                    </a>
+                    <a href="#" class="social-link linkedin" aria-label="LinkedIn" title="Connect on LinkedIn">
+                        <i class="fab fa-linkedin-in"></i>
+                    </a>
+                    <a href="#" class="social-link youtube" aria-label="YouTube" title="Subscribe on YouTube">
+                        <i class="fab fa-youtube"></i>
+                    </a>
+                    <a href="https://medium.com/@anishdahal" target="_blank" class="social-link medium" aria-label="Medium" title="Read on Medium">
+                        <i class="fab fa-medium"></i>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Newsletter Section -->
+            <div class="footer-newsletter">
+                <div class="newsletter-content">
+                    <div class="newsletter-text">
+                        <i class="fas fa-envelope-open-text"></i>
+                        <div>
+                            <h4 data-translate="footer.newsletter">Subscribe to Our Newsletter</h4>
+                            <p data-translate="footer.newsletterDesc">Get the latest updates, news, and events delivered to your inbox</p>
+                        </div>
+                    </div>
+                    <form class="newsletter-form" id="newsletterForm">
+                        <input type="email" data-translate="footer.emailPlaceholder" placeholder="Enter your email address" required>
+                        <button type="submit">
+                            <i class="fas fa-paper-plane"></i> <span data-translate="footer.subscribe">Subscribe</span>
+                        </button>
+                    </form>
+                </div>
+            </div>
+
+            <!-- Footer Bottom -->
+            <div class="footer-bottom">
+                <div class="footer-bottom-content">
+                    <div class="footer-copyright">
+                        <p>&copy; 2025 <strong>YM College Virtual Tour</strong> | All Rights Reserved</p>
+                    </div>
+                    <div class="footer-credit">
+                        <p>Designed & Developed by <strong>Passa Group</strong></p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Back to Top Button -->
+        <button class="back-to-top" id="backToTop" aria-label="Back to top">
+            <i class="fas fa-arrow-up"></i>
+        </button>
+    </footer>
+
+</body>
+</html>

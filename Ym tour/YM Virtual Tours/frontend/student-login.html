@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Login | YM College Virtual Tour</title>
+    <link rel="stylesheet" href="css/responsive-system.css">
+    <link rel="stylesheet" href="css/auth-pages.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Theme Toggle -->
+    <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+        <i class="fas fa-moon" id="themeIcon"></i>
+    </button>
+
+    <!-- Auth Container -->
+    <div class="auth-container">
+        <!-- Left Side - Branding -->
+        <div class="auth-branding animate-slide-left">
+            <div class="branding-content">
+                <div class="logo-section">
+                    <i class="fas fa-user-graduate"></i>
+                    <h1>Student Portal</h1>
+                </div>
+                <h2>Welcome Back, Student!</h2>
+                <p>Login to continue your virtual campus exploration journey</p>
+                
+                <div class="features-list">
+                    <div class="feature-item">
+                        <i class="fas fa-vr-cardboard"></i>
+                        <span>360° Campus Tours</span>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fas fa-bookmark"></i>
+                        <span>Bookmark Locations</span>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fas fa-chart-line"></i>
+                        <span>Track Progress</span>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fas fa-robot"></i>
+                        <span>AI Guide Assistant</span>
+                    </div>
+                </div>
+
+                <div class="stats-grid">
+                    <div class="stat-item">
+                        <h3>5000+</h3>
+                        <p>Students</p>
+                    </div>
+                    <div class="stat-item">
+                        <h3>8</h3>
+                        <p>Locations</p>
+                    </div>
+                    <div class="stat-item">
+                        <h3>A++</h3>
+                        <p>NAAC Grade</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Right Side - Login Form -->
+        <div class="auth-forms animate-slide-right">
+            <div class="auth-form-wrapper" id="studentLoginForm">
+                <div class="form-header">
+                    <h2>Student Login</h2>
+                    <p>Login to access your student dashboard</p>
+                </div>
+
+                <form id="studentLoginFormElement" class="auth-form">
+                    <div class="form-group">
+                        <label class="form-label">
+                            <i class="fas fa-envelope"></i> Email Address
+                        </label>
+                        <input 
+                            type="email" 
+                            class="form-control" 
+                            id="studentEmail"
+                            placeholder="your.email@example.com"
+                            required
+                            autofocus
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">
+                            <i class="fas fa-lock"></i> Password
+                        </label>
+                        <div class="password-input-wrapper">
+                            <input 
+                                type="password" 
+                                class="form-control" 
+                                id="studentPassword"
+                                placeholder="Enter your password"
+                                required
+                            >
+                            <button type="button" class="password-toggle" onclick="togglePassword('studentPassword')">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <div class="form-options">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="rememberMe">
+                            <span>Remember me</span>
+                        </label>
+                        <a href="#" class="link-primary">Forgot Password?</a>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary btn-mobile-full">
+                        <i class="fas fa-sign-in-alt"></i> Login
+                    </button>
+
+                    <div class="divider">
+                        <span>or continue with</span>
+                    </div>
+
+                    <div class="social-login">
+                        <button type="button" class="btn-social btn-google" onclick="socialLogin('google')">
+                            <i class="fab fa-google"></i>
+                            <span class="social-text">Google</span>
+                        </button>
+                        <button type="button" class="btn-social btn-github" onclick="socialLogin('github')">
+                            <i class="fab fa-github"></i>
+                            <span class="social-text">GitHub</span>
+                        </button>
+                        <button type="button" class="btn-social btn-facebook" onclick="socialLogin('facebook')">
+                            <i class="fab fa-facebook"></i>
+                            <span class="social-text">Facebook</span>
+                        </button>
+                    </div>
+
+                    <p class="form-footer">
+                        Don't have an account? 
+                        <a href="student-register.html" class="link-primary">Register Now</a>
+                    </p>
+
+                    <p class="form-footer">
+                        <a href="auth.html" class="link-primary">
+                            <i class="fas fa-arrow-left"></i> Back to Role Selection
+                        </a>
+                    </p>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loadingOverlay" style="display: none;">
+        <div class="spinner"></div>
+        <p>Logging in...</p>
+    </div>
+
+    <script>
+        // Toggle password visibility
+        function togglePassword(inputId) {
+            const input = document.getElementById(inputId);
+            const button = input.nextElementSibling;
+            const icon = button.querySelector('i');
+            
+            if (input.type === 'password') {
+                input.type = 'text';
+                icon.classList.remove('fa-eye');
+                icon.classList.add('fa-eye-slash');
+            } else {
+                input.type = 'password';
+                icon.classList.remove('fa-eye-slash');
+                icon.classList.add('fa-eye');
+            }
+        }
+
+        // Handle student login
+        document.getElementById('studentLoginFormElement').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const email = document.getElementById('studentEmail').value;
+            const password = document.getElementById('studentPassword').value;
+            
+            // Show loading
+            document.getElementById('loadingOverlay').style.display = 'flex';
+            
+            try {
+                const response = await fetch('/backend/login_student.php', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        email: email,
+                        password: password
+                    })
+                });
+                
+                const result = await response.json();
+                
+                // Hide loading
+                document.getElementById('loadingOverlay').style.display = 'none';
+                
+                if (result.success) {
+                    // Show success message
+                    alert('Login successful! Redirecting to dashboard...');
+                    // Redirect to student dashboard
+                    window.location.href = result.data.redirect;
+                } else {
+                    // Show error message
+                    alert(result.message);
+                }
+            } catch (error) {
+                document.getElementById('loadingOverlay').style.display = 'none';
+                console.error('Error:', error);
+                alert('Login failed. Error: ' + error.message + '\n\nPlease make sure:\n1. You are running a local server (XAMPP/WAMP)\n2. Database is configured in backend/db.php\n3. Database schema is imported\n4. Access via http://localhost/ not file://');
+            }
+        });
+
+        // Social login placeholder
+        function socialLogin(provider) {
+            alert(`${provider.charAt(0).toUpperCase() + provider.slice(1)} login coming soon!`);
+        }
+
+        // Theme toggle
+        const themeToggle = document.getElementById('themeToggle');
+        const themeIcon = document.getElementById('themeIcon');
+        
+        themeToggle.addEventListener('click', function() {
+            document.body.classList.toggle('dark-theme');
+            
+            if (document.body.classList.contains('dark-theme')) {
+                themeIcon.classList.remove('fa-moon');
+                themeIcon.classList.add('fa-sun');
+            } else {
+                themeIcon.classList.remove('fa-sun');
+                themeIcon.classList.add('fa-moon');
+            }
+        });
+    </script>
+</body>
+</html>

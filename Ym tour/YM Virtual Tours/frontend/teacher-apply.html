@@ -1,0 +1,307 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Teacher Application | YM College Virtual Tour</title>
+    <link rel="stylesheet" href="css/responsive-system.css">
+    <link rel="stylesheet" href="css/auth-pages.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <!-- Theme Toggle -->
+    <button class="theme-toggle" id="themeToggle" aria-label="Toggle theme">
+        <i class="fas fa-moon" id="themeIcon"></i>
+    </button>
+
+    <!-- Auth Container -->
+    <div class="auth-container">
+        <!-- Left Side - Branding -->
+        <div class="auth-branding animate-slide-left">
+            <div class="branding-content">
+                <div class="logo-section">
+                    <i class="fas fa-chalkboard-teacher"></i>
+                    <h1>Join Our Faculty</h1>
+                </div>
+                <h2>Apply as Teacher</h2>
+                <p>Submit your application to become part of our teaching community</p>
+                
+                <div class="features-list">
+                    <div class="feature-item">
+                        <i class="fas fa-clipboard-check"></i>
+                        <span>Easy Application Process</span>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fas fa-user-check"></i>
+                        <span>Admin Review & Approval</span>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fas fa-envelope"></i>
+                        <span>Email Notification</span>
+                    </div>
+                    <div class="feature-item">
+                        <i class="fas fa-clock"></i>
+                        <span>Quick Response Time</span>
+                    </div>
+                </div>
+
+                <div class="alert alert-info" style="margin-top: 2rem; padding: 1rem; background: rgba(255,255,255,0.1); border-left: 4px solid #fff; border-radius: 4px; color: white;">
+                    <i class="fas fa-info-circle"></i> <strong>Application Process:</strong><br>
+                    1. Fill the application form<br>
+                    2. Admin reviews your application<br>
+                    3. Get approval notification<br>
+                    4. Login and start teaching!
+                </div>
+            </div>
+        </div>
+
+        <!-- Right Side - Application Form -->
+        <div class="auth-forms animate-slide-right">
+            <div class="auth-form-wrapper" id="teacherApplyForm">
+                <div class="form-header">
+                    <h2>Teacher Application</h2>
+                    <p>Fill in your details to apply for teacher access</p>
+                </div>
+
+                <form id="teacherApplyFormElement" class="auth-form">
+                    <div class="form-group">
+                        <label class="form-label">
+                            <i class="fas fa-user"></i> Full Name *
+                        </label>
+                        <input 
+                            type="text" 
+                            class="form-control" 
+                            id="teacherName"
+                            placeholder="Dr. John Doe"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">
+                            <i class="fas fa-envelope"></i> Email Address *
+                        </label>
+                        <input 
+                            type="email" 
+                            class="form-control" 
+                            id="teacherEmail"
+                            placeholder="your.email@example.com"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">
+                            <i class="fas fa-phone"></i> Phone Number
+                        </label>
+                        <input 
+                            type="tel" 
+                            class="form-control" 
+                            id="teacherPhone"
+                            placeholder="+91 9876543210"
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">
+                            <i class="fas fa-building"></i> Department *
+                        </label>
+                        <select class="form-control" id="teacherDepartment" required>
+                            <option value="">Select Department</option>
+                            <option value="Computer Science">Computer Science</option>
+                            <option value="Physics">Physics</option>
+                            <option value="Chemistry">Chemistry</option>
+                            <option value="Microbiology">Microbiology</option>
+                            <option value="Commerce">Commerce</option>
+                            <option value="Arts">Arts</option>
+                        </select>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">
+                            <i class="fas fa-graduation-cap"></i> Qualifications *
+                        </label>
+                        <textarea 
+                            class="form-control" 
+                            id="teacherQualifications"
+                            placeholder="e.g., Ph.D. in Computer Science, M.Sc. in Physics"
+                            rows="3"
+                            required
+                        ></textarea>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">
+                            <i class="fas fa-briefcase"></i> Years of Experience
+                        </label>
+                        <input 
+                            type="number" 
+                            class="form-control" 
+                            id="teacherExperience"
+                            placeholder="e.g., 10"
+                            min="0"
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">
+                            <i class="fas fa-lock"></i> Password *
+                        </label>
+                        <div class="password-input-wrapper">
+                            <input 
+                                type="password" 
+                                class="form-control" 
+                                id="teacherPassword"
+                                placeholder="Create a strong password"
+                                required
+                            >
+                            <button type="button" class="password-toggle" onclick="togglePassword('teacherPassword')">
+                                <i class="fas fa-eye"></i>
+                            </button>
+                        </div>
+                        <small style="color: #666; font-size: 0.85rem;">
+                            Password must be at least 8 characters with uppercase, lowercase, number, and special character
+                        </small>
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">
+                            <i class="fas fa-lock"></i> Confirm Password *
+                        </label>
+                        <input 
+                            type="password" 
+                            class="form-control" 
+                            id="teacherConfirmPassword"
+                            placeholder="Confirm your password"
+                            required
+                        >
+                    </div>
+
+                    <div class="form-group">
+                        <label class="checkbox-label">
+                            <input type="checkbox" id="agreeTerms" required>
+                            <span>I agree to the <a href="#" class="link-primary">Terms & Conditions</a></span>
+                        </label>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary btn-mobile-full">
+                        <i class="fas fa-paper-plane"></i> Submit Application
+                    </button>
+
+                    <p class="form-footer">
+                        Already have an account? 
+                        <a href="teacher-login.html" class="link-primary">Login</a>
+                    </p>
+
+                    <p class="form-footer">
+                        <a href="auth.html" class="link-primary">
+                            <i class="fas fa-arrow-left"></i> Back to Role Selection
+                        </a>
+                    </p>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <!-- Loading Overlay -->
+    <div class="loading-overlay" id="loadingOverlay" style="display: none;">
+        <div class="spinner"></div>
+        <p>Submitting application...</p>
+    </div>
+
+    <script>
+        // Toggle password visibility
+        function togglePassword(inputId) {
+            const input = document.getElementById(inputId);
+            const button = input.nextElementSibling;
+            const icon = button.querySelector('i');
+            
+            if (input.type === 'password') {
+                input.type = 'text';
+                icon.classList.remove('fa-eye');
+                icon.classList.add('fa-eye-slash');
+            } else {
+                input.type = 'password';
+                icon.classList.remove('fa-eye-slash');
+                icon.classList.add('fa-eye');
+            }
+        }
+
+        // Handle teacher application
+        document.getElementById('teacherApplyFormElement').addEventListener('submit', async function(e) {
+            e.preventDefault();
+            
+            const name = document.getElementById('teacherName').value;
+            const email = document.getElementById('teacherEmail').value;
+            const phone = document.getElementById('teacherPhone').value;
+            const department = document.getElementById('teacherDepartment').value;
+            const qualifications = document.getElementById('teacherQualifications').value;
+            const experience = document.getElementById('teacherExperience').value;
+            const password = document.getElementById('teacherPassword').value;
+            const confirmPassword = document.getElementById('teacherConfirmPassword').value;
+            
+            // Validate passwords match
+            if (password !== confirmPassword) {
+                alert('Passwords do not match!');
+                return;
+            }
+            
+            // Show loading
+            document.getElementById('loadingOverlay').style.display = 'flex';
+            
+            try {
+                const response = await fetch('/backend/apply_teacher.php', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify({
+                        name: name,
+                        email: email,
+                        phone: phone,
+                        department: department,
+                        qualifications: qualifications,
+                        experience_years: parseInt(experience) || 0,
+                        password: password
+                    })
+                });
+                
+                const result = await response.json();
+                
+                // Hide loading
+                document.getElementById('loadingOverlay').style.display = 'none';
+                
+                if (result.success) {
+                    // Show success message
+                    alert('Application submitted successfully! Please wait for admin approval. You will receive an email once approved.');
+                    // Redirect to login page
+                    window.location.href = 'teacher-login.html';
+                } else {
+                    // Show error message
+                    alert(result.message);
+                }
+            } catch (error) {
+                document.getElementById('loadingOverlay').style.display = 'none';
+                console.error('Error:', error);
+                alert('Application submission failed. Error: ' + error.message + '\n\nPlease make sure:\n1. You are running a local server (XAMPP/WAMP)\n2. Database is configured in backend/db.php\n3. Database schema is imported');
+            }
+        });
+
+        // Theme toggle
+        const themeToggle = document.getElementById('themeToggle');
+        const themeIcon = document.getElementById('themeIcon');
+        
+        themeToggle.addEventListener('click', function() {
+            document.body.classList.toggle('dark-theme');
+            
+            if (document.body.classList.contains('dark-theme')) {
+                themeIcon.classList.remove('fa-moon');
+                themeIcon.classList.add('fa-sun');
+            } else {
+                themeIcon.classList.remove('fa-sun');
+                themeIcon.classList.add('fa-moon');
+            }
+        });
+    </script>
+</body>
+</html>
